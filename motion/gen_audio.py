@@ -1,5 +1,9 @@
 """Génère musiques et bruitages avec ElevenLabs (Music + Sound Effects). Cache : déjà présent = ignoré.
 
+Les musiques par défaut sont celles de l'épisode Zara. Pour un autre épisode, créer
+episodes/<slug>/motion/audio.json : {"music": {"nom": [durée_s, "prompt"]}, "sfx": {"nom": [durée_s, "prompt"]}}
+("music" remplace la liste par défaut ; "sfx" s'ajoute aux bruitages génériques).
+
     python motion/gen_audio.py zara
 """
 
@@ -99,7 +103,15 @@ def gen_sfx(name, out):
 
 
 def main():
-    d = ROOT / "episodes" / sys.argv[1] / "motion" / "build" / "audio"
+    ep_motion = ROOT / "episodes" / sys.argv[1] / "motion"
+    custom = ep_motion / "audio.json"            # musiques/bruitages propres à l'épisode
+    if custom.exists():
+        conf = json.loads(custom.read_text(encoding="utf-8"))
+        if "music" in conf:
+            MUSIC.clear()
+            MUSIC.update({k: tuple(v) for k, v in conf["music"].items()})
+        SFX.update({k: tuple(v) for k, v in conf.get("sfx", {}).items()})
+    d = ep_motion / "build" / "audio"
     (d / "music").mkdir(parents=True, exist_ok=True)
     (d / "sfx").mkdir(parents=True, exist_ok=True)
     jobs = []
