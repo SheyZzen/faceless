@@ -1,0 +1,151 @@
+"""Mixage : voix + musiques + bruitages (placés par audio_events.json), ducking, loudness.
+
+    python motion/mix.py zara           → build/mix.wav (+ contrôle voix/musique)
+    python motion/mix.py zara --mux     → et build/<slug>_final.mp4 (vidéo + son)
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+SR = 48000
+# corrections de niveau par bruitage (dB), mesurées : sons graves/longs qui masquent la voix
+TRIM = {"impact": -6, "impact_big": -8, "ship_horn": -6, "city_night": -4, "train": -3, "riser": -3, "swell": -3,
+        "drone_low": -9, "pop": -4, "riser_short": -3}
+
+
+def load(path: Path) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def db(x: float) -> float:
+    return 10 ** (x / 20)
+
+
+def rms(a: np.ndarray) -> float:
+    return float(np.sqrt(np.mean(a ** 2)) + 1e-12)
+
+
+def fade(a: np.ndarray, fi: float, fo: float) -> np.ndarray:
+    n = len(a)
+    i, o = min(n, int(fi * SR)), min(n, int(fo * SR))
+    if i:
+        a[:i] *= np.linspace(0, 1, i)[:, None]
+    if o:
+        a[n - o:] *= np.linspace(1, 0, o)[:, None]
+    return a
+
+
+def place(bus: np.ndarray, a: np.ndarray, t: float) -> None:
+    s = int(round(t * SR))
+    if s >= len(bus):
+        return
+    if s < 0:
+        a, s = a[-s:], 0
+    n = min(len(a), len(bus) - s)
+    bus[s:s + n] += a[:n]
+
+
+def envelope(v: np.ndarray, att=0.04, rel=0.35) -> np.ndarray:
+    """Enveloppe de la voix (0..1) lissée, un point par bloc de 10 ms, ré-échantillonnée."""
+    hop = SR // 100
+    m = np.abs(v).mean(axis=1)
+    blocks = m[: len(m) // hop * hop].reshape(-1, hop).max(axis=1)
+    ref = np.percentile(blocks[blocks > 1e-4], 90) if np.any(blocks > 1e-4) else 1
+    x = np.clip(blocks / (ref * 0.35), 0, 1)
+    ka, kr = 1 - np.exp(-0.01 / att), 1 - np.exp(-0.01 / rel)
+    out = np.zeros_like(x)
+    acc = 0.0
+    for i, val in enumerate(x):
+        acc += (ka if val > acc else kr) * (val - acc)
+        out[i] = acc
+    full = np.repeat(out, hop)
+    return np.pad(full, (0, max(0, len(v) - len(full))))[: len(v)]
+
+
+def main() -> None:
+    slug = sys.argv[1]
+    b = ROOT / "episodes" / slug / "motion" / "build"
+    ev = json.loads((b / "audio_events.json").read_text())
+    total = ev["end"] + ev["tail"]
+    N = int(total * SR) + SR
+
+    voice = np.zeros((N, 2), np.float32)
+    place(voice, load(b / "voice.wav"), 0)
+    music = np.zeros((N, 2), np.float32)
+    sfx = np.zeros((N, 2), np.float32)
+
+    cache: dict[str, np.ndarray] = {}
+    for m in ev["music"]:
+        a = cache.setdefault("m:" + m["track"], load(b / "audio" / "music" / f"{m['track']}.mp3"))
+        a = a * (db(-20) / rms(a))                       # même niveau de base pour toutes les musiques
+        seg = a[: int((m["t1"] - m["t0"]) * SR)].copy()
+        place(music, fade(seg, m["fi"], m["fo"]) * db(m["db"]), m["t0"])
+    for s in ev["sfx"]:
+        a = cache.setdefault("s:" + s["name"], load(b / "audio" / "sfx" / f"{s['name']}.mp3"))
+        a = a * (db(-3) / (np.abs(a).max() + 1e-9))      # crête à -3 dBFS
+        if s.get("len"):
+            n = int(s["len"] * SR)
+            a = np.tile(a, (n // len(a) + 1, 1))[:n].copy()
+            a = fade(a, 0.3, s.get("fo", 0.5))
+        place(sfx, a * db(s["db"] + TRIM.get(s["name"], 0)), s["t"])
+
+    env = envelope(voice)[:, None]
+    music *= db(-18) * (1 - 0.8 * env)                   # lit musical ≈ -18 dB, -14 dB de plus sous la voix
+    sfx *= db(-7) * (1 - 0.5 * env)
+    # écran de fin (plus de voix) : la musique remonte au niveau de la narration
+    e0 = int((ev["end"] + 0.3) * SR)
+    ramp = np.ones(N, np.float32)
+    ramp[e0:] = db(4)
+    ramp[e0:e0 + int(2.0 * SR)] = np.linspace(1, db(4), min(int(2.0 * SR), N - e0))
+    music *= ramp[:, None]
+    mix = voice + music + sfx
+
+    # contrôle : écart voix / (musique + bruitages) pendant la parole
+    speak = env[:, 0] > 0.6
+    gap = 20 * np.log10(rms(voice[speak]) / rms((music + sfx)[speak]))
+    quiet = env[:, 0] < 0.05
+    print(f"voix {gap:+.1f} dB au-dessus de la musique+bruitages pendant la parole"
+          f" ({'OK' if gap >= 12 else 'TROP FORT'}) ; musique seule à {20*np.log10(rms(music[quiet]) + 1e-9):.1f} dBFS")
+
+    mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1).astype(np.float32)
+    raw = b / "mix_raw.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                    "-t", f"{total:.3f}", str(raw)], input=mix.tobytes(), check=True)
+    # loudness YouTube : -14 LUFS, crête vraie -1.5 dBTP (deux passes)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rfind("{"): r.stderr.rfind("}") + 1])
+    out = b / "mix.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+                    f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
+                    ":linear=true", "-ar", str(SR), str(out)], check=True)
+    raw.unlink()
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(out), "-af", "ebur128=peak=true",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    i_lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1]
+    peak = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)[-1]
+    print(f"mix : {out} ({total:.1f} s) — {i_lufs} LUFS, crête {peak} dBTP")
+
+    if "--mux" in sys.argv:
+        video = b / "video.mp4"
+        final = b / f"{slug}_final.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(out), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart",
+                        str(final)], check=True)
+        print(f"vidéo finale : {final}")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,3 +5,4 @@ episodes/*/broll/*.jpg
 episodes/*/out/
 __pycache__/
 episodes/*/recordings/
+episodes/*/motion/build/
