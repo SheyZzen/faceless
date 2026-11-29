@@ -4,3 +4,4 @@ episodes/*/broll/*.mp4
 episodes/*/broll/*.jpg
 episodes/*/out/
 __pycache__/
+episodes/*/recordings/

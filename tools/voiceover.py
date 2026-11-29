@@ -95,6 +95,9 @@ def main() -> None:
         h = text_hash(sc["text"], cfg["voice_id"], cfg["tts_model"], json.dumps(cfg["voice_settings"]))
         meta_path = audio / f"{sc['id']}.json"
         mp3 = audio / f"{sc['id']}.mp3"
+        if meta_path.exists() and json.loads(meta_path.read_text()).get("source") == "recording":
+            print(f"  [{sc['id']}] voix enregistrée par vous — ignorée")
+            continue
         if not a.force and mp3.exists() and meta_path.exists():
             if json.loads(meta_path.read_text()).get("hash") == h:
                 print(f"  [{sc['id']}] en cache")

@@ -158,9 +158,10 @@ def main() -> None:
         credits += [v["credit"] for v in vis if v.get("credit") and v["credit"] != "propre"]
 
         if cfg["subtitles"] and meta.exists():
-            al = json.loads(meta.read_text()).get("alignment")
-            if al:
-                for c in chunk(words_from_alignment(al), cfg["subtitle_words"]):
+            m = json.loads(meta.read_text())
+            words = m.get("words") or (words_from_alignment(m["alignment"]) if m.get("alignment") else [])
+            if words:
+                for c in chunk(words, cfg["subtitle_words"]):
                     text = " ".join(w["text"] for w in c).rstrip(",;:")
                     cues.append((t_out + c[0]["start"], t_out + c[-1]["end"], text))
         t_out += dur

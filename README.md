@@ -19,6 +19,26 @@ Pipeline semi-automatique : **sujet → recherche → script → voix off → vi
 
 Finitions optionnelles (animations de chiffres, cartes, étalonnage) : skill **video-use** sur `out/final.mp4`.
 
+## Avec votre propre voix (au lieu d'ElevenLabs)
+
+Les étapes 4 et 5 sont remplacées par :
+
+1. Enregistrez **un fichier par scène**, nommé par son numéro : `01.m4a`, `02.m4a`… (wav, m4a, mp3 acceptés).
+2. Déposez-les dans `episodes/<slug>/recordings/`.
+3. `python tools/import_voice.py <slug>` : nettoyage (bruit, silences), **coupe automatique des reprises**, transcription mot à mot pour les sous-titres. Le rapport signale les passages oubliés.
+4. Puis `fetch_broll.py` et `assemble.py` comme d'habitude.
+
+Une scène ratée ? Réenregistrez seulement celle-là, puis `import_voice.py <slug> --only 04`.
+
+### Conseils d'enregistrement
+- **Pièce** : petite, meublée, rideaux tirés (un placard à vêtements est idéal). Éviter cuisine, salle de bain, pièce vide : l'écho ne se corrige pas.
+- **Micro** : un micro-cravate filaire ou un micro USB (Samson Q2U, Rode…) ; à défaut, un smartphone posé sur une pile de livres à 20–30 cm de la bouche, légèrement de côté (évite les « p » qui claquent). Mode avion.
+- **Appli** : Dictaphone (iPhone) / Enregistreur (Android) en qualité maximale, ou Audacity sur ordinateur.
+- **Niveau** : parler fort et posé, sans saturer. Garder la même distance et la même pièce pour toutes les scènes.
+- **Jeu** : souriez (ça s'entend), lisez un peu plus lentement que naturellement, insistez sur les chiffres et les chutes de phrases.
+- **Erreur ?** Ne coupez pas : marquez une pause, et **reprenez la phrase depuis son début**. L'outil garde automatiquement la dernière prise.
+- Enregistrer la scène 01 en dernier : la voix est plus chaude et l'accroche est la partie la plus importante.
+
 ## Réglages
 
 - `channel.json` : réglages communs à toute la chaîne (voix, musique, sous-titres), copiés dans chaque nouvel épisode.
