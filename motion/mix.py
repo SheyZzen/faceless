@@ -164,6 +164,11 @@ def main() -> None:
     if "--mux" in sys.argv:
         video = b / "video.mp4"
         final = b / f"{slug}_final.mp4"
+        vdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                     str(video)], capture_output=True, text=True, check=True).stdout)
+        if abs(vdur - total) > 0.05:
+            sys.exit(f"ERREUR : la vidéo dure {vdur:.2f} s mais le son {total:.2f} s — rendu incomplet ou périmé, "
+                     "assemblage annulé")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(out), "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart",
                         str(final)], check=True)
