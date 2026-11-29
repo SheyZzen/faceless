@@ -26,7 +26,9 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 import unicodedata
+from pathlib import Path
 
+import numpy as np
 import requests
 
 from common import elevenlabs_key, episode_dir, parse_script, probe_duration, run
@@ -44,10 +46,10 @@ def file_hash(path, extra: str) -> str:
 
 
 def clean_filter(denoise: bool, tighten: bool, thr: int) -> str:
-    parts = ["highpass=f=80"]
-    if denoise:
-        parts.append("afftdn=nf=-25")
-    parts.append("acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2")
+    parts = ["highpass=f=70"]
+    if denoise:                                   # seulement pour une prise réellement bruitée
+        parts.append("afftdn=nf=-50:tn=1")
+    parts.append("acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150:makeup=2")
     # silences de début (et de fin, via inversion)
     trim = f"silenceremove=start_periods=1:start_threshold={thr}dB:start_silence=0.15"
     parts += [trim, "areverse", trim, "areverse"]
@@ -55,6 +57,62 @@ def clean_filter(denoise: bool, tighten: bool, thr: int) -> str:
         parts.append(f"silenceremove=stop_periods=-1:stop_duration=0.6:stop_threshold={thr}dB"
                      ":stop_silence=0.35")
     return ",".join(parts)
+
+
+SR_EQ = 44100
+BANDS = [80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500,
+         3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000]
+
+
+def _pcm(path) -> "np.ndarray":
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR_EQ),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+def voice_profile(path) -> tuple["np.ndarray", float]:
+    """Spectre moyen (dB par bande de tiers d'octave) des passages parlés + niveau RMS parlé."""
+    x = _pcm(path)
+    n, hop = 4096, 2048
+    win = np.hanning(n)
+    frames = np.lib.stride_tricks.sliding_window_view(x, n)[::hop] * win
+    rms = np.sqrt((frames ** 2).mean(axis=1))
+    sp = frames[rms > np.percentile(rms, 55)]
+    S = (np.abs(np.fft.rfft(sp, axis=1)) ** 2).mean(axis=0)
+    fr = np.fft.rfftfreq(n, 1 / SR_EQ)
+    prof = []
+    for f in BANDS:
+        lo, hi = f / 2 ** (1 / 6), f * 2 ** (1 / 6)
+        prof.append(10 * np.log10(S[(fr >= lo) & (fr < hi)].mean() + 1e-15))
+    level = 20 * np.log10(float(np.sqrt((sp ** 2).mean())) + 1e-12)
+    return np.array(prof), level
+
+
+def tone_match(src, ref_prof, ref_level, out, passes: int = 3) -> str:
+    """Égalise le timbre et le niveau d'une prise sur la référence (corrections bornées, en
+    plusieurs passes : on remesure après chaque égalisation et on corrige le reste)."""
+    mid = [i for i, f in enumerate(BANDS) if 300 <= f <= 1000]
+    low = [i for i, f in enumerate(BANDS) if f < 100]
+    total = np.zeros(len(BANDS))
+    cur = src
+    for k in range(passes):
+        prof, level = voice_profile(cur)
+        diff = ref_prof - prof
+        diff = diff - diff[mid].mean()             # on ne corrige que la forme du spectre
+        diff = np.convolve(np.pad(diff, 1, mode="edge"), [0.25, 0.5, 0.25], "valid")
+        total = np.clip(total + diff * (1.0 if k == 0 else 0.8), -8, 10)
+        total[low] = 0
+        entries = ";".join(f"entry({f},{g:.2f})" for f, g in zip(BANDS, total))
+        run(["ffmpeg", "-y", "-i", src, "-ac", "1", "-ar", str(SR_EQ), "-af",
+             f"firequalizer=gain_entry='{entries}'", "-c:a", "pcm_f32le", out])
+        cur = out
+    _, level = voice_profile(out)
+    gain = ref_level - level
+    tmp = Path(str(out) + ".lvl.wav")
+    run(["ffmpeg", "-y", "-i", out, "-af", f"volume={gain:.2f}dB", "-c:a", "pcm_f32le", tmp])
+    tmp.replace(out)
+    show = ", ".join(f"{g:+.0f} dB à {f} Hz" for f, g in zip(BANDS, total) if f in (250, 1000, 3150, 6300, 12500))
+    return f"égalisation {show} ; niveau {gain:+.1f} dB"
 
 
 def scribe(path, language: str) -> list[dict]:
@@ -238,7 +296,8 @@ def main() -> None:
     ap.add_argument("episode")
     ap.add_argument("--only")
     ap.add_argument("--language", default="fr")
-    ap.add_argument("--no-denoise", action="store_true")
+    ap.add_argument("--denoise", action="store_true", help="réduction de bruit (prises bruitées seulement)")
+    ap.add_argument("--ref", help="prise de référence pour le timbre et le niveau (ex. 04 → recordings/04.*)")
     ap.add_argument("--no-tighten", action="store_true")
     ap.add_argument("--silence-db", type=int, default=-45, help="seuil de silence (défaut -45 dB)")
     ap.add_argument("--keep-retakes", action="store_true", help="ne pas couper les reprises")
@@ -250,6 +309,14 @@ def main() -> None:
     scenes = parse_script(ep / "script.md")["scenes"]
     audio = ep / "audio"
     audio.mkdir(exist_ok=True)
+    ref_prof = ref_level = None
+    if a.ref:
+        ref = [p for p in rec.glob(f"{a.ref}.*") if p.suffix.lower() in EXTS]
+        if not ref:
+            raise SystemExit(f"prise de référence introuvable : {a.ref}")
+        ref_prof, ref_level = voice_profile(ref[0])
+        ref_level -= 1.0
+        print(f"référence timbre/niveau : {ref[0].name}")
     found = 0
     for sc in scenes:
         sid = sc["id"]
@@ -263,28 +330,42 @@ def main() -> None:
             continue
         src = srcs[0]
         found += 1
-        flt = clean_filter(not a.no_denoise, not a.no_tighten, a.silence_db)
+        flt = clean_filter(a.denoise, not a.no_tighten, a.silence_db)
         # NN-debut.* (phrase d'ouverture réenregistrée à part) est placé devant la scène
         debut = [p for p in rec.glob(f"{sid}-debut.*") if p.suffix.lower() in EXTS]
-        h = file_hash(src, flt + a.language + (file_hash(debut[0], "") if debut else ""))
+        h = file_hash(src, flt + a.language + (file_hash(debut[0], "") if debut else "") + (a.ref or ""))
         meta_path, mp3 = audio / f"{sid}.json", audio / f"{sid}.mp3"
         if not a.force and mp3.exists() and meta_path.exists():
             if json.loads(meta_path.read_text()).get("hash") == h:
                 print(f"  [{sid}] en cache")
                 continue
         before = probe_duration(src)
+        tmp_files = []
+        if ref_prof is not None:
+            parts = []
+            for k, f in enumerate(([debut[0]] if debut else []) + [src]):
+                o = audio / f"{sid}.eq{k}.wav"
+                print(f"  [{sid}] {f.name} : {tone_match(f, ref_prof, ref_level, o)}", flush=True)
+                parts.append(o)
+                tmp_files.append(o)
+            if debut:
+                debut = [parts[0]]
+            src_eq = parts[-1]
+        else:
+            src_eq = src
         if debut:
             joined = audio / f"{sid}.joined.wav"
-            run(["ffmpeg", "-y", "-i", debut[0], "-i", src, "-filter_complex",
+            run(["ffmpeg", "-y", "-i", debut[0], "-i", src_eq, "-filter_complex",
                  "[0:a]aresample=44100,aformat=channel_layouts=mono[a];"
                  "[1:a]aresample=44100,aformat=channel_layouts=mono[b];"
                  "anullsrc=r=44100:cl=mono,atrim=0:0.5[s];[a][s][b]concat=n=3:v=0:a=1[o]",
                  "-map", "[o]", joined])
             before += probe_duration(debut[0])
-            src_label = f"{debut[0].name} + {src.name}"
+            src_label = f"{sid}-debut + {src.name}"
             src = joined
         else:
             src_label = src.name
+            src = src_eq
         run(["ffmpeg", "-y", "-i", src, "-vn", "-af", flt, "-ac", "1", "-ar", "44100",
              "-c:a", "libmp3lame", "-b:a", "192k", mp3])
         words = scribe_chunked(mp3, a.language, a.silence_db, audio)
@@ -308,6 +389,8 @@ def main() -> None:
                 f"{words[i]['end']:.1f}s" for i, _ in left[:5])
         if debut:
             src.unlink(missing_ok=True)
+        for f in tmp_files:
+            f.unlink(missing_ok=True)
         print(f"  [{sid}] {src_label} : {before:.1f}s → {after:.1f}s, {len(cuts)} reprise(s) coupée(s), "
               f"{cov:.0%} du script reconnu{warn}")
     if not found:

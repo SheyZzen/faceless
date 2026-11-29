@@ -72,6 +72,23 @@ def envelope(v: np.ndarray, att=0.04, rel=0.35) -> np.ndarray:
     return np.pad(full, (0, max(0, len(v) - len(full))))[: len(v)]
 
 
+def cap_under(bus: np.ndarray, voice: np.ndarray, env: np.ndarray, margin_db: float) -> np.ndarray:
+    """Pendant la parole, plafonne le bus à (niveau de la voix - marge), bloc de 50 ms par bloc
+    (gain lissé) : aucune pointe de musique ou de bruitage ne peut passer devant la voix."""
+    hop = SR // 20
+    n = len(bus) // hop
+    def lvl(a):
+        return np.sqrt((a[: n * hop] ** 2).mean(axis=1).reshape(n, hop).mean(axis=1)) + 1e-9
+    vb, bb = lvl(voice), lvl(bus)
+    sp = env[: n * hop, 0].reshape(n, hop).max(axis=1)
+    target = vb * db(-margin_db)
+    g = np.where((sp > 0.3) & (bb > target), target / bb, 1.0)
+    g = np.minimum(g, np.minimum(np.roll(g, 1), np.roll(g, -1)))          # anticipe et prolonge
+    g = np.convolve(g, np.ones(3) / 3, mode="same")
+    full = np.interp(np.arange(len(bus)), np.arange(n) * hop + hop / 2, g).astype(np.float32)
+    return bus * full[:, None]
+
+
 def main() -> None:
     slug = sys.argv[1]
     b = ROOT / "episodes" / slug / "motion" / "build"
@@ -100,22 +117,28 @@ def main() -> None:
         place(sfx, a * db(s["db"] + TRIM.get(s["name"], 0)), s["t"])
 
     env = envelope(voice)[:, None]
-    music *= db(-18) * (1 - 0.8 * env)                   # lit musical ≈ -18 dB, -14 dB de plus sous la voix
-    sfx *= db(-7) * (1 - 0.5 * env)
+    music *= db(-17) * (1 - 0.7 * env)                   # lit musical ≈ -17 dB, -10 dB de plus sous la voix
+    sfx *= db(-13) * (1 - 0.7 * env)                     # bruitages discrets, atténués sous la voix
     # écran de fin (plus de voix) : la musique remonte au niveau de la narration
     e0 = int((ev["end"] + 0.3) * SR)
     ramp = np.ones(N, np.float32)
-    ramp[e0:] = db(4)
-    ramp[e0:e0 + int(2.0 * SR)] = np.linspace(1, db(4), min(int(2.0 * SR), N - e0))
+    ramp[e0:] = db(6)
+    ramp[e0:e0 + int(2.0 * SR)] = np.linspace(1, db(6), min(int(2.0 * SR), N - e0))
     music *= ramp[:, None]
-    mix = voice + music + sfx
+    bed = cap_under(music + sfx, voice, env, 14)        # sécurité : jamais à moins de 14 dB de la voix
+    mix = voice + bed
 
     # contrôle : écart voix / (musique + bruitages) pendant la parole
     speak = env[:, 0] > 0.6
-    gap = 20 * np.log10(rms(voice[speak]) / rms((music + sfx)[speak]))
-    quiet = env[:, 0] < 0.05
+    gap = 20 * np.log10(rms(voice[speak]) / rms(bed[speak]))
+    hop = SR // 10
+    k = len(voice) // hop
+    vb = np.sqrt((voice[: k * hop] ** 2).mean(axis=1).reshape(k, hop).mean(axis=1)) + 1e-9
+    bb = np.sqrt((bed[: k * hop] ** 2).mean(axis=1).reshape(k, hop).mean(axis=1)) + 1e-9
+    spk = env[: k * hop, 0].reshape(k, hop).mean(axis=1) > 0.6
+    over = float(((20 * np.log10(vb / bb) < 10) & spk).sum() / max(spk.sum(), 1))
     print(f"voix {gap:+.1f} dB au-dessus de la musique+bruitages pendant la parole"
-          f" ({'OK' if gap >= 12 else 'TROP FORT'}) ; musique seule à {20*np.log10(rms(music[quiet]) + 1e-9):.1f} dBFS")
+          f" ({'OK' if gap >= 18 else 'TROP FORT'}) ; moments où le fond s'approche à moins de 10 dB de la voix : {over:.1%}")
 
     mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1).astype(np.float32)
     raw = b / "mix_raw.wav"
