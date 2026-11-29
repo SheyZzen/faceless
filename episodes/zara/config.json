@@ -22,12 +22,18 @@
   "card_color": "0x111111",
   "subtitle_fixes": {
     "de la couronne.": "de La Corogne.",
+    "Quand elle se trompe,": "Quand elles se trompent,",
+    "Armando Ortega": "Amancio Ortega",
     "Goa.": "GOA.",
     "Rosalia": "Rosalía",
+    "Arrêtez de deviner.": "arrêter de deviner.",
+    "avoir Remplis": "avoir rempli",
     "avoir empli": "avoir rempli",
     "porter de moins": "portés de moins",
     "battu les gens": "battu les géants",
+    "chose, hasard.": "chose… à Zara.",
     "chose. Hasard.": "chose… à Zara.",
-    "Shein est devenu": "Shein est devenue"
+    "Shein est devenu": "Shein est devenue",
+    "montagnes d'inventus.": "montagnes d'invendus."
   }
 }

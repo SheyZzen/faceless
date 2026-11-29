@@ -2,7 +2,8 @@
 
 Déposez un fichier par scène dans episodes/<slug>/recordings/, nommé par son numéro :
     recordings/01.wav   recordings/02.m4a   …   (wav, m4a, mp3, flac, ogg, webm acceptés)
-ou un seul fichier pour tout l'épisode : recordings/full.wav (il sera mis en scène 01
+Une phrase d'ouverture réenregistrée à part : recordings/01-debut.m4a (placée devant 01).
+Ou un seul fichier pour tout l'épisode : recordings/full.wav (il sera mis en scène 01
 si le script n'a qu'une scène ; sinon, découpez-le par scène).
 
     python tools/import_voice.py zara                 # toutes les scènes trouvées
@@ -22,6 +23,8 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import unicodedata
 
 import requests
@@ -71,6 +74,83 @@ quatorze quinze seize vingt vingts trente quarante cinquante soixante cent cents
 millions milliard milliards et virgule""".split())
 
 
+def silence_points(path, thr: int) -> list[float]:
+    """Milieux des silences (≥ 0,25 s) : points de coupe sûrs, jamais au milieu d'un mot."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                        f"silencedetect=n={thr}dB:d=0.25", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    return [(a_ + b_) / 2 for a_, b_ in zip(starts, ends)]
+
+
+def scribe_chunked(path, language: str, thr: int, tmpdir, target: float = 15.0,
+                   hard_max: float = 25.0) -> list[dict]:
+    """Transcrit par morceaux courts coupés dans les silences.
+
+    Sur un long fichier, Scribe « lisse » parfois les phrases redites (il étire un mot
+    sur plusieurs secondes au lieu de transcrire la reprise) : la détection des reprises
+    devient alors impossible. Par morceaux de ~15 s, la transcription reste verbatim.
+    """
+    total = probe_duration(path)
+    pts = silence_points(path, thr)
+    bounds, start = [], 0.0
+    while total - start > hard_max:
+        cands = [p for p in pts if start + 6 <= p <= start + hard_max]
+        cut = min(cands, key=lambda p: abs(p - start - target)) if cands else start + target
+        bounds.append((start, cut))
+        start = cut
+    bounds.append((start, total))
+
+    def one(k_b):
+        k, (b0, b1) = k_b
+        piece = tmpdir / f"chunk_{k:03d}.mp3"
+        run(["ffmpeg", "-y", "-ss", f"{b0:.3f}", "-t", f"{b1 - b0:.3f}", "-i", path,
+             "-c:a", "libmp3lame", "-b:a", "192k", piece])
+        ws = scribe(piece, language)
+        piece.unlink(missing_ok=True)
+        return [dict(w, start=w["start"] + b0, end=w["end"] + b0) for w in ws]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parts = list(pool.map(one, enumerate(bounds)))
+    return [w for part in parts for w in part]
+
+
+def suspicious(words: list[dict], total: float) -> list[tuple[int, int]]:
+    """Indices (i, j) encadrant un passage probablement mal transcrit :
+    trou > 1 s entre deux mots (les pauses ont été ramenées à 0,35 s) ou mot étiré > 1,5 s."""
+    spans = []
+    for i, w in enumerate(words):
+        if w["end"] - w["start"] > 1.5:
+            spans.append((i, i))
+        if i + 1 < len(words) and words[i + 1]["start"] - w["end"] > 1.0:
+            spans.append((i, i + 1))
+    if words and words[0]["start"] > 1.0:
+        spans.append((0, 0))
+    if words and total - words[-1]["end"] > 1.0:
+        spans.append((len(words) - 1, len(words) - 1))
+    return spans
+
+
+def refine(path, words: list[dict], language: str, tmpdir) -> tuple[list[dict], int]:
+    """Retranscrit isolément chaque passage suspect et remplace ses mots."""
+    total = probe_duration(path)
+    fixed = 0
+    for i, j in reversed(suspicious(words, total)):
+        lo, hi = max(i - 2, 0), min(j + 2, len(words) - 1)
+        t0 = 0.0 if lo == 0 else (words[lo - 1]["end"] + words[lo]["start"]) / 2
+        t1 = total if hi == len(words) - 1 else (words[hi]["end"] + words[hi + 1]["start"]) / 2
+        piece = tmpdir / "refine.mp3"
+        run(["ffmpeg", "-y", "-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", path,
+             "-c:a", "libmp3lame", "-b:a", "192k", piece])
+        new = [dict(w, start=w["start"] + t0, end=w["end"] + t0) for w in scribe(piece, language)]
+        piece.unlink(missing_ok=True)
+        if len(new) > hi - lo + 1:                 # la retranscription a trouvé des mots en plus
+            words[lo:hi + 1] = new
+            fixed += 1
+    return words, fixed
+
+
 def norm(s: str) -> list[str]:
     s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
     return re.findall(r"[a-z0-9]+", s)
@@ -100,13 +180,16 @@ def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: in
     cuts, i = [], 0
     while i < len(toks):
         hit = None
-        for n in range(8, min_n - 1, -1):
+        for n in range(8, 1, -1):
             seq = toks[i:i + n]
             if len(seq) < n or not all(seq):
                 continue
             reach = long_window if n >= long_n else window
             for j in range(i + 1, min(i + n + reach, len(toks) - n + 1)):
                 if toks[j:j + n] == seq:
+                    # 2 mots seulement : accepté si un mot coupé (« é-- ») trahit l'hésitation
+                    if n < min_n and not any(words[k]["text"].endswith("-") for k in range(i, j)):
+                        continue
                     phrase = " " + " ".join(seq) + " "
                     if script.count(phrase) >= 2:      # répétition voulue
                         continue
@@ -181,16 +264,33 @@ def main() -> None:
         src = srcs[0]
         found += 1
         flt = clean_filter(not a.no_denoise, not a.no_tighten, a.silence_db)
-        h = file_hash(src, flt + a.language)
+        # NN-debut.* (phrase d'ouverture réenregistrée à part) est placé devant la scène
+        debut = [p for p in rec.glob(f"{sid}-debut.*") if p.suffix.lower() in EXTS]
+        h = file_hash(src, flt + a.language + (file_hash(debut[0], "") if debut else ""))
         meta_path, mp3 = audio / f"{sid}.json", audio / f"{sid}.mp3"
         if not a.force and mp3.exists() and meta_path.exists():
             if json.loads(meta_path.read_text()).get("hash") == h:
                 print(f"  [{sid}] en cache")
                 continue
         before = probe_duration(src)
+        if debut:
+            joined = audio / f"{sid}.joined.wav"
+            run(["ffmpeg", "-y", "-i", debut[0], "-i", src, "-filter_complex",
+                 "[0:a]aresample=44100,aformat=channel_layouts=mono[a];"
+                 "[1:a]aresample=44100,aformat=channel_layouts=mono[b];"
+                 "anullsrc=r=44100:cl=mono,atrim=0:0.5[s];[a][s][b]concat=n=3:v=0:a=1[o]",
+                 "-map", "[o]", joined])
+            before += probe_duration(debut[0])
+            src_label = f"{debut[0].name} + {src.name}"
+            src = joined
+        else:
+            src_label = src.name
         run(["ffmpeg", "-y", "-i", src, "-vn", "-af", flt, "-ac", "1", "-ar", "44100",
              "-c:a", "libmp3lame", "-b:a", "192k", mp3])
-        words = scribe(mp3, a.language)
+        words = scribe_chunked(mp3, a.language, a.silence_db, audio)
+        words, refined = refine(mp3, words, a.language, audio)
+        if refined:
+            print(f"  [{sid}] {refined} passage(s) retranscrit(s) isolément (parole manquée au 1er passage)")
         cuts = [] if a.keep_retakes else find_retakes(words, sc["text"])
         for c0, c1, txt in cuts:
             print(f"  [{sid}] reprise coupée {c0:6.2f}–{c1:6.2f}s : « {txt} »")
@@ -198,11 +298,17 @@ def main() -> None:
             words = apply_cuts(mp3, words, cuts, audio / f"{sid}.tmp.mp3")
         after = probe_duration(mp3)
         cov = coverage(sc["text"], words)
-        meta_path.write_text(json.dumps({"hash": h, "source": "recording", "file": src.name,
+        meta_path.write_text(json.dumps({"hash": h, "source": "recording", "file": src_label,
                                          "cuts": [c[:2] for c in cuts], "words": words},
                                         ensure_ascii=False), encoding="utf-8")
         warn = "  ⚠️ passage oublié ou mal compris ? Comparez avec le script" if cov < 0.85 else ""
-        print(f"  [{sid}] {src.name} : {before:.1f}s → {after:.1f}s, {len(cuts)} reprise(s) coupée(s), "
+        left = suspicious(words, after)
+        if left:
+            warn += "  ⚠️ passages encore suspects (pause longue ou mot étiré) à : " + ", ".join(
+                f"{words[i]['end']:.1f}s" for i, _ in left[:5])
+        if debut:
+            src.unlink(missing_ok=True)
+        print(f"  [{sid}] {src_label} : {before:.1f}s → {after:.1f}s, {len(cuts)} reprise(s) coupée(s), "
               f"{cov:.0%} du script reconnu{warn}")
     if not found:
         raise SystemExit(f"aucun enregistrement dans {rec} (fichiers attendus : 01.wav, 02.m4a, …)")
