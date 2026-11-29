@@ -76,6 +76,16 @@ const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, tail: M.TAIL
 fs.writeFileSync(path.join(build, "audio_events.json"), JSON.stringify(meta, null, 1));
 const total = Math.round((meta.end + meta.tail) * fps);
 console.log(`${meta.shots} plans, ${meta.sfx.length} effets sonores, ${meta.music.length} musiques, ${(total / fps).toFixed(1)} s`);
+// contrôle : une image toutes les 0,4 s (les repères évalués pendant le dessin échouent ici, pas en plein rendu)
+{
+  const bad = await p0.evaluate((n) => {
+    const errs = [];
+    for (let f = 0; f < n; f += 10) { try { M.renderFrame(f); } catch (e) { errs.push(`image ${f} (${(f / M.fps).toFixed(1)} s) : ${e.message}`); } }
+    return [...new Set(errs.map((e) => e.replace(/^image \d+ \([\d.]+ s\) : /, "")))].map((m) => errs.find((e) => e.endsWith(m)));
+  }, total);
+  if (bad.length) { console.error("ERREURS de rendu :\n  " + bad.join("\n  ")); await browser.close(); process.exit(1); }
+  console.log(`contrôle : ${Math.ceil(total / 10)} images testées sans erreur`);
+}
 if (flag("check")) { await browser.close(); process.exit(0); }
 
 if (opt("stills")) {
