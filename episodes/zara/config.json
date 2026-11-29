@@ -19,5 +19,15 @@
   "subtitles": true,
   "subtitle_font": "Inter",
   "subtitle_words": 5,
-  "card_color": "0x111111"
+  "card_color": "0x111111",
+  "subtitle_fixes": {
+    "de la couronne.": "de La Corogne.",
+    "Goa.": "GOA.",
+    "Rosalia": "Rosalía",
+    "avoir empli": "avoir rempli",
+    "porter de moins": "portés de moins",
+    "battu les gens": "battu les géants",
+    "chose. Hasard.": "chose… à Zara.",
+    "Shein est devenu": "Shein est devenue"
+  }
 }

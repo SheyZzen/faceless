@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from common import episode_dir, load_config, parse_script, probe_duration, run
@@ -77,6 +78,31 @@ def words_from_alignment(al: dict) -> list[dict]:
         t1 = b
     if cur:
         words.append({"text": cur, "start": t0, "end": t1})
+    return words
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
+    return " ".join(re.findall(r"[a-z0-9]+", s))
+
+
+def apply_fixes(words: list[dict], fixes: dict) -> list[dict]:
+    """Corrige les mots mal transcrits (config "subtitle_fixes": {"mal compris": "correct"})."""
+    for wrong, right in fixes.items():
+        target = _norm(wrong)
+        n = len(wrong.split())
+        i = 0
+        while i + n <= len(words):
+            if _norm(" ".join(w["text"] for w in words[i:i + n])) == target:
+                new = right.split()
+                t0, t1 = words[i]["start"], words[i + n - 1]["end"]
+                step = (t1 - t0) / len(new)
+                words[i:i + n] = [{"text": x, "start": t0 + k * step, "end": t0 + (k + 1) * step}
+                                  for k, x in enumerate(new)]
+                i += len(new)
+            else:
+                i += 1
     return words
 
 
@@ -160,6 +186,7 @@ def main() -> None:
         if cfg["subtitles"] and meta.exists():
             m = json.loads(meta.read_text())
             words = m.get("words") or (words_from_alignment(m["alignment"]) if m.get("alignment") else [])
+            words = apply_fixes(words, cfg.get("subtitle_fixes") or {})
             if words:
                 for c in chunk(words, cfg["subtitle_words"]):
                     text = " ".join(w["text"] for w in c).rstrip(",;:")

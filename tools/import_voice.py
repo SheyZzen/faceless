@@ -86,11 +86,13 @@ def coverage(script_text: str, spoken: list[dict]) -> float:
     return sum(1 for w in a if w in b) / max(len(a), 1)
 
 
-def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: int = 15):
+def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: int = 15,
+                 long_window: int = 45, long_n: int = 5):
     """Repère les reprises : une suite d'au moins min_n mots redite peu après.
 
     On garde la DERNIÈRE prise : la zone coupée va du début de la première prise au
-    début de la suivante (faux départ, « pardon », hésitation compris). Une répétition
+    début de la suivante (faux départ, « pardon », hésitation compris). Les reprises
+    lointaines (passage entier redit) exigent au moins long_n mots identiques. Une répétition
     présente dans le script lui-même (effet de style) n'est pas coupée.
     """
     toks = [" ".join(norm(w["text"])) for w in words]
@@ -102,7 +104,8 @@ def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: in
             seq = toks[i:i + n]
             if len(seq) < n or not all(seq):
                 continue
-            for j in range(i + 1, min(i + n + window, len(toks) - n + 1)):
+            reach = long_window if n >= long_n else window
+            for j in range(i + 1, min(i + n + reach, len(toks) - n + 1)):
                 if toks[j:j + n] == seq:
                     phrase = " " + " ".join(seq) + " "
                     if script.count(phrase) >= 2:      # répétition voulue
