@@ -55,13 +55,16 @@ def place(bus: np.ndarray, a: np.ndarray, t: float) -> None:
     bus[s:s + n] += a[:n]
 
 
-def envelope(v: np.ndarray, att=0.04, rel=0.35) -> np.ndarray:
+def envelope(v: np.ndarray, att=0.04, rel=0.35, hold=0.0) -> np.ndarray:
     """Enveloppe de la voix (0..1) lissée, un point par bloc de 10 ms, ré-échantillonnée."""
     hop = SR // 100
     m = np.abs(v).mean(axis=1)
     blocks = m[: len(m) // hop * hop].reshape(-1, hop).max(axis=1)
     ref = np.percentile(blocks[blocks > 1e-4], 90) if np.any(blocks > 1e-4) else 1
     x = np.clip(blocks / (ref * 0.35), 0, 1)
+    if hold > 0:                                   # maintien : max glissant sur « hold » secondes
+        k = max(1, int(hold * 100))
+        x = np.lib.stride_tricks.sliding_window_view(np.pad(x, (k, 0), mode="edge"), k + 1).max(axis=1)
     ka, kr = 1 - np.exp(-0.01 / att), 1 - np.exp(-0.01 / rel)
     out = np.zeros_like(x)
     acc = 0.0
@@ -119,9 +122,23 @@ def main() -> None:
         place(sfx, a * db(s["db"] + TRIM.get(s["name"], 0)), s["t"])
 
     env = envelope(voice)[:, None]
-    music_db = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--music-db=")), -16))
-    duck = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--duck=")), 0.65))
-    music *= db(music_db) * (1 - duck * env)              # lit musical, atténué sous la voix
+    phrase = envelope(voice, att=0.15, rel=0.9, hold=0.45)[:, None]   # présence de voix à l'échelle de la phrase
+    # fond d'ambiance : comble les micro-silences absolus créés par la réduction de bruit du téléphone
+    rng = np.random.default_rng(7)
+    L = 10 * SR                                 # bruit rose doux de 10 s (spectre en 1/f, coupé au-delà de 6 kHz)
+    spec = np.fft.rfft(rng.standard_normal((L, 2)), axis=0)
+    f = np.fft.rfftfreq(L, 1 / SR)
+    shape = 1 / np.sqrt(np.maximum(f, 20)) * (1 / (1 + (f / 6000) ** 4))
+    loop = np.fft.irfft(spec * shape[:, None], n=L, axis=0).astype(np.float32)
+    pink = np.tile(loop, (N // L + 1, 1))[:N]
+    room = pink / rms(pink) * db(-62)
+    room[: int(0.2 * SR)] *= np.linspace(0, 1, int(0.2 * SR))[:, None]
+    re0 = int((ev["end"] + 0.5) * SR)
+    room[re0:] = 0
+    voice = voice + room
+    music_db = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--music-db=")), -17.5))
+    duck = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--duck=")), 0.55))
+    music *= db(music_db) * (1 - duck * phrase)           # lit musical, atténué par phrase (pas de pompage)
     sfx *= db(-13) * (1 - 0.7 * env)                     # bruitages discrets, atténués sous la voix
     # écran de fin (plus de voix) : la musique remonte au niveau de la narration
     e0 = int((ev["end"] + 0.3) * SR)
@@ -129,7 +146,8 @@ def main() -> None:
     ramp[e0:] = db(6)
     ramp[e0:e0 + int(2.0 * SR)] = np.linspace(1, db(6), min(int(2.0 * SR), N - e0))
     music *= ramp[:, None]
-    bed = cap_under(music + sfx, voice, env, 10)        # sécurité : jamais à moins de 10 dB de la voix
+    sfx = cap_under(sfx, voice, env, 10)                # sécurité anti-pointes : bruitages uniquement
+    bed = music + sfx
     mix = voice + bed
 
     # contrôle : écart voix / (musique + bruitages) pendant la parole
