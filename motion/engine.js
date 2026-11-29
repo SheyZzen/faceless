@@ -2,7 +2,7 @@
 // Une vidéo = une liste de « plans » (shots) placés sur la timeline de la narration.
 /* global TIMELINE, GEO, ICONS */
 const M = (window.M = {});
-M.W = 1920; M.H = 1080; M.fps = TIMELINE.fps;
+[M.W, M.H] = window.MOTION_SIZE || [1920, 1080]; M.fps = TIMELINE.fps;   // 1080×1920 pour les Shorts natifs
 M.TAIL = 0;                                  // secondes ajoutées après la narration (écran de fin)
 M.C = { black: "#101010", white: "#F2F0EA", anth: "#292929", red: "#A52A2A", beige: "#C8B99D",
   grey: "#8C8981", dim: "#4A4844", line: "#2F2F2F", redHi: "#C2413A" };
@@ -402,6 +402,7 @@ M.drawSubs = (ctx, t) => {
 
 // ---------- titre de chapitre ---------------------------------------------------------------
 M.chapter = (ctx, t, t0, num, title, hold = 3.6) => {
+  if (M.noChapter) return;
   const a = M.env(t, t0, t0 + hold, 0.5, 0.6);
   if (a <= 0) return;
   const x = 110, y = 150;
@@ -431,7 +432,8 @@ M.renderFrame = (f) => {
   const t = f / M.fps, ctx = M.ctx;
   const k = M.shotAt(t), s = M.shots[k];
   const tr = s.tin;
-  if (k > 0 && tr.type !== "cut" && t < s.t0 + tr.dur) {
+  const skipTr = M.trSkip && M.trSkip(s.t0, t);       // Shorts : pas de transition depuis un plan hors passage
+  if (k > 0 && tr.type !== "cut" && t < s.t0 + tr.dur && !skipTr) {
     const p = M.e.inOutCubic(M.clamp((t - s.t0) / tr.dur));
     const a = M._A.getContext("2d"), b = M._B.getContext("2d");
     drawShot(a, M.shots[k - 1], t); drawShot(b, s, t);

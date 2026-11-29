@@ -185,6 +185,34 @@ Copier `motion/build/sous-titres.srt` dans `out/`. Calculer les **chapitres** de
 - Son : niveau par partie (`ebur128`) homogène ; timbre début vs référence ≤ 2 dB ; pas de trou (< -60 dBFS).
 - Dire honnêtement ce qui n'a pas été vérifié (« je ne peux pas écouter : ce sont des mesures »).
 
+### Étape 12 — Shorts (2 à 3 par vidéo longue, à faire systématiquement)
+Une fois le mixage final fait (`motion/build/mix.wav` à jour), choisir **3 passages autonomes de 15 à 55 s**
+(une seule idée, un chiffre ou une anecdote forte, débuts/fins de phrase propres) et les décrire dans
+`episodes/<slug>/motion/shorts.json` :
+```json
+[{ "id": "zorba", "kicker": "ZARA · L'ORIGINE", "title": ["Le nom *ZARA* est né", "d'un refus"], "native": false,
+   "ranges": [{ "from": ["03", "Puis, en mai 1975"], "to": ["03", "retenir : Zara"] },
+              { "from": ["03", "À ce moment-là"], "to": ["03", "ce qui va suivre"], "post": 0.6 }] }]
+```
+- `title` : l'accroche en 2 lignes courtes (`*mot*` = rouge). `ranges` : un ou plusieurs passages (repères de narration,
+  `{"after": t}` pour viser une occurrence précise). `pre`/`post` : marges en secondes (0,15 / 0,45 par défaut).
+- **Option A, `native: false`** (les 3 Shorts) : recadrage automatique — scène 16:9 au centre, accroche en haut,
+  gros sous-titres mot à mot (mot prononcé en rouge), bouton « l'histoire complète sur la chaîne » les 3 dernières
+  secondes, barre de progression. Aucune scène à écrire.
+- **Option B, `native: true`** (le meilleur des 3, celui au plus fort potentiel) : animation verticale dédiée dans
+  `episodes/<slug>/motion/shorts/<id>/*.js` (même API, `M.W = 1080`, `M.H = 1920`). Zone utile y 150 → 1180 (sous-titres
+  à 1450 et bouton à 1230 ajoutés automatiquement ; l'interface YouTube couvre le bas et la droite).
+  Modèle : `episodes/zara/motion/shorts/x37v/01_x37.js`.
+```bash
+node motion/shorts.mjs <slug> --stills zorba:0.2,zorba:9          # contrôle (secondes du Short)
+node motion/shorts.mjs <slug>                                    # → out/shorts/<slug>_short_<id>.mp4 (≈ 30 s de calcul par Short)
+```
+Le son est découpé dans le mix final (fondus aux raccords, -14 LUFS). L'outil démarre chaque passage sur une image
+nette (pas de transition venant d'un plan hors passage) et masque les « CHAPITRE N ».
+Contrôler : 1re image de chaque Short, chaque raccord entre passages, la fin (bouton + sous-titres sans chevauchement).
+Publication : < 60 s, titre = accroche, 2-3 hashtags, **lier chaque Short à la vidéo longue** (« vidéo associée »),
+un Short tous les 2-3 jours après la sortie de la vidéo longue. Écrire les textes dans `out/shorts/publication.md`.
+
 ## 4. Pièges déjà rencontrés (ne pas les reproduire)
 
 | Problème | Cause | Parade |
