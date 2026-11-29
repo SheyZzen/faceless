@@ -34,7 +34,7 @@ Finitions optionnelles (animations de chiffres, cartes, étalonnage) : skill **v
 Texte narré…
 ```
 
-- Requêtes de visuels **en anglais** (Pexels). 2 à 5 par scène ; elles se partagent la durée de la scène.
+- Requêtes de visuels **en anglais** (Pexels), 3 à 5 par scène. Chaque requête télécharge `clips_per_query` clips (3 par défaut), et le montage change de plan au moins toutes les `shot_max_s` secondes (6 par défaut), en alternant les requêtes.
 - `photo:` = photo animée (zoom lent). `file:` = votre fichier dans le dossier de l'épisode.
 - `<!-- … -->` = notes non lues.
 

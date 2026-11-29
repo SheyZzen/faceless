@@ -8,8 +8,8 @@ Règles d'écriture :
   - Chiffres arrondis à l'oral (« près de 30 milliards », pas « 29,87 »), dates en toutes lettres si besoin.
   - Chaque fait vérifiable a sa source dans notes/recherche.md.
   - Écrire les nombres et sigles comme ils doivent être prononcés (« H et M », « deux mille dix-huit »).
-Visuels (une ligne « > visuels: » par scène, requêtes Pexels EN ANGLAIS, 2 à 5 par scène,
-un changement de plan toutes les 3–6 s) :
+Visuels (une ligne « > visuels: » par scène, requêtes Pexels EN ANGLAIS, 3 à 5 par scène ;
+chaque requête donne plusieurs clips et le montage change de plan toutes les 6 s max) :
   requête vidéo ; photo: requête photo ; file: assets/mon_fichier.png (cartes, graphiques, logos)
 -->
 

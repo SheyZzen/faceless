@@ -25,12 +25,15 @@ def vid_args(cfg: dict, draft: bool) -> list:
             "-crf", "28" if draft else "19", "-pix_fmt", "yuv420p", "-r", cfg["fps"], "-an"]
 
 
-def clip_video(src: Path, frames: int, cfg: dict, out: Path, draft: bool) -> None:
+def clip_video(src: Path, frames: int, cfg: dict, out: Path, draft: bool, start: float = 0.0) -> None:
     W, H = cfg["resolution"]
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
           f"fps={cfg['fps']},setsar=1,format=yuv420p")
-    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", src, "-frames:v", frames, "-vf", vf,
-         *vid_args(cfg, draft), out])
+    # à la réutilisation d'un même clip, on démarre plus loin pour montrer un autre passage
+    length = probe_duration(src)
+    ss = start % length if length > 1 else 0.0
+    run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{ss:.2f}", "-i", src, "-frames:v", frames,
+         "-vf", vf, *vid_args(cfg, draft), out])
 
 
 def clip_image(src: Path, frames: int, cfg: dict, out: Path, draft: bool, idx: int) -> None:
@@ -133,17 +136,24 @@ def main() -> None:
         voice_parts.append(wav)
 
         vis = [v for v in manifest.get(sid, []) if (ep / v["file"]).exists()]
+        # nombre de plans : au moins un par visuel, et aucun plan plus long que shot_max_s
         n = max(len(vis), 1)
+        if vis:
+            n = max(n, -(-frames // round(cfg["shot_max_s"] * fps)))
         split = [frames // n + (1 if k < frames % n else 0) for k in range(n)]
-        print(f"  [{sid}] {dur:5.1f}s  {len(vis)} visuel(s)  {sc['label']}")
+        print(f"  [{sid}] {dur:5.1f}s  {len(vis)} visuel(s), {n} plan(s)  {sc['label']}")
         for k in range(n):
-            out = work / f"clip_{sid}_{k}.mp4"
+            out = work / f"clip_{sid}_{k:03d}.mp4"
             if not vis:
                 clip_card(sc["label"], split[k], cfg, out, a.draft, work)
-            elif vis[k]["kind"] == "image":
-                clip_image(ep / vis[k]["file"], split[k], cfg, out, a.draft, k)
+                clips.append(out)
+                continue
+            v = vis[k % len(vis)]
+            reuse = k // len(vis)
+            if v["kind"] == "image":
+                clip_image(ep / v["file"], split[k], cfg, out, a.draft, k)
             else:
-                clip_video(ep / vis[k]["file"], split[k], cfg, out, a.draft)
+                clip_video(ep / v["file"], split[k], cfg, out, a.draft, start=reuse * cfg["shot_max_s"])
             clips.append(out)
         credits += [v["credit"] for v in vis if v.get("credit") and v["credit"] != "propre"]
 

@@ -20,6 +20,8 @@ DEFAULT_CONFIG = {
     "resolution": [1920, 1080],
     "fps": 30,
     "scene_pad_s": 0.35,              # respiration après chaque scène
+    "shot_max_s": 6,                  # durée max d'un plan avant de changer d'image
+    "clips_per_query": 3,             # résultats Pexels téléchargés par requête visuelle
     "music": None,                    # ex. "assets/music.mp3" (libre de droits)
     "music_volume": 0.22,
     "subtitles": True,

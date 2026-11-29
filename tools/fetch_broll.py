@@ -40,22 +40,21 @@ def best_file(video: dict, width: int) -> dict | None:
     return min(big, key=lambda f: f["width"]) if big else max(files, key=lambda f: f["width"])
 
 
-def search(kind: str, query: str, width: int, used: set, skip: int) -> dict | None:
+def search(kind: str, query: str, used: set) -> list[dict]:
+    """Résultats Pexels pas encore utilisés dans l'épisode, du plus pertinent au moins pertinent."""
     if kind == "video":
         r = requests.get(f"{API}/videos/search", headers=h(), timeout=60, params={
-            "query": query, "orientation": "landscape", "per_page": 15, "size": "medium"})
+            "query": query, "orientation": "landscape", "per_page": 20, "size": "medium"})
     else:
         r = requests.get(f"{API}/v1/search", headers=h(), timeout=60, params={
-            "query": query, "orientation": "landscape", "per_page": 15})
+            "query": query, "orientation": "landscape", "per_page": 20})
     if r.status_code != 200:
         raise SystemExit(f"Pexels {r.status_code} : {r.text[:300]}")
     items = r.json().get("videos" if kind == "video" else "photos", [])
     items = [it for it in items if f"{kind}:{it['id']}" not in used]
     if kind == "video":
         items = [it for it in items if 3 <= it.get("duration", 0) <= 60]
-    if not items:
-        return None
-    return items[min(skip, len(items) - 1)]
+    return items
 
 
 def download(url: str, dest: Path) -> None:
@@ -70,7 +69,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--only", help="numéro de scène")
-    ap.add_argument("--refresh", action="store_true", help="prendre un autre résultat")
+    ap.add_argument("--refresh", action="store_true", help="remplacer par d'autres résultats")
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
@@ -87,41 +86,50 @@ def main() -> None:
         sid = sc["id"]
         if a.only and sid != a.only.zfill(2):
             continue
-        old = {e["query"]: e for e in manifest.get(sid, [])}
-        out = []
+        old: dict[str, list] = {}
+        for e in manifest.get(sid, []):
+            old.setdefault(e["query"], []).append(e)
+        per_query: list[list[dict]] = []
         for k, item in enumerate(sc["visuals"]):
             if item.lower().startswith("file:"):
                 rel = item.split(":", 1)[1].strip()
                 if not (ep / rel).exists():
                     print(f"  [{sid}] ATTENTION fichier absent : {rel}")
-                out.append({"query": item, "file": rel, "kind": "image" if Path(rel).suffix.lower()
-                            in (".png", ".jpg", ".jpeg", ".webp") else "video", "credit": "propre"})
+                per_query.append([{"query": item, "file": rel, "kind": "image" if Path(rel).suffix.lower()
+                                   in (".png", ".jpg", ".jpeg", ".webp") else "video", "credit": "propre"}])
                 continue
             kind, q = ("photo", item.split(":", 1)[1].strip()) if item.lower().startswith("photo:") else ("video", item)
-            prev = old.get(item)
-            if prev and not a.refresh and (ep / prev["file"]).exists():
-                out.append(prev)
+            prev = [e for e in old.get(item, []) if (ep / e["file"]).exists()]
+            if prev and not a.refresh:
+                per_query.append(prev)
                 continue
-            res = search(kind, q, width, used, skip=1 if a.refresh else 0)
-            if not res:
+            got = []
+            for res in search(kind, q, used):
+                if len(got) >= cfg["clips_per_query"]:
+                    break
+                if kind == "video":
+                    f = best_file(res, width)
+                    if not f:
+                        continue
+                    dest = broll / f"{sid}_{k}_{res['id']}.mp4"
+                    download(f["link"], dest)
+                    credit = f"{res['user']['name']} (Pexels) {res['url']}"
+                else:
+                    dest = broll / f"{sid}_{k}_{res['id']}.jpg"
+                    download(res["src"]["large2x"], dest)
+                    credit = f"{res['photographer']} (Pexels) {res['url']}"
+                uid = f"{kind}:{res['id']}"
+                used.add(uid)
+                got.append({"query": item, "file": str(dest.relative_to(ep)),
+                            "kind": "video" if kind == "video" else "image", "uid": uid, "credit": credit})
+            if not got:
                 print(f"  [{sid}] aucun résultat pour « {item} » — reformulez (en anglais)")
-                continue
-            if kind == "video":
-                f = best_file(res, width)
-                if not f:
-                    continue
-                dest = broll / f"{sid}_{k}_{res['id']}.mp4"
-                download(f["link"], dest)
-                credit = f"{res['user']['name']} (Pexels) {res['url']}"
             else:
-                dest = broll / f"{sid}_{k}_{res['id']}.jpg"
-                download(res["src"]["large2x"], dest)
-                credit = f"{res['photographer']} (Pexels) {res['url']}"
-            uid = f"{kind}:{res['id']}"
-            used.add(uid)
-            out.append({"query": item, "file": str(dest.relative_to(ep)),
-                        "kind": "video" if kind == "video" else "image", "uid": uid, "credit": credit})
-            print(f"  [{sid}] {item} → {dest.name}")
+                print(f"  [{sid}] {item} → {len(got)} fichier(s)")
+            per_query.append(got)
+        # alterner les requêtes (a1, b1, c1, a2, b2…) pour varier les plans qui se suivent
+        out = [lst[i] for i in range(max((len(l) for l in per_query), default=0))
+               for lst in per_query if i < len(lst)]
         manifest[sid] = out
         man_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"manifest : {man_path}")
