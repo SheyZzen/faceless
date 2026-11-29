@@ -80,6 +80,8 @@ def cap_under(bus: np.ndarray, voice: np.ndarray, env: np.ndarray, margin_db: fl
     def lvl(a):
         return np.sqrt((a[: n * hop] ** 2).mean(axis=1).reshape(n, hop).mean(axis=1)) + 1e-9
     vb, bb = lvl(voice), lvl(bus)
+    # niveau de voix lissé sur ~0,5 s : on ne réagit pas aux creux entre deux syllabes
+    vb = np.sqrt(np.convolve(vb ** 2, np.ones(9) / 9, mode="same")) + 1e-9
     sp = env[: n * hop, 0].reshape(n, hop).max(axis=1)
     target = vb * db(-margin_db)
     g = np.where((sp > 0.3) & (bb > target), target / bb, 1.0)
@@ -117,7 +119,9 @@ def main() -> None:
         place(sfx, a * db(s["db"] + TRIM.get(s["name"], 0)), s["t"])
 
     env = envelope(voice)[:, None]
-    music *= db(-17) * (1 - 0.7 * env)                   # lit musical ≈ -17 dB, -10 dB de plus sous la voix
+    music_db = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--music-db=")), -16))
+    duck = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--duck=")), 0.65))
+    music *= db(music_db) * (1 - duck * env)              # lit musical, atténué sous la voix
     sfx *= db(-13) * (1 - 0.7 * env)                     # bruitages discrets, atténués sous la voix
     # écran de fin (plus de voix) : la musique remonte au niveau de la narration
     e0 = int((ev["end"] + 0.3) * SR)
@@ -125,7 +129,7 @@ def main() -> None:
     ramp[e0:] = db(6)
     ramp[e0:e0 + int(2.0 * SR)] = np.linspace(1, db(6), min(int(2.0 * SR), N - e0))
     music *= ramp[:, None]
-    bed = cap_under(music + sfx, voice, env, 14)        # sécurité : jamais à moins de 14 dB de la voix
+    bed = cap_under(music + sfx, voice, env, 10)        # sécurité : jamais à moins de 10 dB de la voix
     mix = voice + bed
 
     # contrôle : écart voix / (musique + bruitages) pendant la parole
@@ -134,11 +138,16 @@ def main() -> None:
     hop = SR // 10
     k = len(voice) // hop
     vb = np.sqrt((voice[: k * hop] ** 2).mean(axis=1).reshape(k, hop).mean(axis=1)) + 1e-9
+    vb = np.sqrt(np.convolve(vb ** 2, np.ones(5) / 5, mode="same")) + 1e-9   # niveau perçu (~0,5 s)
     bb = np.sqrt((bed[: k * hop] ** 2).mean(axis=1).reshape(k, hop).mean(axis=1)) + 1e-9
     spk = env[: k * hop, 0].reshape(k, hop).mean(axis=1) > 0.6
     over = float(((20 * np.log10(vb / bb) < 10) & spk).sum() / max(spk.sum(), 1))
+    mgap = 20 * np.log10(rms(voice[speak]) / rms(music[speak]))
+    pause = (env[:, 0] < 0.05) & (np.arange(N) < int(ev["end"] * SR))
+    mpause = 20 * np.log10(rms(voice[speak]) / rms(music[pause]))
+    print(f"musique : {mgap:+.1f} dB sous la voix pendant la parole, {mpause:+.1f} dB sous le niveau de la voix entre les phrases")
     print(f"voix {gap:+.1f} dB au-dessus de la musique+bruitages pendant la parole"
-          f" ({'OK' if gap >= 18 else 'TROP FORT'}) ; moments où le fond s'approche à moins de 10 dB de la voix : {over:.1%}")
+          f" ({'OK' if gap >= 14 else 'TROP FORT'}) ; moments où le fond s'approche à moins de 10 dB de la voix : {over:.1%}")
 
     mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1).astype(np.float32)
     raw = b / "mix_raw.wav"
