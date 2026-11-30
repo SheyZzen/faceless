@@ -7,9 +7,9 @@ Indications de réalisation : notes/realisation.md
 
 ## 01 — Accroche
 > visuels: stratosphere earth from above; hot air balloon rising; skydiver freefall; photo: earth curvature space
-14 octobre 2012. Au-dessus du Nouveau-Mexique, à près de trente-neuf kilomètres d'altitude, un homme se tient au bord d'une capsule. Sous ses pieds, la courbure de la Terre. Il s'appelle Felix Baumgartner. Il saute.
+14 octobre 2012. Au-dessus du Nouveau-Mexique, à près de 39 kilomètres d'altitude, un homme se tient au bord d'une capsule. Sous ses pieds, la courbure de la Terre. Il s'appelle Felix Baumgartner. Il saute.
 
-Sur YouTube, plus de huit millions de flux simultanés suivent la chute en direct. Un record. Le précédent tournait autour d'un demi-million.
+Sur YouTube, plus de 8 millions de flux simultanés suivent la chute en direct. Un record. Le précédent tournait autour de 500 000.
 
 Cette mission n'a été organisée ni par la NASA, ni par une chaîne de télévision. Derrière, il y a une entreprise qui vend une boisson sucrée en petite canette.
 
@@ -29,11 +29,11 @@ Là où d'autres verraient un remède pour routiers, lui voit autre chose. En Oc
 
 ## 03 — L'associé thaïlandais
 > visuels: business handshake; signing contract; austrian alps village; photo: fountain pen document
-En 1984, Mateschitz fait un choix radical. À quarante ans, il quitte un poste confortable pour proposer à Chaleo Yoovidhya de s'associer. Chacun met environ cinq cent mille dollars.
+En 1984, Mateschitz fait un choix radical. À 40 ans, il quitte un poste confortable pour proposer à Chaleo Yoovidhya de s'associer. Chacun met environ 500 000 dollars.
 
-Le partage du capital est étonnant. Mateschitz prend quarante-neuf pour cent. Chaleo aussi. Et les deux pour cent restants vont au fils de Chaleo. Résultat : Red Bull, la marque autrichienne par excellence, appartient en majorité à une famille thaïlandaise. C'est toujours le cas aujourd'hui.
+Le partage du capital est étonnant. Mateschitz prend 49 %. Chaleo aussi. Et les 2 % restants vont au fils de Chaleo. Résultat : Red Bull, la marque autrichienne par excellence, appartient en majorité à une famille thaïlandaise. C'est toujours le cas aujourd'hui.
 
-Les deux hommes adaptent la recette au goût occidental. La boisson devient gazeuse, un peu moins sucrée. Puis il faut convaincre les autorités autrichiennes d'autoriser cette boisson inconnue, chargée en caféine et en taurine. Entre la création de la société et l'arrivée en magasin, il s'écoule trois ans. Trois ans sans vendre une seule canette. Il reste ensuite à la faire accepter par le public. Et le premier test va être catastrophique.
+Les 2 hommes adaptent la recette au goût occidental. La boisson devient gazeuse, un peu moins sucrée. Puis il faut convaincre les autorités autrichiennes d'autoriser cette boisson inconnue, chargée en caféine et en taurine. Entre la création de la société et l'arrivée en magasin, il s'écoule 3 ans. 3 ans sans vendre une seule canette. Il reste ensuite à la faire accepter par le public. Et le premier test va être catastrophique.
 
 ## 04 — Le test raté
 > visuels: focus group people tasting; disgusted face drinking; energy drink can close up; photo: slim can on table
@@ -41,7 +41,7 @@ Avant le lancement, Mateschitz commande une étude auprès des consommateurs. Le
 
 Dans n'importe quelle grande entreprise, le projet s'arrêterait là. Mateschitz, lui, ignore l'étude.
 
-Le premier avril 1987, Red Bull sort en Autriche. Une petite canette fine, bleue et argentée. Un prix nettement plus élevé qu'un soda classique. Et un positionnement très clair : ce n'est pas une boisson pour se désaltérer. C'est une boisson qui vous donne de l'énergie. Le slogan deviendra célèbre : Red Bull donne des ailes.
+Le 1er avril 1987, Red Bull sort en Autriche. Une petite canette fine, bleue et argentée. Un prix nettement plus élevé qu'un soda classique. Et un positionnement très clair : ce n'est pas une boisson pour se désaltérer. C'est une boisson qui vous donne de l'énergie. Le slogan deviendra célèbre : Red Bull donne des ailes.
 
 Le prix élevé et le goût qui divise ne sont pas des défauts à cacher. Ils participent au message. Si c'est cher et que ça a un goût de médicament, c'est que ça doit faire quelque chose.
 
@@ -61,7 +61,7 @@ Ensuite, Red Bull rachète ses propres équipes.
 
 En 2005, elle reprend le club de football de Salzbourg. L'année suivante, celui de New York. En 2009, elle fonde le RB Leipzig, en Allemagne. Et surtout, fin 2004, elle rachète l'écurie de Formule 1 Jaguar. Sous le nom de Red Bull Racing, l'équipe débute en 2005.
 
-Tout le monde se moque d'une marque de boisson en Formule 1. Entre 2010 et 2013, Sebastian Vettel remporte quatre titres de champion du monde d'affilée avec Red Bull.
+Tout le monde se moque d'une marque de boisson en Formule 1. Entre 2010 et 2013, Sebastian Vettel remporte 4 titres de champion du monde d'affilée avec Red Bull.
 
 ## 06 — Une chaîne de télé qui vend des canettes
 > visuels: camera crew filming action; film studio editing room; magazine printing press; photo: tv broadcast studio
@@ -69,27 +69,27 @@ En 2007, Mateschitz regroupe toutes les activités médias du groupe dans une so
 
 Voilà le vrai mécanisme. Une publicité classique, vous la subissez, et vous la zappez dès que possible. Une vidéo de Red Bull, vous la cherchez, vous la regardez jusqu'au bout et vous l'envoyez à vos amis. Le spectateur ne voit pas une pub pour une boisson. Il voit des athlètes faire des choses impossibles. Et la canette devient le symbole de cet état d'esprit.
 
-C'est exactement ce qui se passe avec Felix Baumgartner en 2012. Des millions de personnes regardent en direct un homme sauter de la stratosphère, avec le logo Red Bull en plein écran, pendant des heures. Trente-quatre secondes après le saut, il franchit le mur du son en chute libre. C'est une première pour un être humain sans moteur. Le record est homologué, et le nom de Red Bull reste attaché à l'exploit. Aucune publicité télévisée n'aurait pu acheter une telle attention.
+C'est exactement ce qui se passe avec Felix Baumgartner en 2012. Des millions de personnes regardent en direct un homme sauter de la stratosphère, avec le logo Red Bull en plein écran, pendant des heures. 34 secondes après le saut, il franchit le mur du son en chute libre. C'est une première pour un être humain sans moteur. Le record est homologué, et le nom de Red Bull reste attaché à l'exploit. Aucune publicité télévisée n'aurait pu acheter une telle attention.
 
-Cette stratégie a aussi ses revers. En 2014, aux États-Unis, Red Bull accepte de verser environ treize millions de dollars pour clore une action collective. Un consommateur lui reprochait de promettre des effets que la caféine seule expliquait. Red Bull ne reconnaît aucune faute, mais chaque acheteur américain peut réclamer dix dollars. La presse s'en amuse avec un titre partout le même : Red Bull ne donne pas d'ailes.
+Cette stratégie a aussi ses revers. En 2014, aux États-Unis, Red Bull accepte de verser environ 13 millions de dollars pour clore une action collective. Un consommateur lui reprochait de promettre des effets que la caféine seule expliquait. Red Bull ne reconnaît aucune faute, mais chaque acheteur américain peut réclamer 10 dollars. La presse s'en amuse avec un titre partout le même : Red Bull ne donne pas d'ailes.
 
-Et surtout, ça coûte très cher. Selon la presse économique autrichienne, Red Bull a consacré environ trois milliards deux cents millions d'euros au marketing en 2025. Environ un quart de ses ventes.
+Et surtout, ça coûte très cher. Selon la presse économique autrichienne, Red Bull a consacré environ 3,2 milliards d'euros au marketing en 2025. Environ un quart de ses ventes.
 
 ## 07 — L'empire
 > visuels: energy drink cans production line; supermarket drinks shelf; formula one pit stop; crowd cheering stadium
-Et ça paye. En 2025, Red Bull a vendu près de quatorze milliards de canettes dans le monde. Un chiffre en hausse de plus de dix pour cent. Son chiffre d'affaires dépasse les douze milliards d'euros, un record. Le groupe emploie près de vingt-deux mille personnes.
+Et ça paye. En 2025, Red Bull a vendu près de 14 milliards de canettes dans le monde. Un chiffre en hausse de plus de 10 %. Son chiffre d'affaires dépasse les 12 milliards d'euros, un record. Le groupe emploie près de 22 000 personnes.
 
 Aux États-Unis, Red Bull détient plus d'un tiers du marché des boissons énergisantes, selon le cabinet Circana, malgré des concurrents comme Monster.
 
-En Formule 1, Max Verstappen ajoute quatre nouveaux titres de champion du monde, de 2021 à 2024.
+En Formule 1, Max Verstappen ajoute 4 nouveaux titres de champion du monde, de 2021 à 2024.
 
 Une boisson qui avait raté son test de lancement est devenue l'une des marques les plus reconnaissables de la planète. Mais un empire bâti autour d'un homme pose toujours la même question : que se passe-t-il quand cet homme disparaît ?
 
 ## 08 — Après Mateschitz
 > visuels: austrian lake mountains; empty racing circuit; sunset over mountains; photo: red bull can on table
-Le 22 octobre 2022, Dietrich Mateschitz meurt à soixante-dix-huit ans. Son fils, Mark, hérite de ses quarante-neuf pour cent.
+Le 22 octobre 2022, Dietrich Mateschitz meurt à 78 ans. Son fils, Mark, hérite de ses 49 %.
 
-Depuis, l'empire se réorganise. En juillet 2025, Red Bull limoge Christian Horner, qui dirigeait l'écurie de Formule 1 depuis vingt ans. Quelques mois plus tard, la presse autrichienne annonce des suppressions de postes dans la branche médias. Rien qui menace la boisson, dont les ventes battent des records. Mais une époque s'achève.
+Depuis, l'empire se réorganise. En juillet 2025, Red Bull limoge Christian Horner, qui dirigeait l'écurie de Formule 1 depuis 20 ans. Quelques mois plus tard, la presse autrichienne annonce des suppressions de postes dans la branche médias. Rien qui menace la boisson, dont les ventes battent des records. Mais une époque s'achève.
 
 Ce que Mateschitz a compris avant tout le monde tient en une phrase : les gens n'achètent pas un produit, ils achètent ce que ce produit dit d'eux. Red Bull ne vend pas de la caféine et du sucre. Elle vend l'idée qu'en buvant cette canette, vous êtes un peu du côté de ceux qui sautent de l'espace.
 
