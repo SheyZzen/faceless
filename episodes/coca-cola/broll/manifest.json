@@ -71,13 +71,6 @@
       "kind": "image",
       "credit": "propre",
       "anchor": "Son comptable"
-    },
-    {
-      "query": "file: assets/cards/02_1888.png",
-      "file": "assets/cards/02_1888.png",
-      "kind": "image",
-      "credit": "propre",
-      "anchor": "Pemberton, lui, meurt en 1888"
     }
   ],
   "03": [
@@ -251,6 +244,13 @@
       "anchor": ""
     },
     {
+      "query": "file: assets/cards/07_1943.png",
+      "file": "assets/cards/07_1943.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et ça marche"
+    },
+    {
       "query": "file: assets/cards/07_sirop.png",
       "file": "assets/cards/07_sirop.png",
       "kind": "image",
@@ -270,13 +270,6 @@
       "kind": "image",
       "credit": "propre",
       "anchor": "Il lui faut un nom"
-    },
-    {
-      "query": "file: assets/cards/07_1943.png",
-      "file": "assets/cards/07_1943.png",
-      "kind": "image",
-      "credit": "propre",
-      "anchor": "Et ça marche"
     },
     {
       "query": "file: assets/cards/07_mythe.png",

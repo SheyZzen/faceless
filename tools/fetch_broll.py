@@ -51,12 +51,15 @@ def commons(query: str, used: set, skip: int) -> dict | None:
     wait = 15
     for attempt in range(8):
         r = requests.get(COMMONS, headers=UA, params=params, timeout=60)
-        if r.status_code == 200 and r.headers.get("content-type", "").startswith("application/json"):
+        if (r.status_code == 200 and r.headers.get("content-type", "").startswith("application/json")
+                and "error" not in r.json()):
             break
         time.sleep(int(r.headers.get("retry-after", wait)))      # limite de débit Wikimedia
         wait = min(wait * 2, 180)
     else:
-        raise SystemExit(f"Wikimedia Commons {r.status_code} : {r.text[:200]}")
+        print(f"  Wikimedia Commons limite les requêtes ({r.status_code}) — réessayez plus tard ; "
+              "les scènes gardent leurs cartons en attendant")
+        return None
     pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     ok = []
     for p in pages:
