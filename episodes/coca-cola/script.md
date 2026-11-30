@@ -9,7 +9,15 @@ Sources de chaque fait : notes/recherche.md
 -->
 
 ## 01 — Les règles du jeu
-> visuels: soda bubbles macro slow motion; glass of cola ice; sugar cubes falling; photo: old pharmacy counter
+> visuels: file: assets/cards/01_lieu.png
+> visuels: soda bubbles macro slow motion
+> visuels: file: assets/cards/01_score9.png @ Score actuel
+> visuels: file: assets/cards/01_score2md.png @ 140 ans plus tard
+> visuels: file: assets/cards/01_recette.png @ si vous regardez ce qu'il y a vraiment
+> visuels: sugar cubes falling
+> visuels: file: assets/cards/rappel.png @ Rappel : c'est de l'eau sucrée
+> visuels: glass of cola ice @ Alors comment on passe
+> visuels: file: assets/cards/01_menu.png @ on va croiser de la cocaïne
 Bienvenue. Vous êtes pharmacien à Atlanta. Nous sommes en 1886. Vous disposez d'une marmite, d'un sirop sucré et d'une fontaine d'eau gazeuse. Votre objectif : vendre des verres. Le plus possible. Votre score en dépend.
 
 Score actuel : 9 verres par jour.
@@ -25,7 +33,14 @@ Rappel : c'est de l'eau sucrée.
 Alors comment on passe de 9 verres à 2 milliards ? Eh ben, je crois que Coca-Cola a joué à un jeu. Un jeu avec très peu de règles. Et chaque fois qu'elle en a découvert une nouvelle, le score a explosé. On va les débloquer une par une. Et vous allez voir qu'en chemin, on va croiser de la cocaïne, des nazis, des communistes français, un Père Noël, et une émeute de consommateurs pour une histoire de recette.
 
 ## 02 — Le premier joueur
-> visuels: old pharmacy bottles; vintage apothecary shelves; 19th century street; photo: brass kettle
+> visuels: file: assets/cards/02_joueur.png
+> visuels: old pharmacy bottles
+> visuels: file: assets/cards/02_remedes.png @ Il faut bien comprendre l'époque
+> visuels: vintage apothecary shelves
+> visuels: file: assets/cards/02_1886.png @ Sauf qu'en 1886
+> visuels: file: assets/cards/02_logo.png @ Son comptable
+> visuels: file: assets/cards/02_1888.png @ Pemberton, lui, meurt en 1888
+> visuels: photo: brass kettle @ Mais avant de passer
 Le premier joueur s'appelle John Pemberton. Et franchement, ce n'est pas le profil idéal pour bâtir un empire.
 
 Ancien soldat confédéré, il a été blessé pendant la guerre de Sécession. Comme beaucoup d'anciens combattants, il est devenu dépendant à la morphine. Alors il passe sa vie à chercher des remèdes.
@@ -43,7 +58,12 @@ Pemberton, lui, meurt en 1888. Il a déjà revendu ses droits, morceau par morce
 Mais avant de passer au joueur suivant, il faut qu'on parle d'un ingrédient. Celui qui est dans le nom.
 
 ## 03 — La feuille interdite
-> visuels: coca leaves plant andes; laboratory glassware; old newspaper print; photo: green leaves macro
+> visuels: file: assets/cards/03_titre.png
+> visuels: coca leaves plant andes
+> visuels: file: assets/cards/03_dates.png @ Selon les sources
+> visuels: laboratory glassware @ Mais voilà le truc
+> visuels: file: assets/cards/03_maywood.png @ Dans le New Jersey
+> visuels: file: assets/cards/03_recette.png @ Retenez bien cette idée
 Coca. Comme la feuille de coca. Celle dont on extrait la cocaïne.
 
 Et oui : au début, la boisson contient bien de la feuille de coca, et donc des traces de cocaïne. À l'époque, ce n'est pas un scandale, c'est un argument. La cocaïne est vendue légalement, utilisée en médecine, et considérée comme un stimulant comme un autre.
@@ -59,7 +79,16 @@ Coca-Cola, évidemment, ne commente pas sa recette. Mais réfléchissez 2 second
 Retenez bien cette idée : on ne touche pas à la recette. Elle va revenir. Et quand elle reviendra, ça va très mal se passer.
 
 ## 04 — Règle numéro 1 : ne fabrique rien
-> visuels: vintage bottling line; old factory workers; signing paper old desk; photo: one dollar bill macro
+> visuels: file: assets/cards/04_regle.png
+> visuels: file: assets/cards/04_candler.png @ Le deuxième joueur
+> visuels: vintage bottling line @ Alors il distribue
+> visuels: file: assets/cards/04_date.png @ Et puis arrive le 21 juillet 1899
+> visuels: file: assets/cards/04_dollar.png @ Pour 1 dollar
+> visuels: file: assets/cards/04_schema.png @ Parce qu'à partir de là
+> visuels: photo: one dollar bill macro @ C'est un peu comme si
+> visuels: file: assets/cards/04_85.png @ Et ce système n'a presque pas bougé
+> visuels: file: assets/cards/04_1919.png @ Candler, lui, finit par vendre
+> visuels: file: assets/cards/04_regle.png @ Règle numéro 1 débloquée
 Le deuxième joueur s'appelle Asa Candler. Homme d'affaires d'Atlanta. Vers 1891, il a racheté tous les droits sur Coca-Cola pour, en gros, 2 300 dollars. Et lui comprend un truc que Pemberton n'avait pas vu. Ce qui a de la valeur, ce n'est pas le liquide. C'est le nom.
 
 Alors il distribue des bons pour des verres gratuits. Il colle le logo partout. Sur des horloges, des calendriers, des éventails. Faire goûter, puis faire voir. Encore. Et encore.
@@ -83,7 +112,13 @@ Candler, lui, finit par vendre. En 1919, un groupe d'investisseurs mené par un 
 Règle numéro 1 débloquée.
 
 ## 05 — Règle numéro 2 : sois reconnaissable dans le noir
-> visuels: glass bottle silhouette dark; hands touching glass bottle; broken glass on floor; photo: cocoa pod
+> visuels: file: assets/cards/05_regle.png
+> visuels: file: assets/cards/05_brief.png @ Avril 1915
+> visuels: glass bottle silhouette dark @ Une petite verrerie
+> visuels: photo: cocoa pod @ la cabosse du cacao
+> visuels: file: assets/cards/05_brevet.png @ Le 16 novembre 1915
+> visuels: hands touching glass bottle @ Mais regardez ce qui
+> visuels: file: assets/cards/rappel_toujours.png @ Rappel : c'est toujours
 Évidemment, quand un jeu marche, les copieurs débarquent. Au début du 20e siècle, les étals sont remplis d'imitations aux noms presque identiques. Le joueur a besoin d'une nouvelle règle : être impossible à confondre.
 
 Avril 1915. Les embouteilleurs votent un budget de 500 dollars et lancent un concours entre verriers. Et la consigne est, honnêtement, assez géniale. Il faut une bouteille qu'on reconnaisse au toucher, dans le noir. Et même cassée, en morceaux par terre.
@@ -99,7 +134,14 @@ Mais regardez ce qui est en train de se passer. Le liquide, lui, n'a pas changé
 Rappel : c'est toujours de l'eau sucrée.
 
 ## 06 — Règle numéro 3 : sois partout
-> visuels: vintage soldiers 1940s; world map old; truck dusty road; photo: retro vending machine
+> visuels: file: assets/cards/06_regle.png
+> visuels: file: assets/cards/06_woodruff.png @ Troisième joueur
+> visuels: file: assets/cards/06_5cents.png @ Et en 1941
+> visuels: vintage soldiers 1940s @ Bon, faut bien mesurer
+> visuels: file: assets/cards/06_64.png @ Pendant la guerre, 64 usines
+> visuels: file: assets/cards/06_5md.png @ D'après l'entreprise
+> visuels: world map old @ Maintenant, mettez-vous
+> visuels: file: assets/cards/06_50.png @ À la fin des années 60
 1923. Troisième joueur : Robert Woodruff, le fils du banquier qui vient de racheter l'entreprise. Il va la diriger, d'une façon ou d'une autre, pendant des décennies. Et il a une obsession, qu'on lui attribue sous la forme d'une formule : Coca-Cola doit toujours être à portée de main du désir.
 
 Traduction : partout, tout le temps, au moment précis où vous avez soif.
@@ -119,7 +161,13 @@ Règle numéro 3 débloquée. La carte est entièrement découverte.
 Enfin… presque. Parce que pendant que les soldats américains boivent du Coca-Cola d'un côté du front, il se passe quelque chose de très bizarre de l'autre côté.
 
 ## 07 — Pendant ce temps, en Allemagne
-> visuels: old german city street 1930s; vintage factory; orange soda bottle; photo: apples pile
+> visuels: file: assets/cards/07_titre.png
+> visuels: file: assets/cards/07_sirop.png @ Plus moyen de faire venir
+> visuels: file: assets/cards/07_ingredients.png @ Des restes de l'industrie
+> visuels: file: assets/cards/07_fanta.png @ Il lui faut un nom
+> visuels: file: assets/cards/07_1943.png @ Et ça marche
+> visuels: file: assets/cards/07_mythe.png @ Alors, il faut être précis
+> visuels: old german city street 1930s @ À la fin du conflit
 Coca-Cola est implantée en Allemagne depuis la fin des années 1920, et ça marche très bien. La filiale allemande est dirigée par un certain Max Keith.
 
 Sauf qu'avec la guerre, les échanges avec les États-Unis sont coupés. Plus moyen de faire venir le sirop concentré d'Atlanta. Et sans sirop… pas de Coca-Cola.
@@ -137,7 +185,14 @@ Alors, il faut être précis, parce que cette histoire est souvent déformée. N
 Le jeu a des usines des 2 côtés du front. Il a juste changé de bouteille le temps que ça passe.
 
 ## 08 — Coca-colonisation
-> visuels: paris street 1950s; french cafe terrace vintage; vineyard rows; photo: old french newspaper
+> visuels: file: assets/cards/08_titre.png
+> visuels: paris street 1950s @ La France sort de la guerre
+> visuels: file: assets/cards/08_question.png @ Le journal communiste
+> visuels: file: assets/cards/08_opposants.png @ Mais l'opposition ne vient pas
+> visuels: file: assets/cards/08_loi.png @ En 1950, une proposition
+> visuels: french cafe terrace vintage @ Côté américain
+> visuels: file: assets/cards/08_drapeau.png @ On ne s'opposait pas
+> visuels: file: assets/cards/rappel_passeport.png @ c'est de l'eau sucrée. Avec un passeport
 Après la guerre, Coca-Cola veut s'installer partout en Europe. Y compris en France. Et là… ça coince.
 
 1949-1950. La France sort de la guerre, elle reçoit l'aide américaine, et une partie du pays a l'impression que les États-Unis veulent tout lui vendre. Leurs films, leur mode de vie, et maintenant leur soda.
@@ -155,7 +210,14 @@ Je trouve cette histoire fascinante, parce qu'elle montre un truc. Dès 1950, po
 Rappel : c'est de l'eau sucrée. Avec un passeport, maintenant.
 
 ## 09 — Règle numéro 4 : ne vends pas une boisson
-> visuels: christmas lights street; family dinner laughing; hilltop people singing sunset; photo: vintage billboard
+> visuels: file: assets/cards/09_regle.png
+> visuels: christmas lights street
+> visuels: file: assets/cards/09_mythe.png @ Euh
+> visuels: file: assets/cards/09_1931.png @ Mais à partir de 1931
+> visuels: file: assets/cards/09_1971.png @ Et la marque va encore plus loin
+> visuels: file: assets/cards/09_lettres.png @ Pour une publicité
+> visuels: family dinner laughing @ Donc quand vous ouvrez
+> visuels: file: assets/cards/rappel_normalement.png @ c'est de l'eau sucrée. Normalement
 À partir de là, Coca-Cola ne vend plus vraiment une boisson. Elle vend des moments. Noël, l'été, les repas de famille, les fêtes, l'amitié.
 
 Il y a d'ailleurs une histoire que tout le monde connaît. Coca-Cola aurait inventé le Père Noël rouge.
@@ -177,7 +239,12 @@ Donc quand vous ouvrez une canette, qu'est-ce que vous achetez exactement ? Du s
 Rappel : c'est de l'eau sucrée. Normalement.
 
 ## 10 — L'ennemi
-> visuels: two glasses cola side by side; blindfolded person tasting; supermarket aisle; photo: blue and red cans
+> visuels: file: assets/cards/10_titre.png
+> visuels: file: assets/cards/10_challenge.png @ en 1975, à Dallas
+> visuels: two glasses cola side by side @ Le principe
+> visuels: file: assets/cards/10_message.png @ Le message est simple
+> visuels: supermarket aisle @ Des critiques
+> visuels: file: assets/cards/10_recette.png @ Vous vous souvenez
 Mais un jeu, c'est plus drôle avec un adversaire. Et Coca-Cola en a un depuis longtemps. Une autre boisson au cola, née elle aussi dans une pharmacie, à la fin du 19e siècle. Pepsi.
 
 Pendant des décennies, Pepsi joue le rôle du petit frère. Moins cher, moins prestigieux. Et puis, en 1975, à Dallas, Pepsi lance une idée redoutable. Le Pepsi Challenge.
@@ -193,7 +260,12 @@ Des critiques feront remarquer plus tard que ces tests ont un biais : sur une se
 Vous vous souvenez ? On ne touche pas à la recette.
 
 ## 11 — Le bug
-> visuels: protest signs crowd; empty supermarket shelf; old telephone ringing; photo: newspaper headline
+> visuels: file: assets/cards/11_titre.png
+> visuels: file: assets/cards/11_date.png @ Le 23 avril 1985
+> visuels: protest signs crowd @ c'est la catastrophe
+> visuels: file: assets/cards/11_79.png @ 79 jours plus tard
+> visuels: file: assets/cards/11_classic.png @ L'ancienne recette revient
+> visuels: file: assets/cards/11_identite.png @ Ils buvaient une identité
 Bon. Arrive le moment où les joueurs pensent avoir tout compris. Et c'est généralement là que le jeu bugue.
 
 Coca-Cola fait ce que ferait n'importe quelle entreprise rationnelle : elle teste. Elle mesure. Elle prend une décision appuyée sur les chiffres.
@@ -213,7 +285,11 @@ Pepsi avait raison : sans la marque, le liquide ne gagne pas forcément. Mais Pe
 À ce stade, Coca-Cola ne possède plus vraiment sa marque. C'est un peu la marque qui possède Coca-Cola.
 
 ## 12 — Règle numéro 5 : efface ton propre nom
-> visuels: bottles with name labels; friends sharing drinks; supermarket shelf colorful labels; photo: hand holding bottle
+> visuels: file: assets/cards/12_regle.png
+> visuels: file: assets/cards/12_2011.png @ 2011, en Australie
+> visuels: bottles with name labels @ Vous allez au supermarché
+> visuels: file: assets/cards/12_prenom.png @ Elle peut écrire le vôtre
+> visuels: file: assets/cards/rappel_prenom.png @ c'est de l'eau sucrée. Avec votre prénom
 Et si vous pensez qu'on a atteint le sommet, attendez. Il reste une dernière règle. La plus vertigineuse.
 
 2011, en Australie. Coca-Cola lance une campagne qui s'appelle « Partagez un Coca-Cola ». Sur une face de l'étiquette, à la place du logo, la marque imprime les 150 prénoms les plus courants du pays. Vous allez au supermarché, et vous cherchez la bouteille avec votre prénom. Ou celui de votre pote, pour la lui offrir.
@@ -227,7 +303,12 @@ La marque est devenue si forte qu'elle n'a même plus besoin de dire son nom. El
 Rappel : c'est de l'eau sucrée. Avec votre prénom dessus.
 
 ## 13 — La face cachée de la carte
-> visuels: dry cracked earth; village water well india; scientist microscope lab; photo: plastic bottles pile
+> visuels: file: assets/cards/13_titre.png
+> visuels: file: assets/cards/13_sucre.png @ Premier problème
+> visuels: scientist microscope lab @ Les chercheurs ont assuré
+> visuels: file: assets/cards/13_eau.png @ Deuxième problème
+> visuels: dry cracked earth @ Après des années
+> visuels: file: assets/cards/13_geo.png @ Troisième chose
 Bon. Tout ça, c'est la version brillante du jeu. Mais un jeu qui recouvre la planète laisse forcément des traces sur la carte.
 
 Premier problème : le sucre. Il est au centre des débats sur l'obésité et le diabète dans le monde entier. Et en 2015, le New York Times révèle que Coca-Cola finançait un réseau de scientifiques, le Global Energy Balance Network. Ce réseau insistait surtout sur le manque d'exercice, beaucoup plus que sur l'alimentation, pour expliquer la prise de poids. Les chercheurs ont assuré que l'entreprise ne contrôlait pas leur travail. Mais l'image est restée : une marque assez puissante pour peser sur le débat autour de son propre produit.
@@ -239,7 +320,14 @@ Troisième chose : la géopolitique. Le 8 mars 2022, après l'invasion de l'Ukra
 Vous voyez le paradoxe ? Plus le jeu réussit, moins Coca-Cola peut prétendre ne vendre qu'une boisson.
 
 ## 14 — Fin de partie
-> visuels: city aerial night; cargo ship containers; stock market screen; photo: red can on table sunset
+> visuels: file: assets/cards/14_titre.png
+> visuels: file: assets/cards/14_coffre.png @ La formule a passé
+> visuels: file: assets/cards/14_ca.png @ En 2025
+> visuels: file: assets/cards/14_buffett.png @ Berkshire Hathaway
+> visuels: file: assets/cards/14_score.png @ 9 verres par jour en 1886
+> visuels: city aerial night @ Tout ce que vous venez
+> visuels: photo: red can on table sunset @ La prochaine fois
+> visuels: file: assets/cards/14_fin.png @ Juste de l'eau, du sucre et des bulles
 Voilà où en est la partie aujourd'hui.
 
 La formule a passé plus de 80 ans dans le coffre d'une banque d'Atlanta. Depuis 2011, ce coffre est exposé derrière une vitre, dans le musée de la marque. Vous pouvez voir le coffre. Personne ne voit la recette.

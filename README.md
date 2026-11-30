@@ -10,8 +10,8 @@ Pipeline semi-automatique : **sujet → recherche → script → voix off → vi
 | 2 | Recherche sourcée | Claude (vous validez) | `episodes/<slug>/notes/recherche.md` |
 | 3 | Script en 8 scènes | Claude → **vous relisez et réécrivez** | `episodes/<slug>/script.md` |
 | 4 | Estimer le coût voix | outil | `python tools/voiceover.py <slug> --dry-run` |
-| 5 | Voix off | ElevenLabs | `python tools/voiceover.py <slug>` |
-| 6 | Visuels libres de droits | Pexels + vos fichiers | `python tools/fetch_broll.py <slug>` |
+| 5 | Voix off | ElevenLabs **ou votre voix** | `python tools/voiceover.py <slug>` — ou vos prises : `python tools/import_voice.py <slug> dossier_des_prises/` (fichiers finissant par le n° de scène : `01.mp4`, `xx-02.m4a`…) |
+| 6 | Visuels libres de droits | cartons + Commons + Pexels + vos fichiers | `python tools/cards.py <slug>` (cartons depuis `cards.json`) puis `python tools/fetch_broll.py <slug>` |
 | 7 | Brouillon (rapide) | outil | `python tools/assemble.py <slug> --draft` |
 | 8 | Corrections | vous | changer une requête visuelle → `fetch_broll.py <slug> --only 04 --refresh` ; changer un texte → `voiceover.py <slug> --only 04` |
 | 9 | Rendu final | outil | `python tools/assemble.py <slug>` → `out/final.mp4` + `out/subtitles.srt` + `out/credits.txt` |
@@ -36,6 +36,12 @@ Texte narré…
 
 - Requêtes de visuels **en anglais** (Pexels). 2 à 5 par scène ; elles se partagent la durée de la scène.
 - `photo:` = photo animée (zoom lent). `file:` = votre fichier dans le dossier de l'épisode.
+- `commons: requête` ou `commons: File:Nom exact.jpg` = image d'archive libre (Wikimedia Commons, domaine public ou CC, crédit ajouté automatiquement).
+- `… @ mots du texte` = le visuel apparaît au moment où ces mots sont prononcés (sinon parts égales). Plusieurs lignes `> visuels:` par scène sont possibles.
+
+## Votre propre voix
+
+`import_voice.py` extrait l'audio, coupe les silences, transcrit (ElevenLabs speech-to-text) et cale les sous-titres sur le texte du script. Il signale les reprises et ratés ; listez les passages à couper dans `audio/cuts.json` (`{"07": [[12.4, 15.1]]}`, secondes) puis relancez `--only 07`. `voiceover.py` ne réécrit jamais une scène enregistrée (sauf `--force`).
 - `<!-- … -->` = notes non lues.
 
 ## Clés

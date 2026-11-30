@@ -1,0 +1,548 @@
+{
+  "01": [
+    {
+      "query": "file: assets/cards/01_lieu.png",
+      "file": "assets/cards/01_lieu.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/01_score9.png",
+      "file": "assets/cards/01_score9.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Score actuel"
+    },
+    {
+      "query": "file: assets/cards/01_score2md.png",
+      "file": "assets/cards/01_score2md.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "140 ans plus tard"
+    },
+    {
+      "query": "file: assets/cards/01_recette.png",
+      "file": "assets/cards/01_recette.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "si vous regardez ce qu'il y a vraiment"
+    },
+    {
+      "query": "file: assets/cards/rappel.png",
+      "file": "assets/cards/rappel.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Rappel : c'est de l'eau sucrée"
+    },
+    {
+      "query": "file: assets/cards/01_menu.png",
+      "file": "assets/cards/01_menu.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "on va croiser de la cocaïne"
+    }
+  ],
+  "02": [
+    {
+      "query": "file: assets/cards/02_joueur.png",
+      "file": "assets/cards/02_joueur.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/02_remedes.png",
+      "file": "assets/cards/02_remedes.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Il faut bien comprendre l'époque"
+    },
+    {
+      "query": "file: assets/cards/02_1886.png",
+      "file": "assets/cards/02_1886.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Sauf qu'en 1886"
+    },
+    {
+      "query": "file: assets/cards/02_logo.png",
+      "file": "assets/cards/02_logo.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Son comptable"
+    },
+    {
+      "query": "file: assets/cards/02_1888.png",
+      "file": "assets/cards/02_1888.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Pemberton, lui, meurt en 1888"
+    }
+  ],
+  "03": [
+    {
+      "query": "file: assets/cards/03_titre.png",
+      "file": "assets/cards/03_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/03_dates.png",
+      "file": "assets/cards/03_dates.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Selon les sources"
+    },
+    {
+      "query": "file: assets/cards/03_maywood.png",
+      "file": "assets/cards/03_maywood.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Dans le New Jersey"
+    },
+    {
+      "query": "file: assets/cards/03_recette.png",
+      "file": "assets/cards/03_recette.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Retenez bien cette idée"
+    }
+  ],
+  "04": [
+    {
+      "query": "file: assets/cards/04_regle.png",
+      "file": "assets/cards/04_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/04_candler.png",
+      "file": "assets/cards/04_candler.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Le deuxième joueur"
+    },
+    {
+      "query": "file: assets/cards/04_date.png",
+      "file": "assets/cards/04_date.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et puis arrive le 21 juillet 1899"
+    },
+    {
+      "query": "file: assets/cards/04_dollar.png",
+      "file": "assets/cards/04_dollar.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Pour 1 dollar"
+    },
+    {
+      "query": "file: assets/cards/04_schema.png",
+      "file": "assets/cards/04_schema.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Parce qu'à partir de là"
+    },
+    {
+      "query": "file: assets/cards/04_85.png",
+      "file": "assets/cards/04_85.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et ce système n'a presque pas bougé"
+    },
+    {
+      "query": "file: assets/cards/04_1919.png",
+      "file": "assets/cards/04_1919.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Candler, lui, finit par vendre"
+    },
+    {
+      "query": "file: assets/cards/04_regle.png",
+      "file": "assets/cards/04_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Règle numéro 1 débloquée"
+    }
+  ],
+  "05": [
+    {
+      "query": "file: assets/cards/05_regle.png",
+      "file": "assets/cards/05_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/05_brief.png",
+      "file": "assets/cards/05_brief.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Avril 1915"
+    },
+    {
+      "query": "file: assets/cards/05_brevet.png",
+      "file": "assets/cards/05_brevet.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Le 16 novembre 1915"
+    },
+    {
+      "query": "file: assets/cards/rappel_toujours.png",
+      "file": "assets/cards/rappel_toujours.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Rappel : c'est toujours"
+    }
+  ],
+  "06": [
+    {
+      "query": "file: assets/cards/06_regle.png",
+      "file": "assets/cards/06_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/06_woodruff.png",
+      "file": "assets/cards/06_woodruff.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Troisième joueur"
+    },
+    {
+      "query": "file: assets/cards/06_5cents.png",
+      "file": "assets/cards/06_5cents.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et en 1941"
+    },
+    {
+      "query": "file: assets/cards/06_64.png",
+      "file": "assets/cards/06_64.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Pendant la guerre, 64 usines"
+    },
+    {
+      "query": "file: assets/cards/06_5md.png",
+      "file": "assets/cards/06_5md.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "D'après l'entreprise"
+    },
+    {
+      "query": "file: assets/cards/06_50.png",
+      "file": "assets/cards/06_50.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "À la fin des années 60"
+    }
+  ],
+  "07": [
+    {
+      "query": "file: assets/cards/07_titre.png",
+      "file": "assets/cards/07_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/07_sirop.png",
+      "file": "assets/cards/07_sirop.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Plus moyen de faire venir"
+    },
+    {
+      "query": "file: assets/cards/07_ingredients.png",
+      "file": "assets/cards/07_ingredients.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Des restes de l'industrie"
+    },
+    {
+      "query": "file: assets/cards/07_fanta.png",
+      "file": "assets/cards/07_fanta.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Il lui faut un nom"
+    },
+    {
+      "query": "file: assets/cards/07_1943.png",
+      "file": "assets/cards/07_1943.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et ça marche"
+    },
+    {
+      "query": "file: assets/cards/07_mythe.png",
+      "file": "assets/cards/07_mythe.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Alors, il faut être précis"
+    }
+  ],
+  "08": [
+    {
+      "query": "file: assets/cards/08_titre.png",
+      "file": "assets/cards/08_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/08_question.png",
+      "file": "assets/cards/08_question.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Le journal communiste"
+    },
+    {
+      "query": "file: assets/cards/08_opposants.png",
+      "file": "assets/cards/08_opposants.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Mais l'opposition ne vient pas"
+    },
+    {
+      "query": "file: assets/cards/08_loi.png",
+      "file": "assets/cards/08_loi.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "En 1950, une proposition"
+    },
+    {
+      "query": "file: assets/cards/08_drapeau.png",
+      "file": "assets/cards/08_drapeau.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "On ne s'opposait pas"
+    },
+    {
+      "query": "file: assets/cards/rappel_passeport.png",
+      "file": "assets/cards/rappel_passeport.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "c'est de l'eau sucrée. Avec un passeport"
+    }
+  ],
+  "09": [
+    {
+      "query": "file: assets/cards/09_regle.png",
+      "file": "assets/cards/09_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/09_mythe.png",
+      "file": "assets/cards/09_mythe.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Euh"
+    },
+    {
+      "query": "file: assets/cards/09_1931.png",
+      "file": "assets/cards/09_1931.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Mais à partir de 1931"
+    },
+    {
+      "query": "file: assets/cards/09_1971.png",
+      "file": "assets/cards/09_1971.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Et la marque va encore plus loin"
+    },
+    {
+      "query": "file: assets/cards/09_lettres.png",
+      "file": "assets/cards/09_lettres.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Pour une publicité"
+    },
+    {
+      "query": "file: assets/cards/rappel_normalement.png",
+      "file": "assets/cards/rappel_normalement.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "c'est de l'eau sucrée. Normalement"
+    }
+  ],
+  "10": [
+    {
+      "query": "file: assets/cards/10_titre.png",
+      "file": "assets/cards/10_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/10_challenge.png",
+      "file": "assets/cards/10_challenge.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "en 1975, à Dallas"
+    },
+    {
+      "query": "file: assets/cards/10_message.png",
+      "file": "assets/cards/10_message.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Le message est simple"
+    },
+    {
+      "query": "file: assets/cards/10_recette.png",
+      "file": "assets/cards/10_recette.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Vous vous souvenez"
+    }
+  ],
+  "11": [
+    {
+      "query": "file: assets/cards/11_titre.png",
+      "file": "assets/cards/11_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/11_date.png",
+      "file": "assets/cards/11_date.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Le 23 avril 1985"
+    },
+    {
+      "query": "file: assets/cards/11_79.png",
+      "file": "assets/cards/11_79.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "79 jours plus tard"
+    },
+    {
+      "query": "file: assets/cards/11_classic.png",
+      "file": "assets/cards/11_classic.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "L'ancienne recette revient"
+    },
+    {
+      "query": "file: assets/cards/11_identite.png",
+      "file": "assets/cards/11_identite.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Ils buvaient une identité"
+    }
+  ],
+  "12": [
+    {
+      "query": "file: assets/cards/12_regle.png",
+      "file": "assets/cards/12_regle.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/12_2011.png",
+      "file": "assets/cards/12_2011.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "2011, en Australie"
+    },
+    {
+      "query": "file: assets/cards/12_prenom.png",
+      "file": "assets/cards/12_prenom.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Elle peut écrire le vôtre"
+    },
+    {
+      "query": "file: assets/cards/rappel_prenom.png",
+      "file": "assets/cards/rappel_prenom.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "c'est de l'eau sucrée. Avec votre prénom"
+    }
+  ],
+  "13": [
+    {
+      "query": "file: assets/cards/13_titre.png",
+      "file": "assets/cards/13_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/13_sucre.png",
+      "file": "assets/cards/13_sucre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Premier problème"
+    },
+    {
+      "query": "file: assets/cards/13_eau.png",
+      "file": "assets/cards/13_eau.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Deuxième problème"
+    },
+    {
+      "query": "file: assets/cards/13_geo.png",
+      "file": "assets/cards/13_geo.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Troisième chose"
+    }
+  ],
+  "14": [
+    {
+      "query": "file: assets/cards/14_titre.png",
+      "file": "assets/cards/14_titre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": ""
+    },
+    {
+      "query": "file: assets/cards/14_coffre.png",
+      "file": "assets/cards/14_coffre.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "La formule a passé"
+    },
+    {
+      "query": "file: assets/cards/14_ca.png",
+      "file": "assets/cards/14_ca.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "En 2025"
+    },
+    {
+      "query": "file: assets/cards/14_buffett.png",
+      "file": "assets/cards/14_buffett.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Berkshire Hathaway"
+    },
+    {
+      "query": "file: assets/cards/14_score.png",
+      "file": "assets/cards/14_score.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "9 verres par jour en 1886"
+    },
+    {
+      "query": "file: assets/cards/14_fin.png",
+      "file": "assets/cards/14_fin.png",
+      "kind": "image",
+      "credit": "propre",
+      "anchor": "Juste de l'eau, du sucre et des bulles"
+    }
+  ]
+}

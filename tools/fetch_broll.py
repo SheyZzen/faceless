@@ -6,6 +6,10 @@ Dans script.md, sous chaque scène :
   - "requête"          → une vidéo Pexels
   - "photo: requête"   → une photo Pexels (animée en Ken Burns au montage)
   - "file: chemin"     → votre propre fichier (relatif au dossier de l'épisode)
+  - "commons: requête"  → image d'archive libre (Wikimedia Commons, domaine public / CC)
+  - "commons: File:Nom exact.jpg" → une image Commons précise
+  - "… @ mots du texte" → le visuel apparaît quand ces mots sont prononcés (sinon :
+                          les visuels se partagent le temps à parts égales)
 
     python tools/fetch_broll.py zara
     python tools/fetch_broll.py zara --only 04 --refresh   # autre résultat pour la scène 04
@@ -25,6 +29,53 @@ import requests
 from common import env_key, episode_dir, load_config, parse_script
 
 API = "https://api.pexels.com"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+UA = {"User-Agent": "faceless-broll/1.0 (documentary video tool)"}
+FREE = ("public domain", "pd", "cc0", "cc by", "cc-by", "no restrictions")
+
+
+def strip_html(x: str) -> str:
+    import re
+    return re.sub(r"<[^>]+>", "", x or "").strip()
+
+
+def commons(query: str, used: set, skip: int) -> dict | None:
+    """Image Wikimedia Commons libre de droits (domaine public ou CC BY / BY-SA)."""
+    import time
+    params = dict(action="query", format="json", prop="imageinfo",
+                  iiprop="url|extmetadata|size", iiurlwidth=2400)
+    if query.lower().startswith("file:"):
+        params["titles"] = query
+    else:
+        params.update(generator="search", gsrsearch=query, gsrnamespace=6, gsrlimit=20)
+    wait = 15
+    for attempt in range(8):
+        r = requests.get(COMMONS, headers=UA, params=params, timeout=60)
+        if r.status_code == 200 and r.headers.get("content-type", "").startswith("application/json"):
+            break
+        time.sleep(int(r.headers.get("retry-after", wait)))      # limite de débit Wikimedia
+        wait = min(wait * 2, 180)
+    else:
+        raise SystemExit(f"Wikimedia Commons {r.status_code} : {r.text[:200]}")
+    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    ok = []
+    for p in pages:
+        if not p.get("imageinfo"):
+            continue
+        ii = p["imageinfo"][0]
+        meta = ii.get("extmetadata", {})
+        lic = strip_html(meta.get("LicenseShortName", {}).get("value", ""))
+        if not lic.lower().startswith(FREE) or ii.get("width", 0) < 600:
+            continue
+        if not ii.get("thumburl", "").lower().split("?")[0].endswith((".jpg", ".jpeg", ".png")):
+            continue
+        uid = f"commons:{p['pageid']}"
+        if uid in used:
+            continue
+        artist = strip_html(meta.get("Artist", {}).get("value", "")) or "auteur inconnu"
+        ok.append({"uid": uid, "url": ii["thumburl"], "title": p["title"],
+                   "credit": f"{p['title'][5:]} — {artist[:80]} ({lic}), Wikimedia Commons {ii['descriptionurl']}"})
+    return ok[min(skip, len(ok) - 1)] if ok else None
 
 
 def h() -> dict:
@@ -47,6 +98,12 @@ def search(kind: str, query: str, width: int, used: set, skip: int) -> dict | No
     else:
         r = requests.get(f"{API}/v1/search", headers=h(), timeout=60, params={
             "query": query, "orientation": "landscape", "per_page": 15})
+    if r.status_code in (401, 403):
+        if not getattr(search, "warned", False):
+            print("  Pexels : pas de clé valide — vidéos et photos Pexels ignorées "
+                  "(cartons et images Commons utilisés à la place)")
+            search.warned = True
+        return None
     if r.status_code != 200:
         raise SystemExit(f"Pexels {r.status_code} : {r.text[:300]}")
     items = r.json().get("videos" if kind == "video" else "photos", [])
@@ -89,22 +146,52 @@ def main() -> None:
             continue
         old = {e["query"]: e for e in manifest.get(sid, [])}
         out = []
-        for k, item in enumerate(sc["visuals"]):
+        for k, raw in enumerate(sc["visuals"]):
+            item, _, anchor = raw.partition("@")
+            item, anchor = item.strip(), anchor.strip()
+            if item.lower().startswith("commons:"):
+                q = item.split(":", 1)[1].strip()
+                prev = old.get(item)
+                if prev and not a.refresh and (ep / prev["file"]).exists():
+                    out.append(dict(prev, anchor=anchor))
+                    continue
+                res = commons(q, used, skip=1 if a.refresh else 0)
+                if not res:
+                    print(f"  [{sid}] aucune image libre pour « {q} »")
+                    continue
+                ext = ".png" if res["url"].lower().split("?")[0].endswith(".png") else ".jpg"
+                dest = broll / f"{sid}_{k}_c{res['uid'].split(':')[1]}{ext}"
+                import time
+                for attempt in range(6):
+                    r = requests.get(res["url"], headers=UA, timeout=600)
+                    if r.status_code == 200:
+                        break
+                    time.sleep(int(r.headers.get("retry-after", 20 * (attempt + 1))))
+                r.raise_for_status()
+                dest.write_bytes(r.content)
+                time.sleep(2)
+                used.add(res["uid"])
+                out.append({"query": item, "file": str(dest.relative_to(ep)), "kind": "image",
+                            "uid": res["uid"], "credit": res["credit"], "anchor": anchor})
+                print(f"  [{sid}] {item} → {res['title']}")
+                continue
             if item.lower().startswith("file:"):
                 rel = item.split(":", 1)[1].strip()
                 if not (ep / rel).exists():
                     print(f"  [{sid}] ATTENTION fichier absent : {rel}")
                 out.append({"query": item, "file": rel, "kind": "image" if Path(rel).suffix.lower()
-                            in (".png", ".jpg", ".jpeg", ".webp") else "video", "credit": "propre"})
+                            in (".png", ".jpg", ".jpeg", ".webp") else "video", "credit": "propre",
+                            "anchor": anchor})
                 continue
             kind, q = ("photo", item.split(":", 1)[1].strip()) if item.lower().startswith("photo:") else ("video", item)
             prev = old.get(item)
             if prev and not a.refresh and (ep / prev["file"]).exists():
-                out.append(prev)
+                out.append(dict(prev, anchor=anchor))
                 continue
             res = search(kind, q, width, used, skip=1 if a.refresh else 0)
             if not res:
-                print(f"  [{sid}] aucun résultat pour « {item} » — reformulez (en anglais)")
+                if not getattr(search, "warned", False):
+                    print(f"  [{sid}] aucun résultat pour « {item} » — reformulez (en anglais)")
                 continue
             if kind == "video":
                 f = best_file(res, width)
@@ -120,7 +207,8 @@ def main() -> None:
             uid = f"{kind}:{res['id']}"
             used.add(uid)
             out.append({"query": item, "file": str(dest.relative_to(ep)),
-                        "kind": "video" if kind == "video" else "image", "uid": uid, "credit": credit})
+                        "kind": "video" if kind == "video" else "image", "uid": uid, "credit": credit,
+                        "anchor": anchor})
             print(f"  [{sid}] {item} → {dest.name}")
         manifest[sid] = out
         man_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")

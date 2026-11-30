@@ -96,7 +96,11 @@ def main() -> None:
         meta_path = audio / f"{sc['id']}.json"
         mp3 = audio / f"{sc['id']}.mp3"
         if not a.force and mp3.exists() and meta_path.exists():
-            if json.loads(meta_path.read_text()).get("hash") == h:
+            meta = json.loads(meta_path.read_text())
+            if meta.get("source") == "recorded":
+                print(f"  [{sc['id']}] voix enregistrée ({meta.get('from', '')}) — conservée")
+                continue
+            if meta.get("hash") == h:
                 print(f"  [{sc['id']}] en cache")
                 continue
         prev_t = scenes[i - 1]["text"] if i > 0 else ""

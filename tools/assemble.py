@@ -4,7 +4,8 @@
     python tools/assemble.py zara --draft     # rendu rapide pour vérifier le rythme
 
 Chaque scène dure exactement sa voix off (+ une respiration) ; ses visuels se partagent
-ce temps à parts égales. Une scène sans visuel affiche un carton avec son titre.
+ce temps à parts égales, sauf ceux ancrés sur une phrase (« … @ mots du texte ») qui
+apparaissent quand ces mots sont prononcés. Une scène sans visuel affiche un carton.
 """
 
 from __future__ import annotations
@@ -33,14 +34,35 @@ def clip_video(src: Path, frames: int, cfg: dict, out: Path, draft: bool) -> Non
          *vid_args(cfg, draft), out])
 
 
+def image_ratio(src: Path) -> float:
+    import subprocess
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height", "-of", "csv=p=0", str(src)],
+                       capture_output=True, text=True).stdout.strip().split(",")
+    try:
+        return int(o[0]) / int(o[1])
+    except (ValueError, IndexError, ZeroDivisionError):
+        return 16 / 9
+
+
 def clip_image(src: Path, frames: int, cfg: dict, out: Path, draft: bool, idx: int) -> None:
     W, H = cfg["resolution"]
     # Ken Burns : zoom lent, alterné avant/arrière d'un plan à l'autre
-    z = "min(1+0.12*on/{n},1.12)" if idx % 2 == 0 else "max(1.12-0.12*on/{n},1)"
-    z = z.format(n=max(frames, 1))
-    vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
-          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={cfg['fps']},"
+    zmax = 1.06 if image_ratio(src) < 1.5 else 1.12
+    z = (f"min(1+{zmax - 1:.2f}*on/{{n}},{zmax})" if idx % 2 == 0
+         else f"max({zmax}-{zmax - 1:.2f}*on/{{n}},1)").format(n=max(frames, 1))
+    kb = (f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={cfg['fps']},"
           f"setsar=1,format=yuv420p")
+    if image_ratio(src) < 1.5:
+        # portrait, carré, document : image entière sur fond flouté (rien n'est coupé)
+        fx = (f"[0:v]split[a][b];[a]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
+              f"crop={W * 2}:{H * 2},boxblur=40:4,eq=brightness=-0.3[bg];"
+              f"[b]scale={W * 2 * 0.9:.0f}:{H * 2 * 0.9:.0f}:force_original_aspect_ratio=decrease[fg];"
+              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{kb}[v]")
+        run(["ffmpeg", "-y", "-i", src, "-frames:v", frames, "-filter_complex", fx, "-map", "[v]",
+             *vid_args(cfg, draft), out])
+        return
+    vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},{kb}")
     run(["ffmpeg", "-y", "-i", src, "-frames:v", frames, "-vf", vf, *vid_args(cfg, draft), out])
 
 
@@ -89,6 +111,50 @@ def chunk(words: list[dict], max_words: int) -> list[list[dict]]:
     return out
 
 
+def _n(w: str) -> str:
+    import re
+    import unicodedata
+    w = unicodedata.normalize("NFKD", w.lower())
+    return re.sub(r"[^\w%]", "", "".join(c for c in w if not unicodedata.combining(c)))
+
+
+def find_phrase(words: list[dict], phrase: str) -> float | None:
+    target = [x for x in map(_n, phrase.split()) if x]
+    kept = [w for w in words if _n(w["text"])]
+    seq = [_n(w["text"]) for w in kept]
+    for i in range(len(seq) - len(target) + 1):
+        if seq[i:i + len(target)] == target:
+            return kept[i]["start"]
+    return None
+
+
+def plan_split(vis: list[dict], frames: int, fps: int, words: list[dict], sid: str) -> list[int]:
+    """Durée (en images) de chaque visuel : ancres respectées, le reste réparti à parts égales."""
+    n = max(len(vis), 1)
+    starts: list[float | None] = [None] * n
+    starts[0] = 0.0
+    for k, v in enumerate(vis):
+        if k and v.get("anchor"):
+            t = find_phrase(words, v["anchor"])
+            if t is None:
+                print(f"  [{sid}] ancre introuvable dans la voix : « {v['anchor']} »")
+            else:
+                starts[k] = max(t - 0.15, 0.0)
+    end = frames / fps
+    known = [k for k in range(n) if starts[k] is not None] + [n]
+    times = list(starts) + [end]
+    for a, b in zip(known, known[1:]):
+        for k in range(a + 1, b):
+            times[k] = times[a] + (times[b] - times[a]) * (k - a) / (b - a)
+    # ordre croissant et au moins 1 s par plan
+    for k in range(1, n):
+        times[k] = max(times[k], times[k - 1] + 1.0)
+    cuts = [round(min(t, end) * fps) for t in times]
+    split = [max(cuts[k + 1] - cuts[k], 1) for k in range(n)]
+    split[-1] += frames - sum(split)
+    return split
+
+
 def ts(t: float) -> str:
     ms = int(round(t * 1000))
     h, ms = divmod(ms, 3_600_000)
@@ -134,7 +200,11 @@ def main() -> None:
 
         vis = [v for v in manifest.get(sid, []) if (ep / v["file"]).exists()]
         n = max(len(vis), 1)
-        split = [frames // n + (1 if k < frames % n else 0) for k in range(n)]
+        words = []
+        if meta.exists():
+            al = json.loads(meta.read_text()).get("alignment")
+            words = words_from_alignment(al) if al else []
+        split = plan_split(vis, frames, fps, words, sid)
         print(f"  [{sid}] {dur:5.1f}s  {len(vis)} visuel(s)  {sc['label']}")
         for k in range(n):
             out = work / f"clip_{sid}_{k}.mp4"
