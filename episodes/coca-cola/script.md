@@ -37,9 +37,13 @@ Alors comment on passe de 9 verres à 2 milliards ? Eh ben, je crois que Coca-Co
 > visuels: old pharmacy bottles
 > visuels: file: assets/cards/02_remedes.png @ Il faut bien comprendre l'époque
 > visuels: vintage apothecary shelves
+> visuels: commons: File:Dr. M.A. Simmons liver medicine LCCN2003688550.jpg @ les pharmacies sont pleines
+> visuels: commons: File:Vin Mariani affiche, Jules Chéret.jpg @ s'inspire d'une boisson
+> visuels: commons: File:Pemberton's French Wine Coca advertisement.jpg @ Il en fait sa propre version
 > visuels: file: assets/cards/02_1886.png @ Sauf qu'en 1886
+> visuels: commons: File:Coca Cola First Advertisements.jpg @ Ce qui reste, c'est un sirop
 > visuels: file: assets/cards/02_logo.png @ Son comptable
-> visuels: file: assets/cards/02_1888.png @ Pemberton, lui, meurt en 1888
+> visuels: commons: File:John Pemberton's Grave.jpg @ Pemberton, lui, meurt en 1888
 > visuels: photo: brass kettle @ Mais avant de passer
 Le premier joueur s'appelle John Pemberton. Et franchement, ce n'est pas le profil idéal pour bâtir un empire.
 
@@ -60,6 +64,7 @@ Mais avant de passer au joueur suivant, il faut qu'on parle d'un ingrédient. Ce
 ## 03 — La feuille interdite
 > visuels: file: assets/cards/03_titre.png
 > visuels: coca leaves plant andes
+> visuels: commons: File:Hojas de la Coca (Erythroxylum coca).jpg @ Comme la feuille de coca
 > visuels: file: assets/cards/03_dates.png @ Selon les sources
 > visuels: laboratory glassware @ Mais voilà le truc
 > visuels: file: assets/cards/03_maywood.png @ Dans le New Jersey
@@ -81,7 +86,9 @@ Retenez bien cette idée : on ne touche pas à la recette. Elle va revenir. Et q
 ## 04 — Règle numéro 1 : ne fabrique rien
 > visuels: file: assets/cards/04_regle.png
 > visuels: file: assets/cards/04_candler.png @ Le deuxième joueur
+> visuels: commons: File:Asa Griggs Candler 1851-1929 with signature.png @ Homme d'affaires d'Atlanta
 > visuels: vintage bottling line @ Alors il distribue
+> visuels: commons: File:Cocacola-5cents-1900.jpg @ Il colle le logo partout
 > visuels: file: assets/cards/04_date.png @ Et puis arrive le 21 juillet 1899
 > visuels: file: assets/cards/04_dollar.png @ Pour 1 dollar
 > visuels: file: assets/cards/04_schema.png @ Parce qu'à partir de là
@@ -117,6 +124,7 @@ Règle numéro 1 débloquée.
 > visuels: glass bottle silhouette dark @ Une petite verrerie
 > visuels: photo: cocoa pod @ la cabosse du cacao
 > visuels: file: assets/cards/05_brevet.png @ Le 16 novembre 1915
+> visuels: commons: File:Coke bottle patent.png @ le dessin est breveté
 > visuels: hands touching glass bottle @ Mais regardez ce qui
 > visuels: file: assets/cards/rappel_toujours.png @ Rappel : c'est toujours
 Évidemment, quand un jeu marche, les copieurs débarquent. Au début du 20e siècle, les étals sont remplis d'imitations aux noms presque identiques. Le joueur a besoin d'une nouvelle règle : être impossible à confondre.
@@ -136,11 +144,12 @@ Rappel : c'est toujours de l'eau sucrée.
 ## 06 — Règle numéro 3 : sois partout
 > visuels: file: assets/cards/06_regle.png
 > visuels: file: assets/cards/06_woodruff.png @ Troisième joueur
+> visuels: commons: File:Robert Winship Woodruff, President of the Coca-Cola Company.jpg @ Robert Woodruff, le fils
 > visuels: file: assets/cards/06_5cents.png @ Et en 1941
 > visuels: vintage soldiers 1940s @ Bon, faut bien mesurer
 > visuels: file: assets/cards/06_64.png @ Pendant la guerre, 64 usines
 > visuels: file: assets/cards/06_5md.png @ D'après l'entreprise
-> visuels: world map old @ Maintenant, mettez-vous
+> visuels: commons: File:Two soldiers and Māori with coke drinks (49919107897).jpg @ Maintenant, mettez-vous
 > visuels: file: assets/cards/06_50.png @ À la fin des années 60
 1923. Troisième joueur : Robert Woodruff, le fils du banquier qui vient de racheter l'entreprise. Il va la diriger, d'une façon ou d'une autre, pendant des décennies. Et il a une obsession, qu'on lui attribue sous la forme d'une formule : Coca-Cola doit toujours être à portée de main du désir.
 
@@ -213,6 +222,7 @@ Rappel : c'est de l'eau sucrée. Avec un passeport, maintenant.
 > visuels: file: assets/cards/09_regle.png
 > visuels: christmas lights street
 > visuels: file: assets/cards/09_mythe.png @ Euh
+> visuels: commons: File:Merry Old Santa Claus by Thomas Nast.jpg @ Le Père Noël en manteau rouge existait
 > visuels: file: assets/cards/09_1931.png @ Mais à partir de 1931
 > visuels: file: assets/cards/09_1971.png @ Et la marque va encore plus loin
 > visuels: file: assets/cards/09_lettres.png @ Pour une publicité
@@ -322,11 +332,13 @@ Vous voyez le paradoxe ? Plus le jeu réussit, moins Coca-Cola peut prétendre n
 ## 14 — Fin de partie
 > visuels: file: assets/cards/14_titre.png
 > visuels: file: assets/cards/14_coffre.png @ La formule a passé
+> visuels: commons: File:Vault of the Secret Formula at the World of Coca-Cola.jpg @ Vous pouvez voir le coffre
 > visuels: file: assets/cards/14_ca.png @ En 2025
 > visuels: file: assets/cards/14_buffett.png @ Berkshire Hathaway
+> visuels: commons: File:Warren Buffett at the 2015 SelectUSA Investment Summit (cropped).jpg @ la société de Warren Buffett
 > visuels: file: assets/cards/14_score.png @ 9 verres par jour en 1886
 > visuels: city aerial night @ Tout ce que vous venez
-> visuels: photo: red can on table sunset @ La prochaine fois
+> visuels: commons: File:New Coke Can Design (487626420).jpg @ La prochaine fois
 > visuels: file: assets/cards/14_fin.png @ Juste de l'eau, du sucre et des bulles
 Voilà où en est la partie aujourd'hui.
 

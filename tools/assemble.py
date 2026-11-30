@@ -85,7 +85,7 @@ def words_from_alignment(al: dict) -> list[dict]:
     en = al["character_end_times_seconds"]
     words, cur, t0, t1 = [], "", None, None
     for c, a, b in zip(chars, st, en):
-        if c.isspace():
+        if c.isspace() and c != "\u00a0":         # l'espace insécable garde « Rappel : » ensemble
             if cur:
                 words.append({"text": cur, "start": t0, "end": t1})
             cur, t0 = "", None
@@ -105,7 +105,8 @@ def chunk(words: list[dict], max_words: int) -> list[list[dict]]:
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
         gap = nxt["start"] - w["end"] if nxt else 0
-        if nxt is None or w["text"][-1] in PUNCT or gap > 0.35 or len(cur) >= max_words:
+        tiny = len(cur) == 1 and len(w["text"]) <= 3 and w["text"][-1] not in PUNCT
+        if nxt is None or w["text"][-1] in PUNCT or (gap > 0.35 and not tiny) or len(cur) >= max_words:
             out.append(cur)
             cur = []
     return out

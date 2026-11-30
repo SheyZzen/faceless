@@ -101,17 +101,18 @@ def transcribe(mp3: Path) -> list[dict]:
 
 def align(script_text: str, spoken: list[dict]) -> tuple[list[dict], list[str]]:
     """Mots du script calés sur les temps des mots prononcés."""
+    spoken = [w for w in spoken if norm(w["text"])]      # ponctuation isolée renvoyée par la transcription
     sw = []
     for tok in script_text.split():
         if norm(tok) or not sw:
             sw.append(tok)
         else:
-            sw[-1] += " " + tok          # « : », « ? », « » » restent collés au mot précédent
+            sw[-1] += "\u00a0" + tok     # « : », « ? », « » » collés au mot précédent (espace insécable)
     # guillemet ouvrant isolé : collé au mot suivant
     fixed = []
     for tok in sw:
-        if fixed and fixed[-1] in ("«", "«\u00a0"):
-            fixed[-1] = fixed[-1] + " " + tok
+        if fixed and fixed[-1] == "«":
+            fixed[-1] = fixed[-1] + "\u00a0" + tok
         else:
             fixed.append(tok)
     sw = fixed
@@ -162,13 +163,17 @@ def to_alignment(words: list[dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
-    ap.add_argument("sources", nargs="+", help="fichiers ou dossiers des prises")
+    ap.add_argument("sources", nargs="*", help="fichiers ou dossiers des prises")
     ap.add_argument("--only", help="ne traiter qu'une scène, ex. 07")
+    ap.add_argument("--realign", action="store_true",
+                    help="recaler les sous-titres sur le script sans réimporter ni retranscrire")
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
     scenes = {s["id"]: s for s in parse_script(ep / "script.md")["scenes"]}
-    files = scene_files(a.sources)
+    files = scene_files(a.sources) if a.sources else {}
+    if a.realign and not files:
+        files = {p.stem: p for p in (ep / "audio").glob("[0-9][0-9].json")}
     missing = sorted(set(scenes) - set(files))
     extra = sorted(set(files) - set(scenes))
     if extra:
@@ -182,13 +187,20 @@ def main() -> None:
         if a.only and sid != a.only.zfill(2):
             continue
         mp3 = ep / "audio" / f"{sid}.mp3"
-        extract(files[sid], mp3)
-        if cuts.get(sid):
-            apply_cuts(mp3, cuts[sid])
-        spoken = transcribe(mp3)
+        meta_path = ep / "audio" / f"{sid}.json"
+        source_name = files[sid].name
+        if a.realign and meta_path.exists():
+            source_name = json.loads(meta_path.read_text()).get("from", source_name)
+            spoken = [{"text": t, "start": s0, "end": s1}
+                      for t, s0, s1 in json.loads(meta_path.read_text())["spoken_words"]]
+        else:
+            extract(files[sid], mp3)
+            if cuts.get(sid):
+                apply_cuts(mp3, cuts[sid])
+            spoken = transcribe(mp3)
         words, notes = align(scenes[sid]["text"], spoken)
         (ep / "audio" / f"{sid}.json").write_text(json.dumps({
-            "source": "recorded", "from": files[sid].name, "text": scenes[sid]["text"],
+            "source": "recorded", "from": source_name, "text": scenes[sid]["text"],
             "spoken": " ".join(w["text"] for w in spoken),
             "cuts": cuts.get(sid, []),
             "spoken_words": [[w["text"], round(w["start"], 2), round(w["end"], 2)] for w in spoken],
