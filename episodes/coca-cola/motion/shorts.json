@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dollar",
+    "kicker": "COCA-COLA · 1899",
+    "title": ["Il a cédé la bouteille", "pour *1 dollar*"],
+    "native": false,
+    "ranges": [
+      { "from": ["04", "Et puis arrive le 21 juillet 1899"], "to": ["04", "de tout le jeu"] },
+      { "from": ["04", "Coca-Cola fabrique très peu"], "to": ["04", "très peu de Coca-Cola"], "post": 0.7 }
+    ]
+  },
+  {
+    "id": "perenoel",
+    "kicker": "COCA-COLA · LE MYTHE",
+    "title": ["Coca-Cola n'a *pas inventé*", "le Père Noël rouge"],
+    "native": false,
+    "ranges": [
+      { "from": ["09", "Il y a d'ailleurs une histoire"], "to": ["09", "qu'il lui appartient"], "post": 0.7 }
+    ]
+  },
+  {
+    "id": "newcoke",
+    "kicker": "COCA-COLA · 1985",
+    "title": ["Le jour où Coca-Cola", "a *changé sa recette*"],
+    "native": true,
+    "ranges": [
+      { "from": ["11", "Le 23 avril 1985"], "to": ["11", "personne ne boit sans la marque"], "post": 0.8 }
+    ]
+  }
+]

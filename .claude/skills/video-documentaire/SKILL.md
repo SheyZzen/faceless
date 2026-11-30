@@ -63,7 +63,7 @@ git checkout -b episode-shein
 - Statut de chaque fait : ✅ vérifié · ⚠️ estimation · 🔎 à vérifier. Lister toutes les sources (URL).
 - Ne jamais présenter une estimation comme un fait ; formuler prudemment à l'oral (« environ », « près de »).
 
-### Étape 3 — Script → `script.md` (8 scènes, 10 à 14 min)
+### Étape 3 — Script (sauter si l'utilisateur envoie directement ses enregistrements : transcrire, puis écrire `script.md` à partir de la transcription nettoyée et vérifier les faits) → `script.md` (8 scènes, 10 à 14 min)
 Structure éprouvée : `01 Accroche` (fait choc + paradoxe + question) · `02 Le monde avant` · `03 Le fondateur` ·
 `04 L'idée qui change tout` (le mécanisme, partie la plus importante) · `05 L'ascension` (chiffres) ·
 `06 La face sombre` (factuel, sans sensationnalisme) · `07 Aujourd'hui et la leçon` · `08 Conclusion`
@@ -143,6 +143,7 @@ contenus au-dessus de y = 880 (les sous-titres occupent le bas) ; source en peti
 
 Contrôle pendant l'écriture (après chaque scène) :
 ```bash
+node motion/cuecheck.mjs <slug>                            # tous les repères c("…") existent ?
 node motion/render.mjs <slug> --check                       # repères + 1 image toutes les 0,4 s
 node motion/render.mjs <slug> --stills 12.5,30,47.2         # PNG dans motion/build/stills/
 ```
@@ -217,6 +218,12 @@ un Short tous les 2-3 jours après la sortie de la vidéo longue. Écrire les te
 
 | Problème | Cause | Parade |
 |---|---|---|
+| Reprise voulue coupée (« 100 000 lettres. 100 000 lettres ») | détection automatique des reprises | `config.json` → `"keep_repeats": ["100 000 lettres"]` |
+| Élément visible avant son départ | `outBack` légèrement négatif → opacité négative | corrigé dans `M.p` (0 exact avant t0) |
+| Séparateur de milliers invisible | espace fine insécable absente d'Inter | corrigé dans `M.num` |
+| Trait horizontal sur la carte (Russie) | contour qui traverse l'antiméridien | corrigé dans `map.js` |
+| Titre de plan sous le titre de chapitre | texte centré à y < 230 pendant les 4 s du chapitre | placer les titres d'ouverture à y ≥ 250 |
+| `occ: 2` introuvable | `occ` commence à 0 (2 = 3e occurrence) | `node motion/cuecheck.mjs <slug>` vérifie tous les repères d'un coup |
 | Voix étouffée, « bizarre » | débruiteur `afftdn nf=-25` sur des prises propres | pas de débruitage (`--denoise` seulement si prise vraiment bruitée) |
 | Début plus sourd que le reste | prises `-debut` enregistrées différemment | `--ref` : égalisation de chaque fichier sur la référence |
 | Reprises restées dans l'audio | Scribe « lisse » les phrases redites sur un long fichier | transcription par morceaux + retranscription des trous (déjà dans l'outil) |

@@ -18,7 +18,7 @@ Narration écrite et enregistrée par l'auteur. Statut : ✅ confirmé · ⚠️
 | 09 | Père Noël rouge antérieur ; Haddon Sundblom dès 1931 ; colline près de Rome 1971 ; > 100 000 lettres | ✅ | histoire officielle de la marque |
 | 10 | Pepsi Challenge, 1975, Dallas | ✅ | |
 | 11 | New Coke le 23 avril 1985 ; retour 79 jours plus tard | ✅ | [History.com](https://www.history.com/articles/why-coca-cola-new-coke-flopped) |
-| 11 | « Le **11 juin** 1985 » | ❌ | c'est le **11 juillet** 1985 ([TIME](https://time.com/3950205/new-coke-history-america/), [Coca-Cola](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever)) — à l'écran : « 11 JUILLET 1985 » ; proposer un réenregistrement de la phrase |
+| 11 | « Le **11 juin** 1985 » | ❌ | c'est le **11 juillet** 1985 ([TIME](https://time.com/3950205/new-coke-history-america/), [Coca-Cola](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever)) — à l'écran : « 79 JOURS PLUS TARD · JUILLET 1985 » ; proposer un réenregistrement de la phrase |
 | 12 | « Share a Coke », Australie 2011, 150 prénoms | ✅ | |
 | 13 | NYT 2015 / Global Energy Balance Network ; Plachimada 2004 / 2017 ; Russie 8 mars 2022 | ✅ | |
 | 14 | Formule au coffre ~86 ans, musée depuis 2011 | ✅ | |
