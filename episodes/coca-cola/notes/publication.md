@@ -15,16 +15,16 @@
 ## Description
 De l'eau. Du sucre. Des bulles. Et pourtant, plus de 2 milliards de portions par jour, dans plus de 200 pays. Comment une boisson aussi simple est-elle devenue l'un des symboles les plus puissants de la planète ?
 
-00:00 Le jeu
-01:23 Niveau 1 : une marmite
-02:46 Niveau 2 : ne fabrique rien
-04:22 Niveau 3 : une forme qu'on reconnaît dans le noir
-05:42 Niveau 4 : à portée de main du désir
-07:12 Niveau 5 : vendre autre chose qu'une boisson
-08:41 Le bug
-09:48 L'écran final
+00:00 Les règles du jeu
+01:21 Le premier joueur
+02:51 Règle n°1 : ne fabrique rien
+04:49 Règle n°2 : sois reconnaissable dans le noir
+06:13 Règle n°3 : sois partout
+08:02 Règle n°4 : ne vends pas une boisson
+09:23 Le bug
+10:48 Fin de partie
 
-(Chapitres estimés à 140 mots/min, à recaler après la voix off.)
+(Chapitres estimés à 145 mots/min, à recaler après la voix off.)
 
 Sources : voir notes/recherche.md. Crédits visuels : out/credits.txt
 

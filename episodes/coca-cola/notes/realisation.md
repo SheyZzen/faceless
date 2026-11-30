@@ -9,18 +9,18 @@
   2. Le jeu le plus rentable de l'histoire
   3. Coca-Cola ne vend pas du Coca-Cola
 - **Promesse** : ne plus jamais regarder une canette de la même façon.
-- **Durée estimée** : environ 12 min (1 655 mots à 140 mots/min ; débit volontairement plus lent pour un essai).
+- **Durée estimée** : environ 13 min (1 894 mots à 145 mots/min).
 - **Public cible** : 16-35 ans, amateurs de vidéos-essais, de culture générale et de marketing.
 
 ## Direction artistique (inspirée d'Ego, sans copie)
-- **Voix** : posée, proche, presque confidentielle. Laisser des silences après les phrases-chocs (« Neuf. », « Vous verrez que c'est impossible. »). Dans ElevenLabs, baisser `style` et monter `stability` pour un ton plus calme.
+- **Voix** : orale, complice, pince-sans-rire (cf. transcription d'Ego). Laisser un temps après chaque « Rappel : c'est de l'eau sucrée » et après « Un. Dollar. ». Dans ElevenLabs, baisser `style` et monter `stability` pour un ton plus calme.
 - **Image** : sobre, beaucoup de noir, gros plans lents (bulles, verre, condensation). Un seul élément graphique fort par plan.
 - **Fil graphique** : une interface minimaliste de jeu de gestion (« NIVEAU 2 — NE FABRIQUE RIEN », compteur de portions par jour) qui évolue d'une scène à l'autre.
 
 ## Indications de réalisation
 | Passage | Images à montrer | Motion design | Ambiance sonore |
 |---|---|---|---|
-| 01 Le jeu (0:00) | Bulles au ralenti, verre glacé, morceaux de sucre | Compteur « 7 morceaux » puis « 2 200 000 000 / jour » ; une interface de jeu vide apparaît | Silence, le pschitt d'une canette, une nappe ambient |
+| 01 Le jeu (0:00) | Bulles au ralenti, verre glacé, morceaux de sucre | Écran de jeu « SCORE : 9 / jour » qui grimpera à chaque règle ; carton « RAPPEL : C'EST DE L'EAU SUCRÉE » réutilisé à chaque refrain | Silence, le pschitt d'une canette, une nappe ambient |
 | 02 Une marmite (1:23) | Fioles de pharmacie anciennes, rue du XIXe siècle, chaudron | Écran « NIVEAU 1 » ; compteur « 9 / jour » en tout petit | Piano lent, craquements de vinyle |
 | 03 Ne fabrique rien (2:46) | Chaîne d'embouteillage vintage, signature, billet de 1 $ | Schéma : Coca-Cola (sirop + nom) → embouteilleurs (usines, camions) → monde ; jauge « 85 % » | Pulsation légère qui s'installe |
 | 04 Dans le noir (4:22) | Silhouette de bouteille dans le noir, verre brisé, cabosse de cacao | Contour de la bouteille qui se dessine en traits blancs sur fond noir, puis morphing en cabosse | Son de verre, résonance |

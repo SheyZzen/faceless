@@ -1,116 +1,149 @@
 # L'empire de l'eau sucrée
 
 <!--
-Style : essai documentaire « à la Ego » (voir notes/analyse-style.md).
-Narrateur à la première personne, ton calme, un fil rouge conceptuel (le jeu et ses règles),
-montée vers le vertige, fin contemplative.
+Style : essai documentaire calqué sur les procédés d'Ego, observés dans ses transcriptions
+(voir notes/analyse-style.md). Ouverture en immersion à la 2e personne, narrateur en « je »
+très oral (bon, euh, eh ben, voilà), ironie pince-sans-rire, refrain qui revient, analogies
+du quotidien, dates précises comme battements, fin qui ancre dans le réel puis ouvre.
 Sources de chaque fait : notes/recherche.md
 -->
 
-## 01 — Le jeu
-> visuels: soda bubbles macro slow motion; glass of cola ice; photo: water drop black background; sugar cubes falling
-Prenez de l'eau. Ajoutez du sucre. Beaucoup de sucre : dans une canette de trente-trois centilitres, environ trente-cinq grammes, à peu près sept morceaux. Mettez quelques arômes, de la caféine, un peu d'acide. Et des bulles.
+## 01 — Les règles du jeu
+> visuels: soda bubbles macro slow motion; glass of cola ice; sugar cubes falling; photo: old pharmacy counter
+Bienvenue. Vous êtes pharmacien à Atlanta. Nous sommes en 1886. Vous disposez d'une marmite, d'un sirop sucré et d'une fontaine d'eau gazeuse. Votre objectif : vendre des verres. Le plus possible. Votre score en dépend.
 
-Voilà. Vous avez entre les mains l'un des produits les plus simples jamais vendus.
+Score actuel : neuf verres par jour.
 
-Et pourtant, chaque jour, les boissons de cette entreprise sont servies environ deux milliards deux cents millions de fois. Chaque jour. Le logo rouge est présent dans plus de deux cents pays et territoires. Il y a des endroits sur Terre où il n'y a pas de route goudronnée, mais où l'on trouve une bouteille de Coca-Cola.
+Voilà à quoi ressemble Coca-Cola la première année. Neuf verres. Par jour. Une boisson parmi des centaines d'autres, dans une ville parmi des milliers d'autres.
 
-Je me suis longtemps demandé comment c'était possible. Pas comment on fabrique ce liquide. Ça, c'est facile. Mais comment de l'eau sucrée devient un symbole planétaire.
+Cent quarante ans plus tard, les boissons de cette entreprise sont servies environ deux milliards deux cents millions de fois. Par jour. Dans plus de deux cents pays et territoires.
 
-Et j'ai fini par voir les choses comme un jeu. Un de ces jeux de gestion où l'on commence avec presque rien, une seule marmite, et où l'on débloque une règle après l'autre. Jusqu'au moment où l'on regarde l'écran, et où l'on réalise que le jeu a recouvert la carte entière.
+Et pourtant, si vous regardez ce qu'il y a vraiment dans une canette… bon. De l'eau. Du sucre, beaucoup : environ trente-cinq grammes pour trente-trois centilitres, à peu près sept morceaux. Un peu de caféine, un peu d'acide, des arômes. Et des bulles.
 
-Ce jeu-là a commencé en 1886. Dans une arrière-boutique d'Atlanta.
+Rappel : c'est de l'eau sucrée.
 
-## 02 — Niveau 1 : une marmite
-> visuels: old pharmacy bottles; vintage apothecary; old town street 19th century; photo: brass kettle
-Le premier joueur s'appelle John Pemberton. Pharmacien à Atlanta, ancien soldat confédéré. Pendant la guerre de Sécession, il a été blessé, et comme beaucoup d'anciens combattants, il est devenu dépendant à la morphine.
+Alors comment on passe de neuf verres à deux milliards ? Eh ben, je crois que Coca-Cola a joué à un jeu. Un jeu avec très peu de règles. Et chaque fois qu'elle en a découvert une nouvelle, le score a explosé. Je vous propose de les débloquer une par une.
 
-Alors il cherche. Des remèdes, des toniques, des potions. L'une d'elles s'inspire d'un vin à la coca très à la mode en Europe. Mais en 1886, son comté vote l'interdiction de l'alcool. Pemberton doit retirer le vin de sa recette.
+## 02 — Le premier joueur
+> visuels: old pharmacy bottles; vintage apothecary shelves; 19th century street; photo: brass kettle
+Le premier joueur s'appelle John Pemberton. Et franchement, ce n'est pas le profil idéal pour bâtir un empire.
 
-Ce qui reste, c'est un sirop. Il le mélange à de l'eau gazeuse, et le vend au verre, dans une pharmacie, comme une boisson rafraîchissante qui serait aussi bonne pour les nerfs.
+Ancien soldat confédéré, il a été blessé pendant la guerre de Sécession. Comme beaucoup d'anciens combattants, il est devenu dépendant à la morphine. Alors il passe sa vie à chercher des remèdes. Des toniques, des sirops, des potions miracles, comme on en vendait à la pelle à l'époque.
 
-Son comptable, Frank Robinson, trouve le nom, à partir de deux ingrédients : la feuille de coca et la noix de kola. Il pense que les deux C feront bien sur une affiche, et il dessine lui-même le logo, de sa plus belle écriture penchée. Ce logo, vous l'avez sans doute vu aujourd'hui.
+L'une de ses recettes s'inspire d'un vin à la coca, très à la mode en Europe. Un vin. À la coca. Oui, l'époque était… différente.
 
-La première année, il se vend en moyenne neuf verres par jour.
+Sauf qu'en 1886, son comté vote l'interdiction de l'alcool. Pemberton doit retirer le vin. Ce qui reste, c'est un sirop qu'il mélange à de l'eau gazeuse et qu'il vend au verre, à la fontaine d'une pharmacie.
 
-Neuf.
+Son comptable, Frank Robinson, lui trouve un nom à partir de deux ingrédients, la feuille de coca et la noix de kola. Il se dit que deux C, ça rendra bien sur une affiche. Et il dessine lui-même le logo, de sa plus belle écriture penchée. Ce logo, il y a de bonnes chances que vous l'ayez croisé aujourd'hui.
 
-Pemberton meurt deux ans plus tard, sans jamais savoir ce qu'il a lancé. Et le jeu passe à un autre joueur.
+Pemberton, lui, meurt en 1888. Il a déjà revendu ses droits, morceau par morceau, à différents associés. Il ne saura jamais ce qu'il a lancé.
 
-## 03 — Niveau 2 : ne fabrique rien
-> visuels: glass bottles production line vintage; old factory workers; signing document old; photo: one dollar bill
-Asa Candler est un homme d'affaires d'Atlanta. Vers 1891, il a pris le contrôle total de Coca-Cola, pour quelques milliers de dollars. Lui comprend une chose que Pemberton n'avait pas vue : ce qui a de la valeur, ce n'est pas le liquide. C'est le nom.
+Le jeu change de mains.
 
-Il distribue des bons pour des verres gratuits. Il met le logo partout : sur des horloges, des calendriers, des éventails. Il fait goûter, puis il fait voir, encore et encore.
+## 03 — Règle numéro un : ne fabrique rien
+> visuels: vintage bottling line; old factory workers; signing paper old desk; photo: one dollar bill macro
+Le deuxième joueur s'appelle Asa Candler. Homme d'affaires d'Atlanta. Vers 1891, il a racheté tous les droits sur Coca-Cola pour, en gros, deux mille trois cents dollars. Et lui comprend un truc que Pemberton n'avait pas vu. Ce qui a de la valeur, ce n'est pas le liquide. C'est le nom.
 
-Et en 1899, il prend une décision qui ressemble à une erreur. Deux avocats du Tennessee viennent lui demander le droit de mettre Coca-Cola en bouteille. Candler ne croit pas vraiment aux bouteilles. Il leur cède les droits pour presque toute l'Amérique, pour un dollar. Un seul. Selon certains récits, il n'aurait même jamais réclamé ce dollar.
+Alors il distribue des bons pour des verres gratuits. Il colle le logo partout. Sur des horloges, des calendriers, des éventails. Faire goûter, puis faire voir. Encore. Et encore.
 
-Sur le moment, c'est un cadeau. Avec le recul, c'est la règle la plus importante du jeu.
+Et puis arrive le 21 juillet 1899. Deux avocats de Chattanooga, dans le Tennessee, viennent le voir. Ils veulent mettre Coca-Cola en bouteille. Candler, lui, ne croit pas trop aux bouteilles. Son truc, c'est la fontaine. Alors il leur cède les droits d'embouteillage pour presque tous les États-Unis.
 
-Parce que Coca-Cola va arrêter de vendre des boissons. L'entreprise vend du sirop concentré, et un nom. Ce sont d'autres sociétés, les embouteilleurs, qui achètent les usines, les camions, les bouteilles, qui embauchent, qui livrent. Elles prennent le risque. Coca-Cola prend la marque.
+Pour un dollar.
 
-Aujourd'hui encore, le système n'a presque pas changé. En 2025, les ventes de concentré représentent environ quatre-vingt-cinq pour cent des volumes du groupe. Coca-Cola fabrique très peu de Coca-Cola.
+Un. Dollar. Et selon certains récits, il ne serait même jamais allé le réclamer.
 
-## 04 — Niveau 3 : une forme qu'on reconnaît dans le noir
-> visuels: glass coca bottle silhouette; hands holding bottle dark; broken glass on ground; photo: cocoa pod
-Le succès attire les copies. Au début du vingtième siècle, les étals sont remplis d'imitations aux noms presque identiques. Le jeu demande une nouvelle règle : se rendre impossible à confondre.
+Bon. À sa place, vous auriez fait quoi ? Sur le moment, ça ressemble à une énorme bêtise. En fait, c'est la règle la plus importante de tout le jeu.
 
-En 1915, les embouteilleurs votent un budget de cinq cents dollars et lancent un concours entre verriers. La consigne est presque poétique. Il faut une bouteille que l'on reconnaisse au toucher dans le noir. Et même cassée, en morceaux sur le sol.
+Parce qu'à partir de là, Coca-Cola arrête de vendre des boissons. Elle vend du sirop concentré. Et un nom. Ce sont d'autres entreprises, les embouteilleurs, qui achètent les usines, les camions, les bouteilles, qui embauchent, qui livrent, qui prennent les risques. Coca-Cola, elle, garde la marque.
 
-Une petite verrerie de l'Indiana s'y attaque. Selon l'histoire officielle de la marque, ses employés cherchent de l'inspiration dans une encyclopédie, du côté de la coca et de la kola. Ils tombent sur une autre plante : la cabosse du cacao, avec ses côtes et sa forme renflée. Ils s'en inspirent.
+C'est un peu comme si vous écriviez une recette de gâteau, et que des milliers de pâtissiers dans le monde entier vous payaient pour avoir le droit de la cuisiner sous votre nom.
 
-La bouteille la plus célèbre du monde est donc dessinée d'après le fruit du chocolat. Une plante qui n'a rien à voir avec la boisson.
+Et ce système n'a presque pas bougé. En 2025, le concentré représente environ quatre-vingt-cinq pour cent des volumes du groupe. Coca-Cola fabrique très peu de Coca-Cola.
 
-C'est là qu'on commence à sentir quelque chose d'étrange. Le produit n'a pas changé. Ce qui grandit, c'est tout ce qu'il y a autour : un nom, une écriture, une forme, une couleur. Le liquide devient presque secondaire.
+Règle numéro un débloquée.
 
-## 05 — Niveau 4 : à portée de main du désir
-> visuels: vintage soldiers 1940s; world map old; truck driving dusty road; photo: vending machine retro
-En 1923, un nouveau joueur prend les commandes : Robert Woodruff. Il restera à la tête de l'entreprise, sous une forme ou une autre, pendant des décennies. Et il formule une règle qui deviendra une obsession. Coca-Cola doit toujours être « à portée de main du désir ».
+## 04 — Règle numéro deux : sois reconnaissable dans le noir
+> visuels: glass bottle silhouette dark; hands touching glass bottle; broken glass on floor; photo: cocoa pod
+Évidemment, quand un jeu marche, les copieurs débarquent. Au début du vingtième siècle, les étals sont remplis d'imitations aux noms presque identiques. Le joueur a besoin d'une nouvelle règle : être impossible à confondre.
 
-Autrement dit : partout. Toujours. Au moment exact où vous avez soif.
+Avril 1915. Les embouteilleurs votent un budget de cinq cents dollars et lancent un concours entre verriers. Et la consigne est, honnêtement, assez géniale. Il faut une bouteille qu'on reconnaisse au toucher, dans le noir. Et même cassée, en morceaux par terre.
 
-En 1941, les États-Unis entrent en guerre. Woodruff fait une promesse folle. Chaque homme en uniforme pourra acheter une bouteille de Coca-Cola pour cinq cents, où qu'il soit dans le monde, quel que soit le coût pour l'entreprise.
+Une petite verrerie de l'Indiana relève le défi. Selon l'histoire racontée par la marque elle-même, ses employés vont chercher l'inspiration dans une encyclopédie, du côté de la coca et de la kola. Et ils tombent sur… la cabosse du cacao. Le fruit du chocolat. Avec ses côtes et sa forme renflée.
 
-Pour la tenir, Coca-Cola envoie ses propres employés suivre l'armée. Pendant la guerre, soixante-quatre usines d'embouteillage sont expédiées à l'étranger, en Afrique du Nord, en Europe, dans le Pacifique. Selon l'entreprise, les soldats américains boivent plus de cinq milliards de bouteilles.
+Ils s'en inspirent. Le 16 novembre 1915, le dessin est breveté.
 
-Prenez une seconde pour mesurer ce qui se passe. Pour des millions de jeunes hommes loin de chez eux, cette bouteille devient le goût de la maison. Et quand la guerre se termine, les usines sont déjà là. Sur place. Aux quatre coins du monde.
+Donc la bouteille la plus célèbre de la planète est dessinée d'après une plante qui n'a strictement rien à voir avec la boisson. Voilà.
 
-Le jeu vient de débloquer la carte entière. À la fin des années 60, la moitié des bénéfices de Coca-Cola viennent déjà de l'étranger.
+Mais regardez ce qui est en train de se passer. Le liquide, lui, n'a pas changé. Ce qui grossit, c'est tout ce qu'il y a autour. Un nom. Une écriture. Une forme. Une couleur.
 
-## 06 — Niveau 5 : vendre autre chose qu'une boisson
-> visuels: christmas lights city; family dinner table laughing; vintage billboard; photo: red truck night lights
-À partir de là, Coca-Cola ne fait plus de publicité pour une boisson. Elle fait de la publicité pour des moments. Noël, les repas de famille, l'été, la fête, l'amitié.
+Rappel : c'est toujours de l'eau sucrée.
 
-Il y a une histoire que tout le monde connaît : Coca-Cola aurait inventé le Père Noël rouge. C'est faux. Le Père Noël en manteau rouge existait bien avant, dans les illustrations de la fin du dix-neuvième siècle. Mais à partir de 1931, l'illustrateur Haddon Sundblom le dessine pour la marque, chaque hiver, pendant des années. Un vieil homme jovial, rond, chaleureux. Une image tellement répétée qu'elle finit par s'imposer comme la seule version possible.
+## 05 — Règle numéro trois : sois partout
+> visuels: vintage soldiers 1940s; world map old; truck dusty road; photo: retro vending machine
+1923. Troisième joueur : Robert Woodruff. Il va diriger l'entreprise, d'une façon ou d'une autre, pendant des décennies. Et il a une obsession, qu'on lui attribue sous la forme d'une formule : Coca-Cola doit toujours être à portée de main du désir.
 
-Et c'est peut-être plus fort encore que d'avoir inventé le Père Noël. Coca-Cola n'a pas créé ce symbole. Elle l'a absorbé. Au point que des millions de gens sont aujourd'hui persuadés qu'il lui appartient.
+Traduction : partout, tout le temps, au moment précis où vous avez soif.
 
-Le liquide, lui, est toujours le même. De l'eau, du sucre, des bulles. Mais quand vous ouvrez une canette, vous n'achetez plus vraiment ça. Vous achetez un souvenir. Un rituel. Et ce que la marque a fait de vous, sans que vous vous en rendiez compte.
+Et en 1941, il trouve la meilleure occasion possible. Les États-Unis entrent en guerre. Woodruff annonce que chaque homme en uniforme pourra acheter une bouteille de Coca-Cola pour cinq cents, où qu'il soit dans le monde. Et quel que soit le coût pour l'entreprise.
 
-Il y a pourtant une limite à ce pouvoir. Et Coca-Cola va la découvrir en essayant de changer le contenu de sa propre canette.
+Bon, faut bien mesurer ce que ça veut dire. Le monde est en guerre. Les bateaux servent à transporter des chars et des munitions. Et une entreprise de soda promet de livrer ses bouteilles sur tous les fronts.
+
+Eh ben, elle le fait. Coca-Cola envoie ses propres employés suivre l'armée. Pendant la guerre, soixante-quatre usines d'embouteillage sont expédiées à l'étranger. En Afrique du Nord, en Europe, dans le Pacifique. D'après l'entreprise, les soldats américains boivent plus de cinq milliards de bouteilles.
+
+Maintenant, mettez-vous à la place d'un de ces soldats. Vous avez vingt ans, vous êtes à des milliers de kilomètres de chez vous, et dans votre main, il y a ce goût-là. Le goût de la maison.
+
+Et quand la guerre se termine, les usines, elles, sont déjà sur place. Aux quatre coins du monde. À la fin des années 60, la moitié des bénéfices nets de Coca-Cola viennent déjà de l'étranger.
+
+Règle numéro trois débloquée. La carte est entièrement découverte.
+
+## 06 — Règle numéro quatre : ne vends pas une boisson
+> visuels: christmas lights street; family dinner laughing; vintage billboard; photo: red truck lights night
+À partir de là, Coca-Cola ne vend plus vraiment une boisson. Elle vend des moments. Noël, l'été, les repas de famille, les fêtes, l'amitié.
+
+Il y a d'ailleurs une histoire que tout le monde connaît. Coca-Cola aurait inventé le Père Noël rouge.
+
+Euh… non. Le Père Noël en manteau rouge existait bien avant, dans des illustrations de la fin du dix-neuvième siècle. Coca-Cola le dit elle-même.
+
+Mais à partir de 1931, un illustrateur, Haddon Sundblom, dessine le Père Noël pour la marque. Chaque hiver. Pendant des années. Un vieil homme rond, jovial, chaleureux, souvent une bouteille à la main. Et cette image est tellement répétée qu'elle finit par devenir la seule version possible du Père Noël.
+
+Et en fait, c'est presque plus fort que de l'avoir inventé. Coca-Cola n'a pas créé ce symbole. Elle l'a absorbé. Au point que des millions de gens sont persuadés qu'il lui appartient.
+
+Donc quand vous ouvrez une canette, qu'est-ce que vous achetez exactement ? Du sucre ? Des bulles ? Ou un petit bout de Noël, de vacances, de souvenirs, que la marque a mis cent ans à coller à ce liquide ?
+
+Rappel : c'est de l'eau sucrée. Normalement.
 
 ## 07 — Le bug
-> visuels: protest signs crowd; supermarket shelf empty; phone ringing office; photo: newspaper headline
-Avril 1985. Coca-Cola perd du terrain face à Pepsi, qui gagne des tests de dégustation à l'aveugle. Alors la direction prend une décision rationnelle, appuyée sur des études : elle change la recette. Le « nouveau Coke » remplace l'ancien.
+> visuels: protest signs crowd; empty supermarket shelf; old telephone ringing; photo: newspaper headline
+Bon. Arrive le moment où les joueurs pensent avoir tout compris. Et c'est généralement là que le jeu bugue.
 
-La réaction est immédiate. Des appels furieux, des lettres, des consommateurs qui font des stocks de l'ancienne formule. Des gens qui expliquent qu'on leur a volé quelque chose.
+Avril 1985. Coca-Cola perd du terrain face à Pepsi, qui gagne des dégustations à l'aveugle. Alors la direction fait ce que ferait n'importe quelle entreprise rationnelle : elle teste. Elle mesure. Et elle prend une décision appuyée sur les chiffres.
 
-Soixante-dix-neuf jours plus tard, le 11 juillet 1985, Coca-Cola fait marche arrière. L'ancienne recette revient, sous le nom de Coca-Cola Classic.
+Elle change la recette.
 
-Ce moment révèle la vérité du jeu. Les tests disaient que les gens préféraient le goût du nouveau produit. Mais les gens ne buvaient pas un goût. Ils buvaient une identité. Et cette identité, à force d'être répétée pendant un siècle, ne pouvait plus être modifiée. Même par l'entreprise elle-même.
+Le 23 avril 1985, le « nouveau Coke » remplace l'ancien. Plus sucré, plus doux. Sur le papier, les gens le préfèrent.
 
-À ce stade, Coca-Cola ne possède plus vraiment sa marque. C'est la marque qui la possède.
+Et là… c'est la catastrophe. Des appels furieux, des lettres par milliers, des gens qui font des stocks de l'ancienne formule. Des consommateurs qui expliquent, très sérieusement, qu'on leur a volé quelque chose.
 
-## 08 — L'écran final
-> visuels: city aerial night lights; cargo ship containers; stock market screen; photo: empty bottle on table sunset
-Aujourd'hui, la formule est conservée dans un coffre, exposé derrière une vitre au musée de la marque à Atlanta. Il a passé plus de quatre-vingts ans dans le coffre d'une banque. On peut voir le coffre. Personne ne voit la recette.
+Le 11 juillet 1985, soixante-dix-neuf jours plus tard, Coca-Cola fait marche arrière. L'ancienne recette revient, sous le nom de Coca-Cola Classic.
 
-En 2025, Coca-Cola a réalisé près de quarante-huit milliards de dollars de chiffre d'affaires. Le plus célèbre investisseur du monde, Warren Buffett, a commencé à acheter des actions en 1988. Sa société, Berkshire Hathaway, a investi environ un milliard trois cents millions de dollars. Aujourd'hui, ces actions lui rapportent chaque année plus de huit cents millions de dollars de dividendes. Presque les deux tiers de sa mise. Tous les ans.
+Et c'est là qu'on comprend la vérité du jeu. Les tests disaient que les gens préféraient le goût du nouveau. Sauf que les gens ne buvaient pas un goût. Ils buvaient une identité. Un siècle de souvenirs. Et ça, même l'entreprise n'avait plus le droit d'y toucher.
 
-Ce jeu a aussi sa face sombre. Le sucre est au cœur des débats sur l'obésité dans le monde entier. Et en 2015, le New York Times révèle que Coca-Cola finançait un réseau de scientifiques qui insistait surtout sur le manque d'exercice, bien plus que sur l'alimentation, pour expliquer la prise de poids. Les chercheurs ont affirmé que l'entreprise ne contrôlait pas leur travail. Mais l'image d'un empire capable d'orienter le débat sur son propre produit est restée.
+À ce stade, Coca-Cola ne possède plus vraiment sa marque. C'est un peu la marque qui possède Coca-Cola.
 
-Alors, Coca-Cola a-t-elle vraiment réussi à vendre de l'eau sucrée au monde entier ? Je ne crois pas. Je crois qu'elle a fait quelque chose de plus étrange. Elle a vendu tout le reste. Une forme qu'on reconnaît dans le noir. Une couleur. Un Père Noël. Le goût de la maison pour un soldat à l'autre bout du monde. Et l'eau sucrée est venue avec.
+## 08 — Fin de partie
+> visuels: city aerial night; cargo ship containers; stock market screen; photo: red can on table sunset
+Voilà où en est la partie aujourd'hui.
 
-La prochaine fois que vous verrez une canette rouge, essayez un exercice. Regardez-la comme si vous ne l'aviez jamais vue. Juste de l'eau, du sucre, et des bulles.
+La formule a passé plus de quatre-vingts ans dans le coffre d'une banque d'Atlanta. Depuis 2011, ce coffre est exposé derrière une vitre, dans le musée de la marque. Vous pouvez voir le coffre. Personne ne voit la recette.
 
-Vous verrez que c'est impossible.
+En 2025, Coca-Cola a réalisé près de quarante-huit milliards de dollars de chiffre d'affaires. Berkshire Hathaway, la société de Warren Buffett, a commencé à acheter des actions en 1988 et y a mis environ un milliard trois cents millions de dollars. Aujourd'hui, ces actions lui rapportent plus de huit cents millions de dollars de dividendes. Par an. Presque les deux tiers de la mise de départ. Tous les ans.
+
+Bon, et la face sombre du jeu ? Elle existe. Le sucre est au centre des débats sur l'obésité dans le monde entier. Et en 2015, le New York Times révèle que Coca-Cola finançait un réseau de scientifiques qui insistait surtout sur le manque d'exercice, beaucoup plus que sur l'alimentation, pour expliquer la prise de poids. Les chercheurs ont assuré que l'entreprise ne contrôlait pas leur travail. Mais l'image est restée : une marque assez puissante pour peser sur le débat autour de son propre produit.
+
+Tout ce que vous venez d'entendre est vrai et documenté. Le dollar de 1899. La bouteille dessinée d'après le cacao. Les usines qui suivent l'armée. Les soixante-dix-neuf jours du nouveau Coke. Les sources sont en description.
+
+Alors, Coca-Cola a-t-elle vraiment réussi à vendre de l'eau sucrée au monde entier ? Je ne crois pas. Je crois qu'elle a fait un truc beaucoup plus étrange. Elle a vendu tout le reste. Une forme qu'on reconnaît dans le noir. Une couleur. Un Père Noël. Le goût de la maison pour un soldat de vingt ans. Et l'eau sucrée est venue avec.
+
+La prochaine fois que vous verrez une canette rouge, essayez un truc. Regardez-la comme si vous ne l'aviez jamais vue. Juste de l'eau, du sucre et des bulles.
+
+Vous allez voir. C'est impossible.

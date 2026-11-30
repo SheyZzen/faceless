@@ -1,34 +1,51 @@
 # Analyse du style « Ego » (@ego_one)
 
-## Limite de cette analyse
-L'environnement cloud n'a pas accès à youtube.com ni aux sites de statistiques. Je n'ai donc **pas pu regarder les vidéos ni lire leurs transcriptions**. L'analyse ci-dessous s'appuie sur :
-- les titres et les audiences relevés par la recherche web ([vidIQ](https://vidiq.com/youtube-stats/channel/@ego_one/), [youtubers.me](https://fr.youtubers.me/ego-rl/youtube-videos-statistiques), [TheTVDB](https://thetvdb.com/series/ego-449689)) ;
-- le résumé d'une vidéo qui décrypte la chaîne ([recapio](https://recapio.com/digest/jai-decrypte-la-chaine-ego-maintenant-jai-peur-pour-youtube-by-le-coin-des-youtubeurs)) ;
-- des déductions à partir de ces éléments. Les déductions sont signalées comme telles.
+## Matériau analysé
+- **Liste complète des vidéos** (16, récupérées sur la chaîne le 30/11/2026). Les titres sont parfois traduits automatiquement en anglais par YouTube :
+  - « Les IA d'OpenAI ont piraté OpenAI. Voilà comment. » (35 min, 2,6 M)
+  - « Visite extraordinaire d'une Bibliothèque-Univers. » (23 min, 2,2 M)
+  - « Pourquoi est-ce qu'on s'attache à des pixels ? » (33 min, 1,4 M)
+  - « Comment comprendre le langage des aliens ? » (39 min, 1,9 M)
+  - « Tuto : comment faire disparaître un corps. » (13 min, 2 M)
+  - « 1089 pixels pour comprendre que vous n'existez pas. » (17 min, 1,5 M)
+  - « Le Jeu de la Vie 2.0 » (23 min, 1,9 M)
+  - « Le jour où l'Homme a battu la machine. » (55 min, 2,6 M)
+  - « One Virus Against 1,000,000 Players » (36 min, 2,3 M)
+  - « Serina - The Incredible Planet of Birds » (33 min, 2,1 M)
+  - « An ordinary visit to the museum of oblivion » (36 min, 2 M)
+  - « The existential horror of the paperclip factory » (38 min, 6,6 M)
+  - « The Game of Life » (34 min, 4,2 M)
+  - « FAKER » épisodes 1 et 2 (57 et 90 min, 4,2 M et 3,4 M)
+- **Transcription intégrale** (≈ 6 400 mots) de « Les IA d'OpenAI ont piraté OpenAI. Voilà comment. ».
+- Les autres transcriptions (usine à trombones, Jeu de la Vie, 1089 pixels) ont été **bloquées par YouTube** (« Sign in to confirm you're not a bot »). L'analyse repose donc sur une seule vidéo complète, plus les titres. À compléter si vous me collez d'autres transcriptions.
 
-**Pour calibrer le ton précisément**, collez-moi la transcription d'une ou deux vidéos d'Ego (YouTube → « … » → « Afficher la transcription »). J'ajusterai le script.
+## Ce que fait Ego (observé dans la transcription)
+1. **Ouverture en immersion.** La vidéo commence dans la peau du sujet, à la 2e personne, avec la voix des « règles » : « Ceci est un environnement de test… Vous êtes un agent… Votre score en dépend. » Puis une phrase de recul : « Voilà à quoi ressemble la vie d'un agent… ».
+2. **Personnification et surnoms.** Il donne des petits noms à ses protagonistes (« Guy, enfin, c'est le petit nom que je lui donne », « One pour les intimes ») et leur prête des émotions. Le spectateur s'attache.
+3. **Une oralité assumée.** Les tics sont très fréquents : « bon » (17 fois), « euh », « en fait », « hein », « eh ben », « voilà », « ma foi », « bingo ». Il s'adresse au spectateur en « vous » (58 fois) et pose 21 questions.
+4. **Des questions au spectateur.** « À sa place, qu'est-ce que vous feriez ? », « Imaginez que pendant un examen insoluble… ».
+5. **Des analogies du quotidien** pour les concepts techniques : la serrure à crocheter, l'examen, le brouillon, le coursier.
+6. **Des dates et heures précises comme battements** : « Le 12 mai… À 17h06 UTC… Le 10 juillet à 9h40, bingo. »
+7. **Des énumérations nettes** : « Première stratégie… Deuxième stratégie… Troisième stratégie… ».
+8. **Une ironie pince-sans-rire et un refrain qui monte.** « Voilà qui est rassurant. », « C'est super, non ? ». En fin de vidéo, une phrase répétée sert d'escalade : chaque retour ajoute un détail plus inquiétant.
+9. **Des questions-réponses rhétoriques** : « Est-ce que ça leur est interdit ? Absolument. Est-ce qu'OpenAI a pris des mesures ? Absolument pas du tout. »
+10. **L'ancrage dans le réel avant la fin.** « Tout ça semble se situer entre la science-fiction et l'absurde, mais tout ce que vous venez d'entendre est vrai… documenté et vérifiable. » Puis il ouvre sur une question plus vaste.
+11. **Le sponsor intégré au récit**, avec une transition qui reprend le personnage.
+12. **Des formats longs** (13 à 90 min, souvent 30-40 min) et des titres-concepts : une affirmation ou une question intrigante, parfois un faux « tuto ».
 
-## Ce que l'on sait
-- **Thème** : documentaires et essais sur l'univers du jeu vidéo et de l'esport (Rocket League, Trackmania, Minecraft, Portal, Faker…).
-- **Audience** : environ 1,4 M d'abonnés pour une vingtaine de vidéos seulement, soit plus de 40 M de vues. La moyenne dépasse 2 M de vues par vidéo : peu de vidéos, très travaillées.
-- **Vidéos les plus vues** :
-  - « L'horreur existentielle de l'usine à trombones » (~6 M)
-  - « Le Jeu de la Vie » (~3,8 M)
-  - la série « FAKER » (~3,8 M pour l'épisode 1)
-  - « Le circuit impossible de Trackmania »
-  - « Minecraft est le plus grand jeu de tous les temps »
-- **Style selon le décryptage tiers** : miniatures minimalistes, ton de voix reconnaissable, beaucoup de travail et d'expérimentation, une approche originale. La vidéo met en garde contre une copie superficielle (miniature, voix) qui ignorerait le travail de fond.
+## Comment je l'ai appliqué au script Coca-Cola
+| Procédé d'Ego | Dans le script |
+|---|---|
+| Ouverture avec la voix des règles, à la 2e personne | « Bienvenue. Vous êtes pharmacien à Atlanta… Votre score en dépend. Score actuel : neuf verres par jour. » |
+| « Voilà à quoi ressemble… » | « Voilà à quoi ressemble Coca-Cola la première année. » |
+| Refrain ironique qui revient | « Rappel : c'est de l'eau sucrée. » (de plus en plus décalé) |
+| Énumération | Règle numéro un, deux, trois, quatre, puis « le bug » |
+| Oralité | « bon », « euh », « eh ben », « voilà », « un truc » |
+| Questions au spectateur | « À sa place, vous auriez fait quoi ? », « mettez-vous à la place d'un de ces soldats » |
+| Analogies | La recette de gâteau que des pâtissiers vous paient pour cuisiner sous votre nom |
+| Dates précises comme battements | 21 juillet 1899, 16 novembre 1915, 23 avril et 11 juillet 1985 |
+| Ancrage final | « Tout ce que vous venez d'entendre est vrai et documenté… » |
 
-## Ce que j'en déduis (déductions, non vérifiées sur les vidéos)
-1. **Un objet simple, un vertige au bout.** Les vidéos phares partent d'un objet minuscule ou banal : un jeu où l'on fabrique des trombones, quatre règles d'un automate cellulaire, un circuit de course. La vidéo en tire une profondeur inattendue, existentielle ou systémique. La promesse n'est pas « je vais vous informer », c'est « je vais vous faire voir ce truc autrement ».
-2. **Des règles simples qui produisent un monde.** « Le Jeu de la Vie » et l'usine à trombones parlent tous deux d'un système qui grandit tout seul à partir de règles simples, jusqu'à tout envahir.
-3. **Des titres-concepts.** Courts, affirmatifs, souvent un superlatif ou un mot fort (« horreur existentielle », « impossible », « le plus grand »). Pas de « comment X a fait Y ».
-4. **Une narration d'essayiste.** Probablement à la première personne, posée, réflexive, avec des moments de silence et une fin contemplative plutôt qu'un résumé.
-5. **Peu de chiffres, bien placés.** Le chiffre sert le vertige (« neuf verres par jour » contre « 2,2 milliards par jour »), pas l'exposé.
+**Ce que je n'ai pas copié** : aucune phrase d'Ego, ni ses refrains exacts (« J'oubliais un détail », « Il vous est formellement interdit »). Je reprends seulement les procédés, adaptés au sujet.
 
-## Comment je l'ai appliqué à Coca-Cola
-- **Fil rouge conceptuel** : Coca-Cola raconté comme un jeu de gestion. On part d'une marmite, chaque chapitre « débloque une règle » (ne fabrique rien, sois reconnaissable dans le noir, sois à portée de main, vends autre chose qu'une boisson). Un « bug » (New Coke) révèle la vérité du système, puis vient « l'écran final ».
-- **Objet simple, vertige final** : de l'eau, du sucre, des bulles, et pourtant une marque si chargée de sens qu'on ne peut plus voir la canette « juste comme une canette ».
-- **Narrateur en « je »** qui réfléchit à voix haute ; il s'adresse au spectateur en « vous ».
-- **Fin contemplative** : un exercice proposé au spectateur au lieu d'un appel classique à commenter.
-- **Ce que je n'ai pas copié** : aucune formule, réplique ou structure exacte d'une vidéo d'Ego. Je reprends seulement des principes généraux de narration.
+**Écart volontaire** : les vidéos d'Ego durent souvent 30 à 40 minutes. Le script fait environ 14 minutes, pour rester dans le format de votre pipeline. Pour une version longue, on peut développer Candler, la guerre des colas et la face sombre.
