@@ -9,7 +9,7 @@
   2. Le jeu le plus rentable de l'histoire
   3. Coca-Cola ne vend pas du Coca-Cola
 - **Promesse** : ne plus jamais regarder une canette de la même façon.
-- **Durée estimée** : environ 13 min (1 894 mots à 145 mots/min).
+- **Durée estimée** : environ 25 min (3 570 mots à 145 mots/min), en 14 chapitres.
 - **Public cible** : 16-35 ans, amateurs de vidéos-essais, de culture générale et de marketing.
 
 ## Direction artistique (inspirée d'Ego, sans copie)
@@ -20,14 +20,20 @@
 ## Indications de réalisation
 | Passage | Images à montrer | Motion design | Ambiance sonore |
 |---|---|---|---|
-| 01 Le jeu (0:00) | Bulles au ralenti, verre glacé, morceaux de sucre | Écran de jeu « SCORE : 9 / jour » qui grimpera à chaque règle ; carton « RAPPEL : C'EST DE L'EAU SUCRÉE » réutilisé à chaque refrain | Silence, le pschitt d'une canette, une nappe ambient |
-| 02 Une marmite (1:23) | Fioles de pharmacie anciennes, rue du XIXe siècle, chaudron | Écran « NIVEAU 1 » ; compteur « 9 / jour » en tout petit | Piano lent, craquements de vinyle |
-| 03 Ne fabrique rien (2:46) | Chaîne d'embouteillage vintage, signature, billet de 1 $ | Schéma : Coca-Cola (sirop + nom) → embouteilleurs (usines, camions) → monde ; jauge « 85 % » | Pulsation légère qui s'installe |
-| 04 Dans le noir (4:22) | Silhouette de bouteille dans le noir, verre brisé, cabosse de cacao | Contour de la bouteille qui se dessine en traits blancs sur fond noir, puis morphing en cabosse | Son de verre, résonance |
-| 05 Portée de main (5:42) | Soldats des années 40 (archives libres de droits), carte ancienne, camion | Carte du monde qui se remplit de points rouges (64 usines) ; « 50 % des bénéfices à l'étranger » | Montée orchestrale discrète |
-| 06 Autre chose (7:12) | Lumières de Noël, repas de famille, panneau vintage | Tampon « MYTHE » sur « Coca a inventé le Père Noël rouge » ; frise 1881 → 1931 | Chaleureux, clochettes très discrètes |
-| 07 Le bug (8:41) | Foule avec pancartes, rayon vide, téléphone | Interface de jeu qui « glitche » ; compteur « 79 jours » | Coupure, glitch sonore, puis silence |
-| 08 Écran final (9:48) | Ville la nuit vue du ciel, porte-conteneurs, bouteille vide au coucher du soleil | Chiffres finaux ; plan final sur une canette, texte « juste de l'eau, du sucre, et des bulles » | Thème du début, fin sur un silence |
+| 01 Règles du jeu (0:00) | Bulles au ralenti, verre glacé, sucre | Écran de jeu « SCORE : 9 / jour » ; teaser des 5 thèmes (cocaïne, nazis, communistes, Père Noël, émeute) | Pschitt de canette, nappe ambient |
+| 02 Premier joueur (1:33) | Fioles de pharmacie, rue du XIXe siècle | Étiquettes de faux « élixirs miracles » animées | Piano lent, vinyle |
+| 03 La feuille interdite (3:32) | Feuilles de coca, verrerie de labo | Frise avec 4 dates barrées et « personne n'est d'accord » ; carte du New Jersey | Tension légère, ton d'enquête |
+| 04 Règle n°1 (5:27) | Embouteillage vintage, billet de 1 $ | Schéma sirop → embouteilleurs → monde ; « 2 300 $ → 25 000 000 $ » | Pulsation qui s'installe |
+| 05 Règle n°2 (7:39) | Silhouette de bouteille, verre brisé, cabosse | Contour blanc qui morphe en cabosse | Son de verre |
+| 06 Règle n°3 (9:03) | Soldats des années 40 (domaine public), carte ancienne | Carte qui se remplit de 64 points rouges | Montée orchestrale discrète |
+| 07 Allemagne (11:07) | Rue allemande des années 30, usine, pommes | Écran « SIROP : 0 » ; recette Fanta en ingrédients de récupération ; tampon « MYTHE » nuancé | Musique suspendue, grave |
+| 08 Coca-colonisation (13:00) | Rues de Paris des années 50, terrasse de café, vignes | Une de journal stylisée « COCA-COLONISÉS ? » ; drapeau en bouteille | Accordéon ironique, léger |
+| 09 Règle n°4 (14:42) | Noël, repas de famille, colline au coucher du soleil | Tampon « MYTHE » sur le Père Noël ; compteur « 100 000 lettres » | Chaleureux, chœur discret (libre de droits) |
+| 10 L'ennemi (16:44) | Deux verres sans étiquette, dégustation les yeux bandés | Écran partagé rouge / bleu ; « Vous vous souvenez ? » avec un rappel de la scène 03 | Rythme de duel |
+| 11 Le bug (18:15) | Pancartes, rayon vide, téléphone | Interface de jeu qui « glitche » ; compteur « 79 jours » | Glitch sonore, puis silence |
+| 12 Règle n°5 (19:47) | Bouteilles à étiquettes prénoms (génériques), amis | Logo effacé, remplacé par « VOTRE PRÉNOM » | Léger, pop |
+| 13 Face cachée (20:59) | Terre craquelée, puits, labo, bouteilles plastiques | Trois cartes « sucre / eau / géopolitique » | Ton grave |
+| 14 Fin de partie (22:46) | Ville la nuit, porte-conteneurs, canette au coucher du soleil | « SCORE FINAL : 2 200 000 000 / jour » ; récapitulatif des faits | Thème du début, fin sur un silence |
 
 **Note droits** : pas de logo Coca-Cola, de publicité d'époque ou d'illustration de Sundblom sans licence. Utiliser des canettes rouges sans marque, des dessins faits maison et des archives du domaine public (soldats, rues).
 

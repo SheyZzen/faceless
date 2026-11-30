@@ -1,10 +1,10 @@
 # L'empire de l'eau sucrée
 
 <!--
-Style : essai documentaire calqué sur les procédés d'Ego, observés dans ses transcriptions
+VERSION LONGUE (~25 min). Style : procédés d'Ego observés dans ses transcriptions
 (voir notes/analyse-style.md). Ouverture en immersion à la 2e personne, narrateur en « je »
-très oral (bon, euh, eh ben, voilà), ironie pince-sans-rire, refrain qui revient, analogies
-du quotidien, dates précises comme battements, fin qui ancre dans le réel puis ouvre.
+très oral, ironie pince-sans-rire, refrain « Rappel : c'est de l'eau sucrée »,
+analogies du quotidien, dates précises comme battements, fin qui ancre dans le réel.
 Sources de chaque fait : notes/recherche.md
 -->
 
@@ -22,15 +22,17 @@ Et pourtant, si vous regardez ce qu'il y a vraiment dans une canette… bon. De 
 
 Rappel : c'est de l'eau sucrée.
 
-Alors comment on passe de neuf verres à deux milliards ? Eh ben, je crois que Coca-Cola a joué à un jeu. Un jeu avec très peu de règles. Et chaque fois qu'elle en a découvert une nouvelle, le score a explosé. Je vous propose de les débloquer une par une.
+Alors comment on passe de neuf verres à deux milliards ? Eh ben, je crois que Coca-Cola a joué à un jeu. Un jeu avec très peu de règles. Et chaque fois qu'elle en a découvert une nouvelle, le score a explosé. On va les débloquer une par une. Et vous allez voir qu'en chemin, on va croiser de la cocaïne, des nazis, des communistes français, un Père Noël, et une émeute de consommateurs pour une histoire de recette.
 
 ## 02 — Le premier joueur
 > visuels: old pharmacy bottles; vintage apothecary shelves; 19th century street; photo: brass kettle
 Le premier joueur s'appelle John Pemberton. Et franchement, ce n'est pas le profil idéal pour bâtir un empire.
 
-Ancien soldat confédéré, il a été blessé pendant la guerre de Sécession. Comme beaucoup d'anciens combattants, il est devenu dépendant à la morphine. Alors il passe sa vie à chercher des remèdes. Des toniques, des sirops, des potions miracles, comme on en vendait à la pelle à l'époque.
+Ancien soldat confédéré, il a été blessé pendant la guerre de Sécession. Comme beaucoup d'anciens combattants, il est devenu dépendant à la morphine. Alors il passe sa vie à chercher des remèdes.
 
-L'une de ses recettes s'inspire d'un vin à la coca, très à la mode en Europe. Un vin. À la coca. Oui, l'époque était… différente.
+Il faut bien comprendre l'époque. Dans l'Amérique de la fin du dix-neuvième siècle, les pharmacies sont pleines de « médicaments brevetés ». Des toniques, des élixirs, des sirops miracles qui promettent de soigner à peu près tout : la fatigue, les maux de tête, la nervosité, la tristesse. Personne ne vérifie vraiment ce qu'il y a dedans. C'est un peu le Far West de la santé.
+
+Pemberton, lui, s'inspire d'une boisson très à la mode en Europe : un vin à la coca. Il en fait sa propre version. Un vin. À la coca. Oui, l'époque était… différente.
 
 Sauf qu'en 1886, son comté vote l'interdiction de l'alcool. Pemberton doit retirer le vin. Ce qui reste, c'est un sirop qu'il mélange à de l'eau gazeuse et qu'il vend au verre, à la fontaine d'une pharmacie.
 
@@ -38,9 +40,25 @@ Son comptable, Frank Robinson, lui trouve un nom à partir de deux ingrédients,
 
 Pemberton, lui, meurt en 1888. Il a déjà revendu ses droits, morceau par morceau, à différents associés. Il ne saura jamais ce qu'il a lancé.
 
-Le jeu change de mains.
+Mais avant de passer au joueur suivant, il faut qu'on parle d'un ingrédient. Celui qui est dans le nom.
 
-## 03 — Règle numéro un : ne fabrique rien
+## 03 — La feuille interdite
+> visuels: coca leaves plant andes; laboratory glassware; old newspaper print; photo: green leaves macro
+Coca. Comme la feuille de coca. Celle dont on extrait la cocaïne.
+
+Et oui : au début, la boisson contient bien de la feuille de coca, et donc des traces de cocaïne. À l'époque, ce n'est pas un scandale, c'est un argument. La cocaïne est vendue légalement, utilisée en médecine, et considérée comme un stimulant comme un autre.
+
+Puis l'opinion change. La cocaïne devient une drogue, et Coca-Cola doit faire disparaître la cocaïne de sa recette. Quand, exactement ? Eh ben… en fait, personne n'est vraiment d'accord. Selon les sources, on trouve 1901, 1903, 1904, et même la fin des années 1920 pour l'élimination totale des dernières traces. Ce qui est sûr, c'est que ça se fait au début du vingtième siècle.
+
+Mais voilà le truc vraiment étrange. La feuille de coca, elle, n'aurait jamais complètement quitté la recette.
+
+Dans le New Jersey, à Maywood, il existe une usine chimique, celle de la société Stepan. C'est l'un des rares endroits des États-Unis autorisés par l'agence antidrogue américaine à importer des feuilles de coca. Selon plusieurs enquêtes de presse, cette usine en retire la cocaïne, revend la cocaïne à l'industrie pharmaceutique, et fournit l'extrait restant, sans cocaïne, à Coca-Cola, pour donner son goût à la boisson.
+
+Coca-Cola, évidemment, ne commente pas sa recette. Mais réfléchissez deux secondes à ce que ça implique. Pour garder un goût d'origine, une marque de soda serait passée par un circuit de feuilles de coca surveillé par l'agence antidrogue. Juste pour ne pas toucher à la recette.
+
+Retenez bien cette idée : on ne touche pas à la recette. Elle va revenir. Et quand elle reviendra, ça va très mal se passer.
+
+## 04 — Règle numéro un : ne fabrique rien
 > visuels: vintage bottling line; old factory workers; signing paper old desk; photo: one dollar bill macro
 Le deuxième joueur s'appelle Asa Candler. Homme d'affaires d'Atlanta. Vers 1891, il a racheté tous les droits sur Coca-Cola pour, en gros, deux mille trois cents dollars. Et lui comprend un truc que Pemberton n'avait pas vu. Ce qui a de la valeur, ce n'est pas le liquide. C'est le nom.
 
@@ -60,9 +78,11 @@ C'est un peu comme si vous écriviez une recette de gâteau, et que des milliers
 
 Et ce système n'a presque pas bougé. En 2025, le concentré représente environ quatre-vingt-cinq pour cent des volumes du groupe. Coca-Cola fabrique très peu de Coca-Cola.
 
+Candler, lui, finit par vendre. En 1919, un groupe d'investisseurs mené par un banquier d'Atlanta, Ernest Woodruff, rachète l'entreprise pour vingt-cinq millions de dollars. Trente ans plus tôt, l'affaire valait deux mille trois cents dollars.
+
 Règle numéro un débloquée.
 
-## 04 — Règle numéro deux : sois reconnaissable dans le noir
+## 05 — Règle numéro deux : sois reconnaissable dans le noir
 > visuels: glass bottle silhouette dark; hands touching glass bottle; broken glass on floor; photo: cocoa pod
 Évidemment, quand un jeu marche, les copieurs débarquent. Au début du vingtième siècle, les étals sont remplis d'imitations aux noms presque identiques. Le joueur a besoin d'une nouvelle règle : être impossible à confondre.
 
@@ -78,9 +98,9 @@ Mais regardez ce qui est en train de se passer. Le liquide, lui, n'a pas changé
 
 Rappel : c'est toujours de l'eau sucrée.
 
-## 05 — Règle numéro trois : sois partout
+## 06 — Règle numéro trois : sois partout
 > visuels: vintage soldiers 1940s; world map old; truck dusty road; photo: retro vending machine
-1923. Troisième joueur : Robert Woodruff. Il va diriger l'entreprise, d'une façon ou d'une autre, pendant des décennies. Et il a une obsession, qu'on lui attribue sous la forme d'une formule : Coca-Cola doit toujours être à portée de main du désir.
+1923. Troisième joueur : Robert Woodruff, le fils du banquier qui vient de racheter l'entreprise. Il va la diriger, d'une façon ou d'une autre, pendant des décennies. Et il a une obsession, qu'on lui attribue sous la forme d'une formule : Coca-Cola doit toujours être à portée de main du désir.
 
 Traduction : partout, tout le temps, au moment précis où vous avez soif.
 
@@ -96,8 +116,46 @@ Et quand la guerre se termine, les usines, elles, sont déjà sur place. Aux qua
 
 Règle numéro trois débloquée. La carte est entièrement découverte.
 
-## 06 — Règle numéro quatre : ne vends pas une boisson
-> visuels: christmas lights street; family dinner laughing; vintage billboard; photo: red truck lights night
+Enfin… presque. Parce que pendant que les soldats américains boivent du Coca-Cola d'un côté du front, il se passe quelque chose de très bizarre de l'autre côté.
+
+## 07 — Pendant ce temps, en Allemagne
+> visuels: old german city street 1930s; vintage factory; orange soda bottle; photo: apples pile
+Coca-Cola est implantée en Allemagne depuis la fin des années 1920, et ça marche très bien. La filiale allemande est dirigée par un certain Max Keith.
+
+Sauf qu'avec la guerre, les échanges avec les États-Unis sont coupés. Plus moyen de faire venir le sirop concentré d'Atlanta. Et sans sirop… pas de Coca-Cola.
+
+Alors Max Keith a un problème très simple : il a des usines, des employés, des camions, et plus rien à mettre dans les bouteilles. Qu'est-ce que vous faites, à sa place ?
+
+Lui, il invente une autre boisson. Avec ce qu'il trouve en Allemagne en pleine guerre, c'est-à-dire pas grand-chose. Des restes de l'industrie alimentaire : du petit-lait, de la pulpe de pomme, du sucre de betterave. Au début des années 1940, la boisson sort. Il lui faut un nom. Il demande à ses équipes de faire appel à leur imagination, leur « Fantasie » en allemand. Et ça donne… Fanta.
+
+Et ça marche. Selon plusieurs sources, la filiale vend environ trois millions de caisses en 1943.
+
+Alors, il faut être précis, parce que cette histoire est souvent déformée. Non, Fanta n'a pas été inventée « par les nazis ». Une enquête commandée après la guerre a conclu que Max Keith n'avait jamais adhéré au parti, malgré les pressions. Mais il a fait tourner l'entreprise sous le régime nazi, et la boisson est bien née dans l'Allemagne en guerre.
+
+À la fin du conflit, Keith reprend contact avec Atlanta. Et le système Coca-Cola, en Allemagne, a survécu à la guerre.
+
+Le jeu a des usines des deux côtés du front. Il a juste changé de bouteille le temps que ça passe.
+
+## 08 — Coca-colonisation
+> visuels: paris street 1950s; french cafe terrace vintage; vineyard rows; photo: old french newspaper
+Après la guerre, Coca-Cola veut s'installer partout en Europe. Y compris en France. Et là… ça coince.
+
+1949-1950. La France sort de la guerre, elle reçoit l'aide américaine, et une partie du pays a l'impression que les États-Unis veulent tout lui vendre. Leurs films, leur mode de vie, et maintenant leur soda.
+
+Le journal communiste L'Humanité pose la question à ses lecteurs : la France va-t-elle être « coca-colonisée » ? Le mot fait mouche. Mais l'opposition ne vient pas que de la gauche. Les viticulteurs voient arriver un concurrent pour le vin. Des responsables politiques s'inquiètent pour la santé publique. Certains se demandent si la boisson n'est pas carrément addictive. D'autres, selon les historiens, vont jusqu'à soupçonner l'entreprise de servir de couverture à un réseau d'espionnage.
+
+En 1950, une proposition de loi est même examinée au Parlement. Elle ne cite pas Coca-Cola par son nom, mais elle permettrait au ministre de la Santé d'interdire les boissons contenant certains produits d'origine végétale. Tout le monde comprend de qui on parle.
+
+Côté américain, c'est la stupeur. Une histoire de soda devient presque une affaire diplomatique.
+
+Et puis… l'opposition s'essouffle. Et Coca-Cola s'installe en France, comme ailleurs.
+
+Je trouve cette histoire fascinante, parce qu'elle montre un truc. Dès 1950, pour des millions de gens, Coca-Cola n'est déjà plus une boisson. C'est un drapeau. On ne s'opposait pas à de l'eau sucrée. On s'opposait à l'Amérique, en bouteille.
+
+Rappel : c'est de l'eau sucrée. Avec un passeport, maintenant.
+
+## 09 — Règle numéro quatre : ne vends pas une boisson
+> visuels: christmas lights street; family dinner laughing; hilltop people singing sunset; photo: vintage billboard
 À partir de là, Coca-Cola ne vend plus vraiment une boisson. Elle vend des moments. Noël, l'été, les repas de famille, les fêtes, l'amitié.
 
 Il y a d'ailleurs une histoire que tout le monde connaît. Coca-Cola aurait inventé le Père Noël rouge.
@@ -108,15 +166,37 @@ Mais à partir de 1931, un illustrateur, Haddon Sundblom, dessine le Père Noël
 
 Et en fait, c'est presque plus fort que de l'avoir inventé. Coca-Cola n'a pas créé ce symbole. Elle l'a absorbé. Au point que des millions de gens sont persuadés qu'il lui appartient.
 
-Donc quand vous ouvrez une canette, qu'est-ce que vous achetez exactement ? Du sucre ? Des bulles ? Ou un petit bout de Noël, de vacances, de souvenirs, que la marque a mis cent ans à coller à ce liquide ?
+Et la marque va encore plus loin. 1971. Sur une colline près de Rome, Coca-Cola filme des jeunes venus du monde entier, qui chantent ensemble qu'ils aimeraient offrir un Coca-Cola au monde entier. En pleine guerre du Vietnam. Le tournage est un enfer, la pluie, une actrice principale qui lâche au dernier moment. Mais quand la publicité passe aux États-Unis, c'est un triomphe. L'entreprise reçoit plus de cent mille lettres.
+
+Cent mille lettres. Pour une publicité.
+
+Regardez ce qu'elle vend à ce moment-là. Pas du sucre. Pas des bulles. Elle vend la paix dans le monde. Rien que ça.
+
+Donc quand vous ouvrez une canette, qu'est-ce que vous achetez exactement ? Du sucre ? Des bulles ? Ou un petit bout de Noël, de vacances, d'harmonie universelle, que la marque a mis cent ans à coller à ce liquide ?
 
 Rappel : c'est de l'eau sucrée. Normalement.
 
-## 07 — Le bug
+## 10 — L'ennemi
+> visuels: two glasses cola side by side; blindfolded person tasting; supermarket aisle; photo: blue and red cans
+Mais un jeu, c'est plus drôle avec un adversaire. Et Coca-Cola en a un depuis longtemps. Une autre boisson au cola, née elle aussi dans une pharmacie, à la fin du dix-neuvième siècle. Pepsi.
+
+Pendant des décennies, Pepsi joue le rôle du petit frère. Moins cher, moins prestigieux. Et puis, en 1975, à Dallas, Pepsi lance une idée redoutable. Le Pepsi Challenge.
+
+Le principe : on fait goûter les deux boissons à l'aveugle, dans deux verres sans étiquette, et on demande aux gens laquelle ils préfèrent. Et, à la télé, des buveurs de Coca-Cola choisissent… le Pepsi.
+
+Le message est simple : enlevez la marque, et notre boisson gagne.
+
+Et là, c'est intéressant, parce que Pepsi attaque Coca-Cola exactement là où elle ne joue pas. Sur le goût. Sur le liquide. Sur l'eau sucrée.
+
+Des critiques feront remarquer plus tard que ces tests ont un biais : sur une seule gorgée, la boisson la plus sucrée a tendance à l'emporter, ce qui ne dit pas grand-chose de ce qu'on aime boire sur une canette entière. Mais à l'époque, chez Coca-Cola, les chiffres font peur. La part de marché s'effrite. Et quelque part au siège d'Atlanta, quelqu'un commence à se dire qu'il faudrait peut-être… toucher à la recette.
+
+Vous vous souvenez ? On ne touche pas à la recette.
+
+## 11 — Le bug
 > visuels: protest signs crowd; empty supermarket shelf; old telephone ringing; photo: newspaper headline
 Bon. Arrive le moment où les joueurs pensent avoir tout compris. Et c'est généralement là que le jeu bugue.
 
-Avril 1985. Coca-Cola perd du terrain face à Pepsi, qui gagne des dégustations à l'aveugle. Alors la direction fait ce que ferait n'importe quelle entreprise rationnelle : elle teste. Elle mesure. Et elle prend une décision appuyée sur les chiffres.
+Coca-Cola fait ce que ferait n'importe quelle entreprise rationnelle : elle teste. Elle mesure. Elle prend une décision appuyée sur les chiffres.
 
 Elle change la recette.
 
@@ -126,11 +206,39 @@ Et là… c'est la catastrophe. Des appels furieux, des lettres par milliers, de
 
 Le 11 juillet 1985, soixante-dix-neuf jours plus tard, Coca-Cola fait marche arrière. L'ancienne recette revient, sous le nom de Coca-Cola Classic.
 
-Et c'est là qu'on comprend la vérité du jeu. Les tests disaient que les gens préféraient le goût du nouveau. Sauf que les gens ne buvaient pas un goût. Ils buvaient une identité. Un siècle de souvenirs. Et ça, même l'entreprise n'avait plus le droit d'y toucher.
+Et c'est là qu'on comprend la vérité du jeu. Les tests disaient que les gens préféraient le goût du nouveau. Sauf que les gens ne buvaient pas un goût. Ils buvaient une identité. Un siècle de souvenirs. Les soldats, Noël, la colline près de Rome. Et ça, même l'entreprise n'avait plus le droit d'y toucher.
+
+Pepsi avait raison : sans la marque, le liquide ne gagne pas forcément. Mais Pepsi avait aussi complètement tort. Parce que personne ne boit sans la marque.
 
 À ce stade, Coca-Cola ne possède plus vraiment sa marque. C'est un peu la marque qui possède Coca-Cola.
 
-## 08 — Fin de partie
+## 12 — Règle numéro cinq : efface ton propre nom
+> visuels: bottles with name labels; friends sharing drinks; supermarket shelf colorful labels; photo: hand holding bottle
+Et si vous pensez qu'on a atteint le sommet, attendez. Il reste une dernière règle. La plus vertigineuse.
+
+2011, en Australie. Coca-Cola lance une campagne qui s'appelle « Partagez un Coca-Cola ». Sur une face de l'étiquette, à la place du logo, la marque imprime les cent cinquante prénoms les plus courants du pays. Vous allez au supermarché, et vous cherchez la bouteille avec votre prénom. Ou celui de votre pote, pour la lui offrir.
+
+C'est le premier grand changement d'emballage de l'histoire de la marque. Et la campagne fait le tour du monde.
+
+Mais prenez une seconde pour mesurer ce que ça veut dire. Une entreprise qui a passé un siècle à imposer son nom partout peut maintenant l'effacer d'une face de sa propre bouteille. Et vous la reconnaissez quand même. À la couleur, à l'écriture, à la forme.
+
+La marque est devenue si forte qu'elle n'a même plus besoin de dire son nom. Elle peut écrire le vôtre à la place.
+
+Rappel : c'est de l'eau sucrée. Avec votre prénom dessus.
+
+## 13 — La face cachée de la carte
+> visuels: dry cracked earth; village water well india; scientist microscope lab; photo: plastic bottles pile
+Bon. Tout ça, c'est la version brillante du jeu. Mais un jeu qui recouvre la planète laisse forcément des traces sur la carte.
+
+Premier problème : le sucre. Il est au centre des débats sur l'obésité et le diabète dans le monde entier. Et en 2015, le New York Times révèle que Coca-Cola finançait un réseau de scientifiques, le Global Energy Balance Network. Ce réseau insistait surtout sur le manque d'exercice, beaucoup plus que sur l'alimentation, pour expliquer la prise de poids. Les chercheurs ont assuré que l'entreprise ne contrôlait pas leur travail. Mais l'image est restée : une marque assez puissante pour peser sur le débat autour de son propre produit.
+
+Deuxième problème : l'eau. Parce que pour vendre de l'eau sucrée, il faut de l'eau. En Inde, dans le village de Plachimada, au Kerala, des habitants accusent au début des années 2000 une usine d'embouteillage de faire baisser les nappes phréatiques et de polluer l'eau. Après des années de protestations et de procédures, l'usine cesse sa production en 2004, en pleine sécheresse. En 2017, l'entreprise renonce définitivement à sa licence. Et selon la presse indienne, des habitants attendent encore une indemnisation.
+
+Troisième chose : la géopolitique. Le 8 mars 2022, après l'invasion de l'Ukraine, Coca-Cola annonce suspendre ses activités en Russie. Une décision commentée dans le monde entier. Parce qu'à ce niveau-là, quand une marque de soda quitte un pays, ce n'est plus une décision commerciale. C'est un message politique.
+
+Vous voyez le paradoxe ? Plus le jeu réussit, moins Coca-Cola peut prétendre ne vendre qu'une boisson.
+
+## 14 — Fin de partie
 > visuels: city aerial night; cargo ship containers; stock market screen; photo: red can on table sunset
 Voilà où en est la partie aujourd'hui.
 
@@ -138,11 +246,11 @@ La formule a passé plus de quatre-vingts ans dans le coffre d'une banque d'Atla
 
 En 2025, Coca-Cola a réalisé près de quarante-huit milliards de dollars de chiffre d'affaires. Berkshire Hathaway, la société de Warren Buffett, a commencé à acheter des actions en 1988 et y a mis environ un milliard trois cents millions de dollars. Aujourd'hui, ces actions lui rapportent plus de huit cents millions de dollars de dividendes. Par an. Presque les deux tiers de la mise de départ. Tous les ans.
 
-Bon, et la face sombre du jeu ? Elle existe. Le sucre est au centre des débats sur l'obésité dans le monde entier. Et en 2015, le New York Times révèle que Coca-Cola finançait un réseau de scientifiques qui insistait surtout sur le manque d'exercice, beaucoup plus que sur l'alimentation, pour expliquer la prise de poids. Les chercheurs ont assuré que l'entreprise ne contrôlait pas leur travail. Mais l'image est restée : une marque assez puissante pour peser sur le débat autour de son propre produit.
+Neuf verres par jour en 1886. Deux milliards deux cents millions de portions par jour aujourd'hui. Score final.
 
-Tout ce que vous venez d'entendre est vrai et documenté. Le dollar de 1899. La bouteille dessinée d'après le cacao. Les usines qui suivent l'armée. Les soixante-dix-neuf jours du nouveau Coke. Les sources sont en description.
+Tout ce que vous venez d'entendre est vrai et documenté. Le dollar de 1899. La bouteille dessinée d'après le cacao. Les usines qui suivent l'armée. Fanta. La coca-colonisation. Les soixante-dix-neuf jours du nouveau Coke. Les sources sont en description.
 
-Alors, Coca-Cola a-t-elle vraiment réussi à vendre de l'eau sucrée au monde entier ? Je ne crois pas. Je crois qu'elle a fait un truc beaucoup plus étrange. Elle a vendu tout le reste. Une forme qu'on reconnaît dans le noir. Une couleur. Un Père Noël. Le goût de la maison pour un soldat de vingt ans. Et l'eau sucrée est venue avec.
+Alors, Coca-Cola a-t-elle vraiment réussi à vendre de l'eau sucrée au monde entier ? Je ne crois pas. Je crois qu'elle a fait un truc beaucoup plus étrange. Elle a vendu tout le reste. Une forme qu'on reconnaît dans le noir. Une couleur. Un Père Noël. Le goût de la maison pour un soldat de vingt ans. Une chanson sur une colline. Votre prénom sur une étiquette. Et l'eau sucrée est venue avec.
 
 La prochaine fois que vous verrez une canette rouge, essayez un truc. Regardez-la comme si vous ne l'aviez jamais vue. Juste de l'eau, du sucre et des bulles.
 

@@ -26,10 +26,31 @@
 | Berkshire : ~400 M d'actions, ~1,3 Md$ investis (1988-1994), ~816 M$ de dividendes en 2025 | [Nasdaq/Motley Fool](https://www.nasdaq.com/articles/heres-how-much-warren-buffett-has-made-on-coca-cola-2019-11-19), [Business Today](https://www.businesstoday.in/personal-finance/investment/story/how-warren-buffett-makes-over-rs-6800-crore-a-year-from-a-drink-sold-at-every-local-shop-503256-2025-11-21) |
 | 2015 : Global Energy Balance Network financé par Coca-Cola (1,5 M$), révélé par le New York Times ; les chercheurs nient tout contrôle | [Fortune](https://fortune.com/2015/08/10/coke-weight-loss/), [Dallas News](https://dallasnews.com/news/2015/08/09/coca-cola-funds-scientists-who-shift-blame-for-obesity-away-from-bad-diets), [Public Health Nutrition](https://www.cambridge.org/core/journals/public-health-nutrition/article/evaluating-cocacolas-attempts-to-influence-public-health-in-their-own-words-analysis-of-cocacola-emails-with-public-health-academics-leading-the-global-energy-balance-network/03A12A2379B132AFBDBE7A462ECB4041/core-reader) |
 
-## Points incertains (traités avec prudence)
+## Ajouts de la version longue
+| Fait | Source |
+|---|---|
+| Médicaments brevetés et vin à la coca à la mode (Vin Mariani) | [Wikipedia French Wine Coca](https://en.wikipedia.com/wiki/Pemberton%27s_French_Wine_Coca), [Discover](https://www.discovermagazine.com/a-short-history-of-cocaine-wine-and-coca-cola-44600) |
+| Retrait de la cocaïne : dates divergentes (1901, 1903, 1904, 1929) | [JSTOR Daily](https://daily.jstor.org/who-took-the-cocaine-out-of-coca-cola/), [The Takeout](https://www.thetakeout.com/1788713/why-coca-cola-had-cocaine/) |
+| Stepan (Maywood, NJ) : importateur de feuilles de coca autorisé par la DEA ; extrait décocaïnisé fourni à Coca-Cola selon la presse (NYT 1988) | [Federal Register 1998](https://www.govinfo.gov/content/pkg/FR-1998-08-06/html/98-20976.htm), [Federal Register 2026](https://public-inspection.federalregister.gov/2026-04303.pdf), [Wikipedia Stepan](https://en.wikipedia.com/wiki/Stepan_Company) |
+| 1919 : rachat par le groupe d'Ernest Woodruff pour 25 M$ | [Georgia Encyclopedia](https://www.georgiaencyclopedia.org/articles/business-economy/coca-cola-company), [Time](https://time.com/archive/6659807/coca-cola-candler) |
+| Fanta : embargo sur le sirop, Max Keith, ingrédients de récupération (petit-lait, pulpe de pomme), ~1940, ~3 M de caisses en 1943 ; Keith jamais membre du parti selon l'enquête d'après-guerre | [Wikipedia Fanta](https://en.wikipedia.org/wiki/Fanta), [Snopes](https://www.snopes.com/cokelore/fanta.asp), [McGill OSS](https://mcgill.ca/x/5My), [Ara](https://en.ara.cat/business/this-was-the-original-fanta-milk-serum-apple-leftovers-and-beet-sugar_1_5785428.amp.html) |
+| Coca-colonisation : L'Humanité (1949), viticulteurs, soupçons d'espionnage, proposition de loi de 1950 sans citer la marque | [Time 1950](https://content.time.com/time/subscriber/article/0,33009,812138-1,00.html), [Kuisel / Cambridge](https://cambridge.org/core/journals/enterprise-and-society/article/another-perspective-on-the-cocacola-affair-in-postwar-france/C5A07CC20AC7CB75D9775A80745C76CC), [Archives du Sénat](https://archives.senat.fr/pdf//01_ArchivesEnLigne/PV_Commission_IV/33S_Ravitallement/FR_SENAT_033S_0004.pdf) |
+| Publicité « Hilltop » 1971 près de Rome, tournage difficile, plus de 100 000 lettres | [Coca-Cola history](https://www.coca-colacompany.com/about-us/history/creating-id-like-to-buy-the-world-a-coke), [USC Counter-Cola](https://scalar.usc.edu/works/counter-cola/id-like-to-buy-the-world-a-coke-commercial---1971) |
+| Pepsi Challenge : 1975, Dallas ; critique du « sip test » (Gladwell, *Blink*) | [Wikipedia Pepsi Challenge](https://en.wikipedia.org/wiki/Pepsi_Challenge), [History.com](https://www.history.com/articles/cola-wars-pepsi-new-coke-failure) |
+| Share a Coke : Australie 2011, 150 prénoms, premier grand changement d'emballage | [Coca-Cola](https://www.coca-colacompany.com/about-us/history/how-a-campaign-got-its-start-down-under), [Wikipedia](https://en.wikipedia.org/wiki/Share_a_Coke) |
+| Plachimada (Kerala) : arrêt en mars 2004, licence abandonnée en 2017, indemnisation toujours attendue | [Business & Human Rights](https://business-humanrights.org/en/latest-news/coca-cola-forced-to-shut-bottling-plant-in-india), [Down to Earth](https://www.downtoearth.org.in/news/polluter-didn-t-pay-plachimada-awaits-compensation-from-coca-cola-2-decades-on-85357), [Business Standard](https://business-standard.com/article/companies/coke-banned-from-using-groundwater-in-kerala-104021801053_1.html) |
+| Suspension des activités en Russie le 8 mars 2022 | [Communiqué Coca-Cola](https://investors.coca-colacompany.com/news-events/press-releases/detail/1050/the-coca-cola-company-suspends-its-business-in-russia) |
+
+### Points incertains de la version longue
+- **Feuille de coca aujourd'hui** : Coca-Cola ne confirme pas sa recette. Le lien avec Stepan vient de la presse (NYT 1988, repris par Wikipedia). Le script dit « selon plusieurs enquêtes de presse » et « n'aurait jamais complètement quitté ».
+- **Fanta** : l'année varie entre 1940 et 1941, le script dit « au début des années 1940 ». L'origine du nom (« Fantasie ») est le récit le plus répandu.
+- **Soupçons d'espionnage en France** : rapportés par les historiens (Kuisel) et la presse de l'époque. Attribués « selon les historiens ».
+- **Pollution plastique** : non vérifiée dans cette session, donc absente du script.
+
+## Points incertains (version courte)
 - **Prix payé par Candler** : 2 300 $ ou 1 750 $ selon les sources. Le script dit « quelques milliers de dollars ».
 - **Le dollar jamais encaissé** : une seule source, d'où « selon certains récits ».
-- **Retrait de la cocaïne** : les dates vont de 1901 à 1929. Le script n'en parle pas pour ne pas affirmer une date fausse.
+- **Retrait de la cocaïne** : les dates vont de 1901 à 1929. La version longue le dit explicitement, sans trancher.
 - **L'encyclopédie et la cabosse de cacao** : c'est le récit officiel de la marque, et le script le dit.
 - **« Routes non goudronnées »** : image illustrative de l'omniprésence. La présence dans plus de 200 pays est le fait sourcé.
 - **Woodruff « à portée de main du désir »** : citation attribuée, sans source datée. Présentée comme sa règle.
