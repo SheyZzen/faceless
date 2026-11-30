@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from common import elevenlabs_key, episode_dir, parse_script, probe_duration, run
+from common import elevenlabs_key, episode_dir, load_config, parse_script, probe_duration, run
 
 SCRIBE = "https://api.elevenlabs.io/v1/speech-to-text"
 EXTS = (".wav", ".m4a", ".mp3", ".flac", ".ogg", ".webm", ".aac", ".mp4", ".mov")
@@ -224,8 +224,18 @@ def coverage(script_text: str, spoken: list[dict]) -> float:
     return sum(1 for w in a if w in b) / max(len(a), 1)
 
 
+def _same(a: str, b: str) -> bool:
+    """Mots identiques, ou quasi identiques s'ils sont longs (variations de transcription)."""
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 7:
+        return False
+    import difflib
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.9
+
+
 def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: int = 15,
-                 long_window: int = 45, long_n: int = 5):
+                 long_window: int = 45, long_n: int = 5, keep: list[str] | None = None):
     """Repère les reprises : une suite d'au moins min_n mots redite peu après.
 
     On garde la DERNIÈRE prise : la zone coupée va du début de la première prise au
@@ -235,7 +245,23 @@ def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: in
     """
     toks = [" ".join(norm(w["text"])) for w in words]
     script = " " + " ".join(norm(script_text)) + " "
+    keep_n = [" " + " ".join(norm(k)) + " " for k in (keep or [])]
     cuts, i = [], 0
+    # 1) bafouillage sur un mot tronqué : « les viticul-- les viticulteurs », « la fin- fin du »
+    for k, w in enumerate(words):
+        if not w["text"].rstrip(".,;:»").endswith("-") or k + 1 >= len(words):
+            continue
+        frag = toks[k]
+        if not frag:
+            continue
+        for m in (2, 1, 0):                       # m mots répétés avant le fragment
+            if k - m < 0 or k + 1 + m > len(toks):
+                continue
+            if toks[k - m:k] == toks[k + 1:k + 1 + m] and k + 1 + m < len(toks) \
+                    and toks[k + 1 + m].startswith(frag.split(" ")[-1]):
+                cuts.append((words[k - m]["start"], words[k + 1]["start"],
+                             " ".join(x["text"] for x in words[k - m:k + 1])))
+                break
     while i < len(toks):
         hit = None
         for n in range(8, 1, -1):
@@ -244,12 +270,16 @@ def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: in
                 continue
             reach = long_window if n >= long_n else window
             for j in range(i + 1, min(i + n + reach, len(toks) - n + 1)):
-                if toks[j:j + n] == seq:
-                    # 2 mots seulement : accepté si un mot coupé (« é-- ») trahit l'hésitation
-                    if n < min_n and not any(words[k]["text"].endswith("-") for k in range(i, j)):
+                if all(_same(x, y) for x, y in zip(toks[j:j + n], seq)):
+                    phrase0 = " " + " ".join(seq) + " "
+                    if any(phrase0 in kp or kp in phrase0 for kp in keep_n):   # répétition voulue (config)
+                        continue
+                    # 2 mots seulement : accepté si un mot coupé (« é-- ») trahit l'hésitation,
+                    # ou si la répétition est immédiate (« la Coca-colonisation, la Coca-colonisation »)
+                    if n < min_n and j != i + n and not any(words[k]["text"].endswith("-") for k in range(i, j)):
                         continue
                     phrase = " " + " ".join(seq) + " "
-                    if script.count(phrase) >= 2:      # répétition voulue
+                    if len(re.findall(f"(?={re.escape(phrase)})", script)) >= 2:   # répétition voulue (chevauchements comptés)
                         continue
                     hit = (j, n)
                     break
@@ -262,7 +292,15 @@ def find_retakes(words: list[dict], script_text: str, min_n: int = 3, window: in
             i = j
         else:
             i += 1
-    return cuts
+    cuts.sort()
+    merged = []
+    for c in cuts:
+        if merged and c[0] < merged[-1][1]:
+            m = merged[-1]
+            merged[-1] = (m[0], max(m[1], c[1]), m[2] if m[1] >= c[1] else m[2] + " / " + c[2])
+        else:
+            merged.append(c)
+    return merged
 
 
 def apply_cuts(mp3, words: list[dict], cuts, tmp) -> list[dict]:
@@ -305,6 +343,7 @@ def main() -> None:
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
+    cfg = load_config(ep)
     rec = ep / "recordings"
     scenes = parse_script(ep / "script.md")["scenes"]
     audio = ep / "audio"
@@ -372,7 +411,7 @@ def main() -> None:
         words, refined = refine(mp3, words, a.language, audio)
         if refined:
             print(f"  [{sid}] {refined} passage(s) retranscrit(s) isolément (parole manquée au 1er passage)")
-        cuts = [] if a.keep_retakes else find_retakes(words, sc["text"])
+        cuts = [] if a.keep_retakes else find_retakes(words, sc["text"], keep=cfg.get("keep_repeats"))
         for c0, c1, txt in cuts:
             print(f"  [{sid}] reprise coupée {c0:6.2f}–{c1:6.2f}s : « {txt} »")
         if cuts:

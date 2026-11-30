@@ -47,7 +47,7 @@ const ICON_NAMES = ["shirt", "factory", "ship", "container", "truck", "store", "
   "anchor", "waves", "graduation-cap", "file-text", "ear", "rocket", "crown", "sparkles", "dices",
   "brain", "hand-coins", "badge-percent", "monitor", "heart", "star", "lightbulb", "move-right",
   "arrow-down", "arrow-up", "siren", "shield-alert", "house", "baby", "school", "image-off",
-  "user-round", "mic-off", "plane", "network", "layers", "infinity", "timer", "hourglass"];
+  "user-round", "mic-off", "cup-soda", "glass-water", "wine", "pill", "flask-conical", "candy", "gift", "music", "trophy", "lock", "lock-open", "gamepad-2", "dollar-sign", "cooking-pot", "droplets", "droplet", "beaker", "test-tube", "snowflake", "tree-pine", "mountain", "users-round", "phone-call", "mail", "mails", "flag", "swords", "radio", "skull", "bug", "vault", "piggy-bank", "banknote", "badge-dollar-sign", "briefcase", "heart-pulse", "activity", "cloud-rain", "sun", "earth", "scroll-text", "stamp", "hash", "chart-column-increasing", "medal", "eye-off", "syringe", "building", "key-round", "lock-keyhole", "plane", "network", "layers", "infinity", "timer", "hourglass"];
 const icons = {};
 for (const n of ICON_NAMES) {
   const f = path.join(nm, "lucide-static", "icons", `${n}.svg`);

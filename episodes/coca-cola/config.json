@@ -1,0 +1,49 @@
+{
+  "title": "Comment Coca-Cola a réussi à vendre de l'eau sucrée au monde entier",
+  "voice_id": null,
+  "tts_model": "eleven_multilingual_v2",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "use_speaker_boost": true
+  },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "scene_pad_s": 0.35,
+  "shot_max_s": 6,
+  "clips_per_query": 3,
+  "music": null,
+  "music_volume": 0.22,
+  "subtitles": true,
+  "subtitle_font": "Inter",
+  "subtitle_words": 5,
+  "card_color": "0x111111",
+  "keep_repeats": [
+    "100 000 lettres",
+    "Neuf verres par jour",
+    "un vin à la coca",
+    "on ne touche pas à la recette"
+  ],
+  "subtitle_fixes": {
+    "très sérieusement- leur a volé": "très sérieusement qu'on leur a volé",
+    "choueur": "joueur",
+    "Max Keight": "Max Keith",
+    "Keight": "Keith",
+    "Kandler": "Candler",
+    "Partagez un Coca-Cola": "Partager un Coca-Cola",
+    "la fin- fin du": "la fin du",
+    "« 2C »": "deux C,",
+    "Sur le moment-": "Sur le moment,",
+    "pâtissiers-": "pâtissiers",
+    "Ernest Woodruff.": "Ernest Woodruff,",
+    "début des années 1940-": "début des années 1940.",
+    "le boisson est bien né": "la boisson est bien née",
+    "Voilà où on en est. est la partie aujourd'hui.": "Voilà où en est la partie aujourd'hui.",
+    "boissons l'aveugle": "boissons à l'aveugle",
+    "marque, que vous pouvez voir": "marque, vous pouvez voir"
+  }
+}

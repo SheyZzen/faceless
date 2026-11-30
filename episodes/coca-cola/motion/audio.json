@@ -1,0 +1,126 @@
+{
+  "music": {
+    "jeu": [
+      76,
+      "Mysterious and playful cinematic intro with a subtle retro video-game flavour: soft arpeggiated synth, ticking clock pulse, gentle 8-bit textures blended with warm cinematic pads, curious tension that builds slowly, ends on a short cinematic hit."
+    ],
+    "pemberton": [
+      92,
+      "1880s American frontier mood, dusty Americana: slightly out-of-tune saloon piano, soft banjo plucks, low strings, an undercurrent of unease and medicine-show strangeness, slow tempo."
+    ],
+    "coca": [
+      93,
+      "Dark investigative suspense: low pulsing synth bass, sparse eerie piano, subtle ticking, mysterious and tense, documentary true-crime atmosphere, no drums at first then a restrained pulse."
+    ],
+    "candler": [
+      105,
+      "Clever business montage: modern ragtime-inspired piano with light percussion and pizzicato strings, upbeat and witty, steady momentum, building to a confident triumphant brass swell in the last 15 seconds."
+    ],
+    "bouteille": [
+      70,
+      "Inventive and light: playful pizzicato strings, glassy mallets and celesta, curious and elegant, like an inventor at work, gentle and bright."
+    ],
+    "guerre": [
+      95,
+      "Epic 1940s war documentary score: martial snare drums, heroic brass and full orchestra building momentum, then in the second half a softer emotional nostalgic string passage evoking home, ending with a quiet suspenseful turn."
+    ],
+    "fanta": [
+      85,
+      "Tense and stressful: dark World War II Germany atmosphere, relentless ticking, low cello ostinato, cold industrial textures, anxiety building steadily, restrained but oppressive."
+    ],
+    "france": [
+      84,
+      "Cold War political intrigue in 1950 Paris: discreet musette accordion motif over tense spy-thriller strings and pizzicato bass, ironic and suspenseful, slightly playful."
+    ],
+    "moments": [
+      95,
+      "Warm nostalgic Christmas and family atmosphere at first: soft sleigh-bell sparkle, celesta, warm strings; then gradually turning hopeful and uplifting like a 1970s anthem of unity, acoustic guitar and swelling strings, no vocals."
+    ],
+    "pepsi": [
+      70,
+      "Competitive rivalry with 1970s funk groove: punchy bass line, wah guitar, tight drums, confident and cheeky, building tension toward the end."
+    ],
+    "newcoke": [
+      74,
+      "Chaos and stress: frantic staccato strings, glitchy electronic stutters, accelerating rhythm and alarm-like tension for the first half, then a sudden calm reflective piano revelation in the second half."
+    ],
+    "prenom": [
+      52,
+      "Modern bright electronic pop instrumental, intimate and warm, plucky synths and soft beat, feel-good and personal, no vocals."
+    ],
+    "traces": [
+      91,
+      "Dark, heavy and serious: deep drones, slow ominous low brass, sparse melancholic piano, sense of consequence and weight, investigative and respectful, no drums."
+    ],
+    "final": [
+      99,
+      "Epic and triumphant finale that resolves into reflection: big cinematic build with orchestra and pulsing synths for the first minute, then a calm, warm, memorable resolution with piano and strings, final sustained chord."
+    ]
+  },
+  "sfx": {
+    "achievement": [
+      1.6,
+      "video game achievement unlocked sound, bright rewarding chime, short"
+    ],
+    "coin": [
+      0.6,
+      "retro video game coin collect sound"
+    ],
+    "level_start": [
+      1.5,
+      "video game level start jingle, short and punchy, modern"
+    ],
+    "game_bug": [
+      1.2,
+      "digital glitch error sound, video game crashing, short"
+    ],
+    "can_open": [
+      1.2,
+      "soda can opening with a fizz"
+    ],
+    "fizz": [
+      3.0,
+      "carbonated soda fizzing and bubbling in a glass"
+    ],
+    "phone_ring": [
+      2.5,
+      "several old 1980s telephones ringing at once, busy office"
+    ],
+    "crowd_angry": [
+      4.0,
+      "angry crowd protesting and shouting, indistinct, no words"
+    ],
+    "sleigh": [
+      2.0,
+      "soft sleigh bells jingle"
+    ],
+    "radio_old": [
+      2.5,
+      "old 1940s radio static and tuning"
+    ],
+    "snare_roll": [
+      2.0,
+      "military snare drum roll building"
+    ],
+    "vault": [
+      2.5,
+      "heavy bank vault door closing with a deep metallic clang"
+    ],
+    "coins_rain": [
+      2.5,
+      "cascade of coins pouring onto a pile"
+    ],
+    "projector": [
+      5.0,
+      "old film projector running, soft mechanical clicking"
+    ],
+    "stamp_big": [
+      0.9,
+      "heavy rubber stamp hitting a document"
+    ],
+    "boo": [
+      2.0,
+      "disappointed audience groan, short"
+    ]
+  }
+}

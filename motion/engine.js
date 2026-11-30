@@ -22,7 +22,12 @@ M.e = {
   outQuart: (x) => 1 - (1 - x) ** 4,
 };
 /** progression 0→1 entre t0 et t0+d */
-M.p = (t, t0, d, ease = M.e.outCubic) => ease(M.clamp((t - t0) / Math.max(d, 1e-6)));
+M.p = (t, t0, d, ease = M.e.outCubic) => {
+  const x = M.clamp((t - t0) / Math.max(d, 1e-6));
+  // avant le départ : exactement 0 (outBack(0) vaut -2e-16 ; une opacité négative est ignorée par le canvas
+  // et l'élément s'affichait alors en entier avant son heure)
+  return x <= 0 ? 0 : x >= 1 ? 1 : ease(x);
+};
 /** opacité : monte à t0 (durée fi), redescend avant t1 (durée fo) */
 M.env = (t, t0, t1, fi = 0.4, fo = 0.4) =>
   Math.min(M.p(t, t0, fi, M.e.inOutSine), 1 - M.p(t, t1 - fo, fo, M.e.inOutSine));
@@ -33,7 +38,8 @@ M.rng = (seed) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 M.hash = (n) => { const r = M.rng(n * 9973 + 17); return r(); };
-M.num = (v, dec = 0) => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+// séparateur de milliers : espace normale (l'espace fine insécable U+202F n'existe pas dans Inter)
+M.num = (v, dec = 0) => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\u202f\u00a0]/g, " ");
 
 // ---------- narration : repères (cues) ---------------------------------------
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -410,6 +416,26 @@ M.chapter = (ctx, t, t0, num, title, hold = 3.6) => {
   M.line(ctx, x, y - 54, x + 70 * p, y - 54, 1, { col: M.C.red, w: 4, a });
   M.txt(ctx, `CHAPITRE ${num}`, x, y - 18, { size: 22, w: 600, fam: "t", ls: 6, col: M.C.beige, a });
   M.chars(ctx, title.toUpperCase(), x, y + 34, t, t0 + 0.15, { size: 46, w: 800, ls: 3, a, stagger: 0.02, rise: 20 });
+};
+
+
+// ---------- éléments éditoriaux communs (source, intitulé, fiche) -----------------------------------------
+/** Mention de source discrète en bas à gauche (au-dessus des sous-titres). */
+M.source = (ctx, s, a = 1) => M.txt(ctx, s, 110, 880, { size: 19, w: 500, fam: "t", col: M.C.grey, a: a * 0.9, ls: 0.5 });
+/** Petit intitulé (trait rouge + texte espacé). */
+M.kicker = (ctx, s, x, y, a = 1, o = {}) => {
+  M.line(ctx, x, y - 8, x + 36, y - 8, 1, { col: M.C.red, w: 3, a });
+  M.txt(ctx, s, x + 50, y, { size: 22, w: 600, fam: "t", ls: 5, col: M.C.beige, a, ...o });
+};
+/** Fiche : rectangle anthracite ombré + liseré optionnel. */
+M.card = (ctx, x, y, w, h, a, o = {}) => {
+  ctx.save(); ctx.globalAlpha *= a;
+  ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  M.rrect(ctx, x, y, w, h, o.r ?? 10, { fill: o.fill || "#1a1a1a" });
+  ctx.shadowColor = "transparent";
+  M.rrect(ctx, x, y, w, h, o.r ?? 10, { stroke: o.stroke || "#2f2f2f", w: 1.5 });
+  if (o.accent) { ctx.fillStyle = o.accent; ctx.fillRect(x, y + 14, 4, h - 28); }
+  ctx.restore();
 };
 
 // ---------- rendu d'une image -----------------------------------------------------------------

@@ -35,6 +35,7 @@ M.ID = { ES: "724", PT: "620", MA: "504", TR: "792", BR: "076", BO: "068", CN: "
  * Dessine la carte. o.hl = {id: couleur}, o.land, o.stroke, o.a, o.hlA = {id: alpha}.
  */
 M.map = (ctx, cam, o = {}) => {
+  if (!M.MAP_SPAN) { let lo = 1e9, hi = -1e9; for (const c of GEO.lo) for (const r of c.r) { lo = Math.min(lo, r.b[0]); hi = Math.max(hi, r.b[2]); } M.MAP_SPAN = hi - lo; }
   const data = cam.z > 5200 ? GEO.hi : GEO.lo;
   const x0 = cam.x - M.W / 2 / cam.z, x1 = cam.x + M.W / 2 / cam.z;
   const y0 = cam.y - M.H / 2 / cam.z, y1 = cam.y + M.H / 2 / cam.z;
@@ -50,7 +51,11 @@ M.map = (ctx, cam, o = {}) => {
       if ((b[2] - b[0]) * z < 1.2 && (b[3] - b[1]) * z < 1.2) continue;
       const p = r.p; any = true;
       ctx.moveTo(ox + p[0] * z, oy + p[1] * z);
-      for (let i = 2; i < p.length; i += 2) ctx.lineTo(ox + p[i] * z, oy + p[i + 1] * z);
+      for (let i = 2; i < p.length; i += 2) {
+        // anneau qui traverse l'antiméridien (Russie, Fidji…) : couper au lieu de tracer un trait horizontal
+        if (Math.abs(p[i] - p[i - 2]) > M.MAP_SPAN / 2) ctx.moveTo(ox + p[i] * z, oy + p[i + 1] * z);
+        else ctx.lineTo(ox + p[i] * z, oy + p[i + 1] * z);
+      }
       ctx.closePath();
     }
     if (!any) return;
