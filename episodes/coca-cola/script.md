@@ -42,6 +42,7 @@ Alors comment on passe de 9 verres à 2 milliards ? Eh ben, je crois que Coca-Co
 > visuels: commons: File:Pemberton's French Wine Coca advertisement.jpg @ Il en fait sa propre version
 > visuels: file: assets/cards/02_1886.png @ Sauf qu'en 1886
 > visuels: commons: File:Coca Cola First Advertisements.jpg @ Ce qui reste, c'est un sirop
+> visuels: commons: File:Costons store soda fountain 1909 (3200492358).jpg @ qu'il vend au verre
 > visuels: file: assets/cards/02_logo.png @ Son comptable
 > visuels: commons: File:John Pemberton's Grave.jpg @ Pemberton, lui, meurt en 1888
 > visuels: photo: brass kettle @ Mais avant de passer
@@ -171,10 +172,10 @@ Enfin… presque. Parce que pendant que les soldats américains boivent du Coca-
 
 ## 07 — Pendant ce temps, en Allemagne
 > visuels: file: assets/cards/07_titre.png
+> visuels: file: assets/cards/07_1943.png @ Et ça marche
 > visuels: file: assets/cards/07_sirop.png @ Plus moyen de faire venir
 > visuels: file: assets/cards/07_ingredients.png @ Des restes de l'industrie
 > visuels: file: assets/cards/07_fanta.png @ Il lui faut un nom
-> visuels: file: assets/cards/07_1943.png @ Et ça marche
 > visuels: file: assets/cards/07_mythe.png @ Alors, il faut être précis
 > visuels: old german city street 1930s @ À la fin du conflit
 Coca-Cola est implantée en Allemagne depuis la fin des années 1920, et ça marche très bien. La filiale allemande est dirigée par un certain Max Keith.
@@ -317,6 +318,7 @@ Rappel : c'est de l'eau sucrée. Avec votre prénom dessus.
 > visuels: file: assets/cards/13_sucre.png @ Premier problème
 > visuels: scientist microscope lab @ Les chercheurs ont assuré
 > visuels: file: assets/cards/13_eau.png @ Deuxième problème
+> visuels: commons: File:Protest by Plachimada people.jpg @ En Inde, dans le village
 > visuels: dry cracked earth @ Après des années
 > visuels: file: assets/cards/13_geo.png @ Troisième chose
 Bon. Tout ça, c'est la version brillante du jeu. Mais un jeu qui recouvre la planète laisse forcément des traces sur la carte.
