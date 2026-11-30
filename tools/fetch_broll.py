@@ -43,7 +43,7 @@ def commons(query: str, used: set, skip: int) -> dict | None:
     """Image Wikimedia Commons libre de droits (domaine public ou CC BY / BY-SA)."""
     import time
     params = dict(action="query", format="json", prop="imageinfo",
-                  iiprop="url|extmetadata|size", iiurlwidth=2400)
+                  iiprop="url|extmetadata|size", iiurlwidth=1920)
     if query.lower().startswith("file:"):
         params["titles"] = query
     else:
@@ -67,13 +67,15 @@ def commons(query: str, used: set, skip: int) -> dict | None:
         lic = strip_html(meta.get("LicenseShortName", {}).get("value", ""))
         if not lic.lower().startswith(FREE) or ii.get("width", 0) < 600:
             continue
-        if not ii.get("thumburl", "").lower().split("?")[0].endswith((".jpg", ".jpeg", ".png")):
+        if not ii.get("url", "").lower().endswith((".jpg", ".jpeg", ".png")):
             continue
         uid = f"commons:{p['pageid']}"
         if uid in used:
             continue
         artist = strip_html(meta.get("Artist", {}).get("value", "")) or "auteur inconnu"
-        ok.append({"uid": uid, "url": ii["thumburl"], "title": p["title"],
+        # original si raisonnable (pas de génération de miniature, moins limité), sinon 1920 px standard
+        url = ii["url"] if ii.get("size", 0) < 12_000_000 else ii["thumburl"]
+        ok.append({"uid": uid, "url": url, "title": p["title"],
                    "credit": f"{p['title'][5:]} — {artist[:80]} ({lic}), Wikimedia Commons {ii['descriptionurl']}"})
     return ok[min(skip, len(ok) - 1)] if ok else None
 
@@ -166,10 +168,11 @@ def main() -> None:
                     r = requests.get(res["url"], headers=UA, timeout=600)
                     if r.status_code == 200:
                         break
+                    print(f"  [{sid}] Wikimedia {r.status_code}, nouvel essai…", flush=True)
                     time.sleep(int(r.headers.get("retry-after", 20 * (attempt + 1))))
                 r.raise_for_status()
                 dest.write_bytes(r.content)
-                time.sleep(2)
+                time.sleep(12)                      # rester sous les limites de Wikimedia
                 used.add(res["uid"])
                 out.append({"query": item, "file": str(dest.relative_to(ep)), "kind": "image",
                             "uid": res["uid"], "credit": res["credit"], "anchor": anchor})
