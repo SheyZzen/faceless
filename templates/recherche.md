@@ -1,33 +1,12 @@
-# Fiche de recherche
+# Vérification des faits — {{TITRE}}
 
-## Angle
-- **Question centrale** (le titre sous forme de question) :
-- **Thèse en une phrase** (ce que la vidéo démontre) :
-- **Pourquoi maintenant / pourquoi ça intéresse** :
+Statut : ✅ confirmé · ⚠️ estimation / non vérifié ici · ❌ erreur (à corriger à l'oral ou à l'écran)
 
-## Chronologie (date — événement — source)
-| Date | Événement | Source |
-|---|---|---|
-| | | |
-
-## Chiffres clés (chiffre — contexte — source + date de la donnée)
-| Chiffre | Contexte | Source |
-|---|---|---|
-| | | |
-
-## Personnages
-- Nom — rôle — détail humain mémorable — source
-
-## Le mécanisme (le « comment », expliqué à un enfant de 12 ans)
--
-
-## Anecdotes et citations (avec source)
--
-
-## Face sombre / controverses (sources solides uniquement)
--
+| Partie | Affirmation | Statut | Note / source (URL) |
+|---|---|---|---|
+| 01 | | | |
 
 ## Sources
-<!-- Privilégier : rapports annuels, presse économique (Les Échos, FT, Bloomberg, WSJ),
-     livres, interviews originales, études de cas (HBS). Wikipedia = point de départ, pas une source. -->
+<!-- Rapports annuels, histoire officielle de la marque, presse économique, livres, historiens.
+     Wikipedia = point de départ, pas une source. -->
 1.

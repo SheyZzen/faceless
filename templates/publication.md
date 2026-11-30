@@ -1,28 +1,20 @@
-# Publication
+# Publication — {{TITRE}}
 
-## Titres (en écrire 10, garder le meilleur — < 60 caractères)
+## Titres (< 60 caractères)
 1.
 
 ## Miniature
-- Concept (1 image forte + 2 à 4 mots max, ne répète pas le titre) :
-- Éléments : logo/produit, visage expressif ou objet symbole, flèche/contraste, couleur dominante
-- Vérifier la lisibilité en tout petit (format mobile)
+- Concept (1 image forte + 2 à 4 mots, ne répète pas le titre) :
 
 ## Description
-- 2 premières lignes = promesse de la vidéo (visibles sans dérouler)
-- Chapitres (00:00 Accroche, …) — copiés depuis la durée des scènes
-- Sources (depuis notes/recherche.md)
-- Crédits visuels (depuis out/credits.txt)
-- Liens d'affiliation éventuels (avec mention)
+Deux premières lignes = la promesse de la vidéo.
+
+Chapitres : copier out/chapitres.txt
+
+Sources : voir notes/recherche.md
+Visuels : motion design original.
 
 ## Réglages YouTube
-- [ ] Contenu modifié ou synthétique : OUI si visuels IA réalistes (voix IA seule : non obligatoire)
 - [ ] Catégorie : Éducation
-- [ ] Langue : français, sous-titres : importer out/subtitles.srt
-- [ ] Écran de fin + fiche vers une autre vidéo
-- [ ] Programmer : même jour, même heure chaque semaine
-
-## Après 48 h
-- Taux de clic (CTR) : ___ % (objectif > 5 %) → sinon changer la miniature
-- Rétention à 30 s : ___ % (objectif > 70 %) → sinon retravailler les accroches
-- Durée moyenne : ___
+- [ ] Sous-titres : importer out/sous-titres.srt
+- [ ] Écran de fin (les 9 dernières secondes) + fiche vers un autre épisode

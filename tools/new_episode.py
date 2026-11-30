@@ -7,11 +7,10 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import sys
 import unicodedata
 
-from common import DEFAULT_CONFIG, EPISODES, ROOT
+from common import EPISODES, ROOT
 
 
 def slugify(s: str) -> str:
@@ -27,19 +26,20 @@ def main() -> None:
     ep = EPISODES / slug
     if ep.exists():
         raise SystemExit(f"existe déjà : {ep}")
-    for d in ("assets", "audio", "broll", "out", "notes"):
+    for d in ("recordings", "notes", "motion", "out"):
         (ep / d).mkdir(parents=True)
 
-    cfg = dict(DEFAULT_CONFIG, title=title)
-    shared = ROOT / "channel.json"            # réglages communs à la chaîne (voix, musique…)
-    if shared.exists():
-        cfg.update(json.loads(shared.read_text(encoding="utf-8")))
+    cfg = {"title": title, "subtitle_fixes": {}, "keep_repeats": []}
     (ep / "config.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    tpl = (ROOT / "templates/script.md").read_text(encoding="utf-8")
-    (ep / "script.md").write_text(tpl.replace("{{TITRE}}", title), encoding="utf-8")
-    shutil.copy(ROOT / "templates/recherche.md", ep / "notes/recherche.md")
-    shutil.copy(ROOT / "templates/publication.md", ep / "notes/publication.md")
+    def tpl(src: str, dst: Path) -> None:
+        dst.write_text((ROOT / "templates" / src).read_text(encoding="utf-8").replace("{{TITRE}}", title), encoding="utf-8")
+
+    tpl("script.md", ep / "script.md")
+    tpl("recherche.md", ep / "notes/recherche.md")
+    tpl("publication.md", ep / "notes/publication.md")
+    for f in ("00_lib.js", "audio.json", "shorts.json"):
+        tpl(f"motion/{f}", ep / "motion" / f)
     print(f"épisode créé : {ep}")
 
 

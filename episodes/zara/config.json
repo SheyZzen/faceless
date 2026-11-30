@@ -1,0 +1,51 @@
+{
+  "title": "Comment Zara a détruit la concurrence",
+  "voice_id": null,
+  "tts_model": "eleven_multilingual_v2",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "use_speaker_boost": true
+  },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "scene_pad_s": 0.35,
+  "music": null,
+  "music_volume": 0.22,
+  "subtitles": true,
+  "subtitle_font": "Inter",
+  "subtitle_words": 5,
+  "card_color": "0x111111",
+  "subtitle_fixes": {
+    "de la couronne.": "de La Corogne.",
+    "Quand elle se trompe,": "Quand elles se trompent,",
+    "Armando Ortega": "Amancio Ortega",
+    "Goa.": "GOA.",
+    "Rosalia": "Rosalía",
+    "Arrêtez de deviner.": "arrêter de deviner.",
+    "avoir Remplis": "avoir rempli",
+    "avoir empli": "avoir rempli",
+    "porter de moins": "portés de moins",
+    "battu les gens": "battu les géants",
+    "chose, hasard.": "chose… à Zara.",
+    "chose. Hasard.": "chose… à Zara.",
+    "Shein est devenu": "Shein est devenue",
+    "montagnes d'inventus.": "montagnes d'invendus.",
+    "plus tôt- Un homme": "plus tôt, un homme",
+    "Jusqu'en 1999- Il": "Jusqu'en 1999, il",
+    "des mois- Zara": "des mois, Zara",
+    "à mode, est": "à la mode, est",
+    "planète En octobre": "planète. En octobre",
+    "bénéfices, Avec": "bénéfices, avec",
+    "Armand Suhortega": "Amancio Ortega",
+    "Juan Flores,": "Juan Flórez,",
+    "Inditex rentre en": "Inditex entre en",
+    "Rosalea": "Rosalía",
+    "avoir remplie": "avoir rempli",
+    "Zara détruit la": "Zara a détruit la"
+  }
+}

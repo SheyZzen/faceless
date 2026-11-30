@@ -1,0 +1,124 @@
+"""Livraison après le rendu : vérifie la vidéo, mixe, compresse sous la limite d'envoi, Shorts, chapitres.
+
+    python motion/deliver.py <slug>               tout
+    python motion/deliver.py <slug> --sans-shorts  vidéo longue seulement
+
+Étapes :
+  1. vérifie build/video.mp4 : nombre d'images = durée × 25 (sinon : rendu incomplet → on s'arrête)
+  2. mix.py --mux (refuse si les durées image/son diffèrent)
+  3. compression H.264 : qualité CRF choisie selon la durée, PRÉDITE sur 3 extraits de 20 s ;
+     si la prédiction dépasse la limite, débit calculé pour tomber sous 380 Mio ; taille vérifiée à la fin
+  4. sous-titres.srt, chapitres.txt (minutages réels), piste audio WAV + M4A
+  5. Shorts (shorts.mjs) + taille de chaque fichier
+Tout est écrit dans episodes/<slug>/out/.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIMIT = 400 * 1024 * 1024          # limite d'envoi d'un fichier dans la conversation (400 Mio)
+TARGET = 380 * 1024 * 1024         # marge de sécurité
+
+
+def sh(cmd: list[str]) -> str:
+    r = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    if r.returncode:
+        sys.exit(f"✗ échec : {' '.join(cmd[:3])}…\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
+    return r.stdout
+
+
+def probe(path: Path, entries: str, extra: list[str] | None = None) -> str:
+    return sh(["ffprobe", "-v", "error", *(extra or []), "-show_entries", entries, "-of", "csv=p=0", str(path)]).strip()
+
+
+def mib(n: float) -> str:
+    return f"{n / 1024 / 1024:.0f} Mio"
+
+
+def encode(src: Path, dst: Path, vargs: list[str], extra: list[str] | None = None) -> None:
+    sh(["ffmpeg", "-y", "-v", "error", *(extra or []), "-i", str(src), "-c:v", "libx264", "-preset", "medium",
+        "-tune", "animation", *vargs, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dst)])
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        sys.exit("usage : python motion/deliver.py <slug> [--sans-shorts]")
+    slug = sys.argv[1]
+    ep = ROOT / "episodes" / slug
+    build, out = ep / "motion" / "build", ep / "out"
+    out.mkdir(exist_ok=True)
+    tl = json.loads((build / "timeline.json").read_text())
+    ev = json.loads((build / "audio_events.json").read_text())
+    fps, total = tl["fps"], ev["end"] + ev["tail"]
+
+    # 1. vidéo complète ?
+    video = build / "video.mp4"
+    if not video.exists():
+        sys.exit("✗ build/video.mp4 absent : lancer le rendu")
+    n = int(probe(video, "stream=nb_read_packets", ["-count_packets", "-select_streams", "v"]))
+    want = round(total * fps)
+    if n != want:
+        sys.exit(f"✗ rendu incomplet : {n} images au lieu de {want} — relancer le rendu")
+    print(f"✓ vidéo : {n} images = {total:.2f} s × {fps}")
+
+    # 2. mixage + assemblage
+    print(sh([sys.executable, "motion/mix.py", slug, "--mux"]).strip())
+    final = build / f"{slug}_final.mp4"
+
+    # 3. compression avec taille garantie
+    crf = 18 if total <= 600 else 20 if total <= 900 else 21
+    sample = build / "echantillon.mp4"
+    per_s = 0.0
+    for k in range(3):                                   # 3 extraits de 20 s répartis dans la vidéo
+        t = total * (k + 1) / 4 - 10
+        encode(final, sample, ["-crf", str(crf), "-t", "20"], ["-ss", f"{max(0, t):.2f}"])
+        per_s += sample.stat().st_size / 20 / 3
+    sample.unlink()
+    predicted = per_s * total * 1.05
+    dst = out / f"{slug}_1080p_youtube.mp4"
+    if predicted <= TARGET:
+        print(f"… compression CRF {crf} (taille prévue ~{mib(predicted)})")
+        encode(final, dst, ["-crf", str(crf)])
+    else:
+        audio_kbps = int(probe(final, "stream=bit_rate", ["-select_streams", "a"]) or 320000) / 1000
+        vk = int(TARGET * 8 / total / 1000 - audio_kbps)
+        print(f"… CRF {crf} donnerait ~{mib(predicted)} > 380 Mio : débit fixé à {vk} kb/s")
+        encode(final, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.5)}k", "-bufsize", f"{vk * 2}k"])
+    size = dst.stat().st_size
+    if size > LIMIT:                                     # filet de sécurité (ne devrait pas arriver)
+        vk = int(TARGET * 8 / total / 1000 * 0.9 - 320)
+        print(f"⚠ {mib(size)} > 400 Mio : réencodage à {vk} kb/s")
+        encode(final, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.3)}k", "-bufsize", f"{vk * 2}k"])
+        size = dst.stat().st_size
+    d = float(probe(dst, "format=duration"))
+    if abs(d - total) > 0.2:
+        sys.exit(f"✗ durée du fichier final {d:.2f} s ≠ {total:.2f} s")
+    print(f"✓ {dst.relative_to(ROOT)} : {mib(size)} (limite 400 Mio), {d:.1f} s")
+
+    # 4. sous-titres, chapitres, audio
+    shutil.copy(build / "sous-titres.srt", out / "sous-titres.srt")
+    lines = []
+    for i, s in enumerate(tl["scenes"]):
+        t = 0 if i == 0 else int(s["start"])
+        lines.append(f"{t // 60:02d}:{t % 60:02d} {s['label']}")
+    (out / "chapitres.txt").write_text("\n".join(lines) + "\n")
+    sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "mix.wav"), "-c:a", "aac", "-b:a", "320k", str(out / f"{slug}_audio.m4a")])
+    print("✓ sous-titres.srt, chapitres.txt, piste audio M4A\n" + "\n".join("   " + l for l in lines))
+
+    # 5. Shorts
+    if "--sans-shorts" not in sys.argv:
+        print("… Shorts")
+        sh(["node", "motion/shorts.mjs", slug])
+        for f in sorted((out / "shorts").glob("*.mp4")):
+            sz = f.stat().st_size
+            print(f"{'✓' if sz <= LIMIT else '✗'} {f.relative_to(ROOT)} : {mib(sz)}, {float(probe(f, 'format=duration')):.1f} s")
+
+
+if __name__ == "__main__":
+    main()

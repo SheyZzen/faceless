@@ -1,0 +1,2 @@
+{ "name": "faceless-motion", "private": true, "type": "module",
+  "dependencies": { "world-atlas": "2.0.2", "topojson-client": "3.1.0", "lucide-static": "0.460.0" } }

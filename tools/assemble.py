@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from common import episode_dir, load_config, parse_script, probe_duration, run
@@ -25,12 +26,15 @@ def vid_args(cfg: dict, draft: bool) -> list:
             "-crf", "28" if draft else "19", "-pix_fmt", "yuv420p", "-r", cfg["fps"], "-an"]
 
 
-def clip_video(src: Path, frames: int, cfg: dict, out: Path, draft: bool) -> None:
+def clip_video(src: Path, frames: int, cfg: dict, out: Path, draft: bool, start: float = 0.0) -> None:
     W, H = cfg["resolution"]
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
           f"fps={cfg['fps']},setsar=1,format=yuv420p")
-    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", src, "-frames:v", frames, "-vf", vf,
-         *vid_args(cfg, draft), out])
+    # à la réutilisation d'un même clip, on démarre plus loin pour montrer un autre passage
+    length = probe_duration(src)
+    ss = start % length if length > 1 else 0.0
+    run(["ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{ss:.2f}", "-i", src, "-frames:v", frames,
+         "-vf", vf, *vid_args(cfg, draft), out])
 
 
 def clip_image(src: Path, frames: int, cfg: dict, out: Path, draft: bool, idx: int) -> None:
@@ -74,6 +78,31 @@ def words_from_alignment(al: dict) -> list[dict]:
         t1 = b
     if cur:
         words.append({"text": cur, "start": t0, "end": t1})
+    return words
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
+    return " ".join(re.findall(r"[a-z0-9]+", s))
+
+
+def apply_fixes(words: list[dict], fixes: dict) -> list[dict]:
+    """Corrige les mots mal transcrits (config "subtitle_fixes": {"mal compris": "correct"})."""
+    for wrong, right in fixes.items():
+        target = _norm(wrong)
+        n = len(wrong.split())
+        i = 0
+        while i + n <= len(words):
+            if _norm(" ".join(w["text"] for w in words[i:i + n])) == target:
+                new = right.split()
+                t0, t1 = words[i]["start"], words[i + n - 1]["end"]
+                step = (t1 - t0) / len(new)
+                words[i:i + n] = [{"text": x, "start": t0 + k * step, "end": t0 + (k + 1) * step}
+                                  for k, x in enumerate(new)]
+                i += len(new)
+            else:
+                i += 1
     return words
 
 
@@ -122,7 +151,7 @@ def main() -> None:
         mp3 = ep / "audio" / f"{sid}.mp3"
         meta = ep / "audio" / f"{sid}.json"
         if not mp3.exists():
-            raise SystemExit(f"voix off manquante pour la scène {sid} — lancez voiceover.py")
+            raise SystemExit(f"voix off manquante pour la scène {sid} (voir import_voice.py)")
         frames = round((probe_duration(mp3) + cfg["scene_pad_s"]) * fps)
         dur = frames / fps
 
@@ -133,24 +162,33 @@ def main() -> None:
         voice_parts.append(wav)
 
         vis = [v for v in manifest.get(sid, []) if (ep / v["file"]).exists()]
+        # nombre de plans : au moins un par visuel, et aucun plan plus long que shot_max_s
         n = max(len(vis), 1)
+        if vis:
+            n = max(n, -(-frames // round(cfg["shot_max_s"] * fps)))
         split = [frames // n + (1 if k < frames % n else 0) for k in range(n)]
-        print(f"  [{sid}] {dur:5.1f}s  {len(vis)} visuel(s)  {sc['label']}")
+        print(f"  [{sid}] {dur:5.1f}s  {len(vis)} visuel(s), {n} plan(s)  {sc['label']}")
         for k in range(n):
-            out = work / f"clip_{sid}_{k}.mp4"
+            out = work / f"clip_{sid}_{k:03d}.mp4"
             if not vis:
                 clip_card(sc["label"], split[k], cfg, out, a.draft, work)
-            elif vis[k]["kind"] == "image":
-                clip_image(ep / vis[k]["file"], split[k], cfg, out, a.draft, k)
+                clips.append(out)
+                continue
+            v = vis[k % len(vis)]
+            reuse = k // len(vis)
+            if v["kind"] == "image":
+                clip_image(ep / v["file"], split[k], cfg, out, a.draft, k)
             else:
-                clip_video(ep / vis[k]["file"], split[k], cfg, out, a.draft)
+                clip_video(ep / v["file"], split[k], cfg, out, a.draft, start=reuse * cfg["shot_max_s"])
             clips.append(out)
         credits += [v["credit"] for v in vis if v.get("credit") and v["credit"] != "propre"]
 
         if cfg["subtitles"] and meta.exists():
-            al = json.loads(meta.read_text()).get("alignment")
-            if al:
-                for c in chunk(words_from_alignment(al), cfg["subtitle_words"]):
+            m = json.loads(meta.read_text())
+            words = m.get("words") or (words_from_alignment(m["alignment"]) if m.get("alignment") else [])
+            words = apply_fixes(words, cfg.get("subtitle_fixes") or {})
+            if words:
+                for c in chunk(words, cfg["subtitle_words"]):
                     text = " ".join(w["text"] for w in c).rstrip(",;:")
                     cues.append((t_out + c[0]["start"], t_out + c[-1]["end"], text))
         t_out += dur

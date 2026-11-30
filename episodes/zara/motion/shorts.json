@@ -1,0 +1,136 @@
+[
+  {
+    "id": "zorba",
+    "kicker": "ZARA · L'ORIGINE",
+    "title": [
+      "Le nom *ZARA* est né",
+      "d'un refus"
+    ],
+    "native": false,
+    "ranges": [
+      {
+        "from": [
+          "03",
+          "Puis, en mai 1975"
+        ],
+        "to": [
+          "03",
+          "retenir : Zara"
+        ]
+      },
+      {
+        "from": [
+          "03",
+          "À ce moment-là"
+        ],
+        "to": [
+          "03",
+          "ce qui va suivre"
+        ],
+        "post": 0.6
+      }
+    ]
+  },
+  {
+    "id": "deviner",
+    "kicker": "ZARA · LE SECRET",
+    "title": [
+      "*2 semaines* au lieu",
+      "de 6 mois"
+    ],
+    "native": false,
+    "ranges": [
+      {
+        "from": [
+          "04",
+          "L'idée d'Ortega"
+        ],
+        "to": [
+          "04",
+          "réagit en quelques semaines"
+        ]
+      },
+      {
+        "from": [
+          "04",
+          "Une grande partie de la production"
+        ],
+        "to": [
+          "04",
+          "deux ou trois semaines"
+        ],
+        "post": 0.7
+      }
+    ]
+  },
+  {
+    "id": "x37",
+    "kicker": "ZARA VS SHEIN",
+    "title": [
+      "Shein sort *37 fois*",
+      "plus de nouveautés"
+    ],
+    "native": false,
+    "ranges": [
+      {
+        "from": [
+          "06",
+          "Le modèle qui a fait la fortune"
+        ],
+        "to": [
+          "06",
+          "encore plus rapide"
+        ]
+      },
+      {
+        "from": [
+          "07",
+          "Ce quelqu'un"
+        ],
+        "to": [
+          "07",
+          "à Zara",
+          {
+            "after": 400
+          }
+        ],
+        "post": 0.7
+      }
+    ]
+  },
+  {
+    "id": "x37v",
+    "kicker": "ZARA VS SHEIN",
+    "title": [
+      "Shein sort *37 fois*",
+      "plus de nouveautés"
+    ],
+    "native": true,
+    "ranges": [
+      {
+        "from": [
+          "06",
+          "Le modèle qui a fait la fortune"
+        ],
+        "to": [
+          "06",
+          "encore plus rapide"
+        ]
+      },
+      {
+        "from": [
+          "07",
+          "Ce quelqu'un"
+        ],
+        "to": [
+          "07",
+          "à Zara",
+          {
+            "after": 400
+          }
+        ],
+        "post": 0.7
+      }
+    ]
+  }
+]
