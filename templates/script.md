@@ -5,9 +5,10 @@ STRUCTURE D'UN ÉPISODE « HISTOIRE DE MARQUE » (10–14 min, ≈ 1 600–2 000
 Règles d'écriture :
   - Phrases courtes, à l'oral. Une idée par phrase. S’adresser au spectateur avec « vous ».
   - Chaque scène se termine par une relance (question, contraste, « mais… »).
-  - Chiffres arrondis à l'oral (« près de 30 milliards », pas « 29,87 »), dates en toutes lettres si besoin.
+  - Nombres TOUJOURS en chiffres, jamais en lettres (« 1886 », « 9 verres », « 2,2 milliards », « 35 % »).
+  - Chiffres arrondis à l'oral (« près de 30 milliards », pas « 29,87 »).
   - Chaque fait vérifiable a sa source dans notes/recherche.md.
-  - Écrire les nombres et sigles comme ils doivent être prononcés (« H et M », « deux mille dix-huit »).
+  - Écrire les sigles comme ils doivent être prononcés (« H et M »).
 Visuels (une ligne « > visuels: » par scène, requêtes Pexels EN ANGLAIS, 2 à 5 par scène,
 un changement de plan toutes les 3–6 s) :
   requête vidéo ; photo: requête photo ; file: assets/mon_fichier.png (cartes, graphiques, logos)
