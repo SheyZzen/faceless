@@ -84,10 +84,12 @@ SH.renderFrame = (f) => {
   M.txt(ctx, d.kicker, 170, 232, { size: 30, w: 700, fam: "t", ls: 6, col: C.beige, a: M.p(t, 0.1, 0.5) });
   d.title.forEach((line, i) => {
     const parts = line.split("*");                       // *mot* = en rouge
+    const lw = parts.reduce((w, p2) => w + (p2 ? M.measure(ctx, p2, { size: 84, w: 900, ls: 1 }) : 0), 0);
+    const fs = 84 * Math.min(1, 900 / lw);              // ligne trop longue : on réduit la taille
     let xx = 90;
     parts.forEach((p, k) => {
       if (!p) return;
-      const o = { size: 84, w: 900, ls: 1, col: k % 2 ? C.redHi : C.white, a: M.p(t, 0.15 + i * 0.18 + k * 0.05, 0.5), shadow: 18 };
+      const o = { size: fs, w: 900, ls: 1, col: k % 2 ? C.redHi : C.white, a: M.p(t, 0.15 + i * 0.18 + k * 0.05, 0.5), shadow: 18 };
       M.txt(ctx, p, xx, 340 + i * 98 + (1 - M.p(t, 0.15 + i * 0.18, 0.5)) * 30, o);
       xx += M.measure(ctx, p, o);
     });
@@ -106,7 +108,8 @@ SH.overlay = (ctx, t, ctaY) => {
     const txts = gr.map((x) => up(x.w));
     const sp = M.measure(ctx, " ", o), ws = txts.map((s) => M.measure(ctx, s, o));
     const tot = ws.reduce((a, b) => a + b, 0) + sp * (txts.length - 1);
-    ctx.save(); ctx.translate(540, 1450); ctx.scale(pop, pop);
+    const fit = Math.min(1, 960 / tot);                 // groupe trop large : on réduit
+    ctx.save(); ctx.translate(540, 1450); ctx.scale(pop * fit, pop * fit);
     let xx = -tot / 2;
     gr.forEach((x, k) => {
       const on = t >= x.s - 0.02 && t < x.e + 0.08;
