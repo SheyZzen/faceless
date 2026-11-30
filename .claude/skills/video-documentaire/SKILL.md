@@ -237,7 +237,7 @@ un Short tous les 2-3 jours après la sortie de la vidéo longue. Écrire les te
 | Titre caché sous la carte | `M.chapter` dessiné avant `M.map` | toujours dessiner le chapitre **en dernier** dans le plan |
 | Compteur « 5 À 2 MOIS » | compteur numérique avec préfixe | utiliser `M.chars` pour les plages (« 5 À 6 ») |
 | Sous-titre orphelin « lui. » | coupe à la longueur | déjà géré (1-2 mots de fin restent avec la phrase) |
-| Fichier non envoyé | > 500 Mo | réencoder en CRF 18 (≈ 220-240 Mo pour 8 min) |
+| Fichier non envoyé | > 400 Mio (limite réelle d'envoi) | CRF 18 pour ≤ 10 min ; CRF 21 au-delà (18 min → 200 Mo) |
 | 429 ElevenLabs | > 2 requêtes simultanées | `ThreadPoolExecutor(2)` |
 
 ## 5. Message final à l'utilisateur
