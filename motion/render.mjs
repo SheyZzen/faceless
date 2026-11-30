@@ -33,6 +33,7 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <script src="file://${path.join(here, "build", "static.js")}"></script>
 <script src="file://${path.join(here, "engine.js")}"></script>
 <script src="file://${path.join(here, "map.js")}"></script>
+<script src="file://${path.join(here, "kit.js")}"></script>
 ${fs.readdirSync(path.join(ep, "motion")).filter((f) => f.endsWith(".js")).sort()
     .map((f) => `<script src="file://${path.join(ep, "motion", f)}"></script>`).join("\n")}
 <script>M.finalize();</script>
@@ -101,6 +102,24 @@ if (opt("stills")) {
   await browser.close(); process.exit(0);
 }
 
+// rendu complet : seulement après « python motion/preflight.py <slug> » puis « --valider » sur ces fichiers exacts
+if (!opt("from") && !opt("to") && !flag("force")) {
+  const { createHash } = await import("node:crypto");
+  const m = path.join(ep, "motion");
+  const files = [...fs.readdirSync(m).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(m, f)),
+    ...["engine.js", "map.js", "kit.js"].map((f) => path.join(here, f)),
+    path.join(build, "timeline.json"), path.join(m, "audio.json"), path.join(ep, "config.json")];
+  const h = createHash("sha256");
+  for (const f of files) { h.update(path.basename(f) + "\0"); if (fs.existsSync(f)) h.update(fs.readFileSync(f)); }
+  const st = path.join(build, "preflight", "valide.json");
+  const ok = fs.existsSync(st) && JSON.parse(fs.readFileSync(st, "utf8")).hash === h.digest("hex");
+  if (!ok) {
+    console.error(`rendu refusé : contrôle avant rendu absent ou périmé (fichiers modifiés depuis).
+  python motion/preflight.py ${slug}            puis relire les planches
+  python motion/preflight.py ${slug} --valider  puis relancer le rendu   (--force pour passer outre)`);
+    await browser.close(); process.exit(1);
+  }
+}
 const from = Math.round(+opt("from", 0) * fps), to = Math.min(total, Math.round(+opt("to", 1e9) * fps));
 const workers = +opt("workers", 4);
 const out = opt("out", path.join(build, from === 0 && to === total ? "video.mp4" : `extrait_${from / fps}-${to / fps}.mp4`));

@@ -19,16 +19,16 @@ Parle **français** à l'utilisateur, vouvoie-le, sois concret.
 - **Son** : la voix est prioritaire et doit sonner **pareil du début à la fin** ; bruitages discrets qui
   enrichissent sans couvrir ; une **musique de fond audible** (sinon « la vidéo est trop silencieuse »),
   stable, qui ne « pompe » pas et ne se coupe jamais.
-- Livrables : MP4 1080p ≤ 500 Mo (limite d'envoi dans la conversation), **piste audio séparée** (WAV + M4A)
+- Livrables : MP4 1080p ≤ 400 Mio (limite réelle d'envoi dans la conversation), **piste audio séparée** (WAV + M4A)
   s'il la demande, `sous-titres.srt`, chapitres YouTube.
 - Commits/push sur une branche d'épisode (jamais directement sur `main`).
 
 ## 1. Préparer l'environnement (une fois par session cloud)
 
 ```bash
-cd motion && npm install --no-audit --no-fund && node prep_data.mjs && cd ..   # cartes + pictogrammes
+bash tools/setup.sh      # polices Inter, ffmpeg, dépendances Python, cartes + pictogrammes (idempotent)
 ```
-- Polices : Inter / Inter Display (installées dans `/usr/share/fonts/opentype/inter/`).
+- Polices : Inter / Inter Display (paquet `fonts-inter`, dans `/usr/share/fonts/opentype/inter/`).
 - Playwright + Chromium sont préinstallés (`render.mjs` les charge via `createRequire`).
 - **Clé ElevenLabs** : enregistrée comme secret réseau de l'environnement (en-tête `xi-api-key`, sans préfixe) ;
   le proxy l'injecte, les scripts envoient une valeur factice. Si une requête répond 401/400 « invalid_api_key »,
@@ -39,15 +39,17 @@ cd motion && npm install --no-audit --no-fund && node prep_data.mjs && cd ..   #
 ## 2. Arborescence
 
 ```
-tools/           new_episode.py, import_voice.py (voix), voiceover.py (TTS, non utilisé), common.py
-motion/          engine.js (moteur), map.js (cartes), render.mjs (rendu), build_timeline.py,
-                 gen_audio.py (musiques/bruitages), mix.py (mixage), prep_data.mjs
+tools/           setup.sh, new_episode.py, import_voice.py (voix), common.py, assemble.py (fonctions de sous-titres)
+motion/          engine.js (moteur), map.js (cartes), kit.js (modèles de plans communs), render.mjs (rendu),
+                 preflight.py (contrôle avant rendu), deliver.py (livraison), build_timeline.py,
+                 gen_audio.py (musiques/bruitages), mix.py (mixage), shorts.mjs, cuecheck.mjs, prep_data.mjs
+assets/          voix_reference.json (profil de la voix de la chaîne)
 episodes/<slug>/ script.md, config.json, notes/recherche.md, notes/publication.md,
                  recordings/ (prises, hors git), audio/ (voix traitée, hors git),
                  motion/00_lib.js … 08_*.js (les scènes), motion/audio.json (musiques), motion/build/ (hors git),
                  out/ (livrables, hors git)
 ```
-Référence complète à imiter : `episodes/zara/motion/*.js`.
+Références complètes à imiter : `episodes/coca-cola/motion/*.js` (14 parties, ambiance par partie, Short natif) et `episodes/zara/motion/*.js`.
 
 ## 3. Le déroulé, étape par étape
 
@@ -84,10 +86,11 @@ Les fichiers arrivent dans `/root/.claude/uploads/<session>/<uuid>-NN.mp4`. Extr
 ```bash
 ffmpeg -i <upload>-01.mp4 -vn -c:a copy episodes/<slug>/recordings/01.m4a     # idem 01-debut, 02, …
 ```
-Choisir une **prise de référence** (la plus claire, idéalement validée par l'utilisateur ; sur Zara : `04`), puis :
+Égaliser sur le **profil de voix de la chaîne** (même timbre et même niveau que Zara et Coca-Cola) :
 ```bash
-python tools/import_voice.py <slug> --silence-db -44 --ref 04 --force
+python tools/import_voice.py <slug> --silence-db -44 --ref chaine --force
 ```
+(`--ref 04` prend plutôt une prise de l'épisode comme référence.)
 Ce que fait l'outil : égalisation du timbre et du niveau de **chaque** fichier sur la référence (3 passes),
 assemblage `NN-debut` + `NN`, filtre passe-haut, compression douce, pauses > 0,6 s ramenées à 0,35 s,
 transcription ElevenLabs Scribe **par morceaux de ~15 s** + retranscription des passages suspects,
@@ -158,14 +161,21 @@ Les bruitages génériques (whoosh, impact, pop, tick_roll, notification…) exi
 python motion/gen_audio.py <slug>          # en arrière-plan, ~10 min ; 2 requêtes simultanées max
 ```
 
-### Étape 9 — Rendu (≈ 12 min, 4 processus)
+### Étape 9 — Contrôle avant rendu, puis rendu UNIQUE (≈ 1,5 min de rendu par minute de vidéo)
 ```bash
-node motion/render.mjs <slug> --workers 4          # → motion/build/video.mp4
+python motion/preflight.py <slug>            # repères, dessin complet, audio, Shorts, textes, planches
+# → regarder TOUTES les planches build/preflight/planche_*.png et lire textes.txt, corriger, relancer
+python motion/preflight.py <slug> --valider  # autorise le rendu pour ces fichiers exacts
+node motion/render.mjs <slug> --workers 4    # → motion/build/video.mp4 (en arrière-plan)
 ```
-Lancer en arrière-plan. **Vérifier ensuite** la ligne « terminé » et le nombre d'images
-(`ffprobe -count_frames`) = durée × 25. Un rendu qui plante laisse l'**ancienne** `video.mp4` en place.
+`render.mjs` refuse le rendu complet si un fichier (scènes, moteur, timeline, audio.json, config) a changé
+depuis la validation. Les Shorts (étape 12) et `shorts.json` doivent être prêts AVANT : preflight les vérifie.
 
-### Étape 10 — Mixage et livrables
+### Étape 10 — Mixage et livrables (automatique)
+```bash
+python motion/deliver.py <slug>   # nb d'images, mix, compression ≤ 400 Mio garantie, srt, chapitres, audio, Shorts
+```
+Détail de ce que fait `deliver.py` (à ne lancer à la main qu'en cas de besoin) :
 ```bash
 python motion/mix.py <slug> --mux        # mix + vidéo ; refuse si durées vidéo/son différentes
 ```
@@ -174,7 +184,8 @@ la parole, atténuation **par phrase**), bruitages -13 dB atténués sous la voi
 uniquement), fond d'ambiance à -62 dB sous la voix, écran de fin +6 dB, loudness -14 LUFS / -1,5 dBTP.
 Objectifs affichés par le script : voix ≥ 14 dB au-dessus du fond ; 0 % de variation brusque de la musique.
 ```bash
-ffmpeg -i build/<slug>_final.mp4 -c:v libx264 -preset medium -crf 18 -tune animation -c:a copy -movflags +faststart out/<slug>_1080p_youtube.mp4
+# CRF selon la durée (18 ≤ 10 min, 20 ≤ 15 min, 21 au-delà), taille prédite sur 3 extraits ; débit fixe si > 380 Mio
+ffmpeg -i build/<slug>_final.mp4 -c:v libx264 -preset medium -crf 21 -tune animation -c:a copy -movflags +faststart out/<slug>_1080p_youtube.mp4
 ffmpeg -i build/mix.wav -c:a pcm_s24le out/<slug>_audio.wav   # + version M4A AAC 320k
 ```
 Copier `motion/build/sous-titres.srt` dans `out/`. Calculer les **chapitres** depuis `timeline.json`.

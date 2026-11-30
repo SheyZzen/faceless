@@ -151,7 +151,7 @@ def main() -> None:
         mp3 = ep / "audio" / f"{sid}.mp3"
         meta = ep / "audio" / f"{sid}.json"
         if not mp3.exists():
-            raise SystemExit(f"voix off manquante pour la scène {sid} — lancez voiceover.py")
+            raise SystemExit(f"voix off manquante pour la scène {sid} (voir import_voice.py)")
         frames = round((probe_duration(mp3) + cfg["scene_pad_s"]) * fps)
         dur = frames / fps
 

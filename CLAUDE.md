@@ -1,0 +1,31 @@
+# Chaîne YouTube faceless « Histoires de business et de marques »
+
+Ce dépôt produit des épisodes complets (vidéo longue 1080p + 3 Shorts) : voix enregistrée par l'auteur,
+visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
+
+## Pour l'utilisateur
+- Une nouvelle vidéo = une nouvelle session, puis : `/start video "Nom du sujet"`.
+- Parler en **français**, **vouvoyer**, messages courts et concrets.
+
+## Règles permanentes
+- Suivre `/start` (`.claude/skills/start/SKILL.md`) ; méthode technique détaillée :
+  `.claude/skills/video-documentaire/SKILL.md`.
+- **Un seul rendu final** : rendu complet uniquement après `python motion/preflight.py <slug>` puis
+  `--valider` (render.mjs le refuse sinon). Ne jamais passer `--force` sans l'accord de l'utilisateur.
+- Livraison par `python motion/deliver.py <slug>` : taille garantie ≤ 400 Mio par fichier
+  (limite d'envoi dans la conversation) ; vérifier que chaque fichier envoyé est bien parti.
+- Respect absolu de la narration de l'utilisateur ; faits sourcés dans `notes/recherche.md` ;
+  aucune fausse archive, aucun faux portrait, aucun logo reproduit.
+- Branche `episode-<slug>` par épisode, jamais de commit direct sur `main`.
+- Clé ElevenLabs : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ;
+  ne jamais la demander dans le chat (outil de credential).
+- Les médias (enregistrements, audio, rendus) sont hors git : rappeler à l'utilisateur de télécharger
+  les fichiers livrés, la session cloud est temporaire.
+
+## Carte du dépôt
+- `tools/` : `setup.sh` (préparer la session), `new_episode.py`, `import_voice.py` (voix), `common.py`
+- `motion/` : moteur (`engine.js`, `map.js`, `kit.js`), `render.mjs`, `preflight.py`, `deliver.py`,
+  `mix.py`, `gen_audio.py`, `shorts.mjs`, `cuecheck.mjs`, `build_timeline.py`
+- `templates/` : modèles copiés dans chaque nouvel épisode
+- `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
+- `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)

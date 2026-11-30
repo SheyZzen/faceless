@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from common import elevenlabs_key, episode_dir, load_config, parse_script, probe_duration, run
+from common import ROOT, elevenlabs_key, episode_dir, load_config, parse_script, probe_duration, run
 
 SCRIBE = "https://api.elevenlabs.io/v1/speech-to-text"
 EXTS = (".wav", ".m4a", ".mp3", ".flac", ".ogg", ".webm", ".aac", ".mp4", ".mov")
@@ -335,7 +335,7 @@ def main() -> None:
     ap.add_argument("--only")
     ap.add_argument("--language", default="fr")
     ap.add_argument("--denoise", action="store_true", help="réduction de bruit (prises bruitées seulement)")
-    ap.add_argument("--ref", help="prise de référence pour le timbre et le niveau (ex. 04 → recordings/04.*)")
+    ap.add_argument("--ref", help="référence de timbre et de niveau : « chaine » (assets/voix_reference.json, conseillé) ou une prise (04 → recordings/04.*)")
     ap.add_argument("--no-tighten", action="store_true")
     ap.add_argument("--silence-db", type=int, default=-45, help="seuil de silence (défaut -45 dB)")
     ap.add_argument("--keep-retakes", action="store_true", help="ne pas couper les reprises")
@@ -349,7 +349,11 @@ def main() -> None:
     audio = ep / "audio"
     audio.mkdir(exist_ok=True)
     ref_prof = ref_level = None
-    if a.ref:
+    chaine = ROOT / "assets" / "voix_reference.json"          # profil de la voix de la chaîne (timbre + niveau)
+    if a.ref == "chaine":
+        d = json.loads(chaine.read_text())
+        ref_prof, ref_level = np.array(d["profile"]), d["level"]
+    elif a.ref:
         ref = [p for p in rec.glob(f"{a.ref}.*") if p.suffix.lower() in EXTS]
         if not ref:
             raise SystemExit(f"prise de référence introuvable : {a.ref}")

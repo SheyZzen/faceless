@@ -1,64 +1,56 @@
 # Chaîne faceless « Histoires de business et de marques »
 
-Pipeline semi-automatique : **sujet → recherche → script → voix off → visuels → montage → publication**.
+Épisodes produits avec Claude Code : **votre voix**, des visuels **100 % motion design** (cartes animées,
+chiffres, infographies), une musique et des bruitages par partie, puis une vidéo 1080p et 3 Shorts.
 
-## Une vidéo, de A à Z
+## Faire une nouvelle vidéo
 
-| # | Étape | Qui | Commande / fichier |
-|---|---|---|---|
-| 1 | Créer l'épisode | outil | `python tools/new_episode.py "Comment Zara a détruit la concurrence"` |
-| 2 | Recherche sourcée | Claude (vous validez) | `episodes/<slug>/notes/recherche.md` |
-| 3 | Script en 8 scènes | Claude → **vous relisez et réécrivez** | `episodes/<slug>/script.md` |
-| 4 | Estimer le coût voix | outil | `python tools/voiceover.py <slug> --dry-run` |
-| 5 | Voix off | ElevenLabs | `python tools/voiceover.py <slug>` |
-| 6 | Visuels libres de droits | Pexels + vos fichiers | `python tools/fetch_broll.py <slug>` |
-| 7 | Brouillon (rapide) | outil | `python tools/assemble.py <slug> --draft` |
-| 8 | Corrections | vous | changer une requête visuelle → `fetch_broll.py <slug> --only 04 --refresh` ; changer un texte → `voiceover.py <slug> --only 04` |
-| 9 | Rendu final | outil | `python tools/assemble.py <slug>` → `out/final.mp4` + `out/subtitles.srt` + `out/credits.txt` |
-| 10 | Miniature, titre, description | Claude + Canva | `episodes/<slug>/notes/publication.md` |
+1. Ouvrez une **nouvelle session** Claude Code sur ce dépôt.
+2. Tapez :
+   ```
+   /start video "Comment Red Bull a vendu des ailes"
+   ```
+3. Répondez aux questions. Claude vous guide :
 
-Finitions optionnelles (animations de chiffres, cartes, étalonnage) : skill **video-use** sur `out/final.mp4`.
+| Étape | Ce que fait Claude | Ce que vous faites |
+|---|---|---|
+| 1. Cadrage | recherche rapide, propose 3 angles | choisir l'angle, le format, l'ambiance |
+| 2. Script | recherche sourcée, script en parties | relire et adapter à votre ton |
+| 3. Enregistrement | consignes | enregistrer 1 fichier par partie (`01.mp4`, `02.mp4`…) et l'envoyer |
+| 4. Voix | nettoyage, reprises coupées, vérification des faits | réenregistrer les phrases signalées |
+| 5. Plan | ambiance et visuels par partie, 4-5 idées de Shorts | valider, choisir 3 Shorts |
+| 6. Contrôle | vérifie toute la vidéo image par image **avant** le rendu | valider le lancement du rendu |
+| 7. Livraison | rendu unique, mixage, compression ≤ 400 Mo, Shorts | télécharger les fichiers |
 
-## Avec votre propre voix (au lieu d'ElevenLabs)
+Pour reprendre un épisode commencé : nouvelle session, puis `/start video "même sujet"`.
 
-Les étapes 4 et 5 sont remplacées par :
+## Conseils d'enregistrement
+- Même pièce (petite, meublée), même distance du micro (20-30 cm), mode avion.
+- **Désactivez la réduction de bruit** du téléphone (iPhone, Dictaphone : « Améliorer l'enregistrement »).
+- Comptez 2 secondes avant de parler.
+- Une erreur ? Pause, puis reprenez **la phrase depuis le début** : la reprise est coupée automatiquement.
 
-1. Enregistrez **un fichier par scène**, nommé par son numéro : `01.m4a`, `02.m4a`… (wav, m4a, mp3 acceptés).
-2. Déposez-les dans `episodes/<slug>/recordings/`.
-3. `python tools/import_voice.py <slug>` : nettoyage (bruit, silences), **coupe automatique des reprises**, transcription mot à mot pour les sous-titres. Le rapport signale les passages oubliés.
-4. Puis `fetch_broll.py` et `assemble.py` comme d'habitude.
-
-Une scène ratée ? Réenregistrez seulement celle-là, puis `import_voice.py <slug> --only 04`.
-
-### Conseils d'enregistrement
-- **Pièce** : petite, meublée, rideaux tirés (un placard à vêtements est idéal). Éviter cuisine, salle de bain, pièce vide : l'écho ne se corrige pas.
-- **Micro** : un micro-cravate filaire ou un micro USB (Samson Q2U, Rode…) ; à défaut, un smartphone posé sur une pile de livres à 20–30 cm de la bouche, légèrement de côté (évite les « p » qui claquent). Mode avion.
-- **Appli** : Dictaphone (iPhone) / Enregistreur (Android) en qualité maximale, ou Audacity sur ordinateur.
-- **Niveau** : parler fort et posé, sans saturer. Garder la même distance et la même pièce pour toutes les scènes.
-- **Jeu** : souriez (ça s'entend), lisez un peu plus lentement que naturellement, insistez sur les chiffres et les chutes de phrases.
-- **Erreur ?** Ne coupez pas : marquez une pause, et **reprenez la phrase depuis son début**. L'outil garde automatiquement la dernière prise.
-- Enregistrer la scène 01 en dernier : la voix est plus chaude et l'accroche est la partie la plus importante.
-
-## Réglages
-
-- `channel.json` : réglages communs à toute la chaîne (voix, musique, sous-titres), copiés dans chaque nouvel épisode.
-- `episodes/<slug>/config.json` : réglages propres à l'épisode.
-- Voix : `python tools/voiceover.py --list-voices`, puis copier `voice_id` dans `channel.json`.
-- Musique : déposer un fichier libre de droits (bibliothèque audio YouTube) dans `assets/` et renseigner `"music": "assets/xxx.mp3"`. Elle baisse automatiquement quand la voix parle.
-
-## Format de script.md
+## Organisation
 
 ```
-## 04 — L'idée qui change tout
-> visuels: factory production line; photo: shipping containers; file: assets/schema.png
-Texte narré…
+.claude/skills/start/              commande /start (le déroulé guidé)
+.claude/skills/video-documentaire/ méthode technique détaillée
+CLAUDE.md                          règles permanentes, lues à chaque session
+tools/      setup.sh · new_episode.py · import_voice.py · common.py · assemble.py (fonctions de sous-titres)
+motion/     engine.js · map.js · kit.js       moteur de motion design
+            render.mjs                         rendu (bloqué tant que le contrôle n'est pas validé)
+            preflight.py                       contrôle complet avant rendu
+            deliver.py                         mixage, compression, sous-titres, chapitres, Shorts
+            gen_audio.py · mix.py · shorts.mjs · cuecheck.mjs · build_timeline.py
+templates/  modèles d'épisode (script, recherche, publication, motion/)
+assets/     voix_reference.json (profil de votre voix, pour un timbre identique d'un épisode à l'autre)
+episodes/   un dossier par épisode : script.md, config.json, notes/, motion/ (scènes), out/ (hors git)
 ```
 
-- Requêtes de visuels **en anglais** (Pexels), 3 à 5 par scène. Chaque requête télécharge `clips_per_query` clips (3 par défaut), et le montage change de plan au moins toutes les `shot_max_s` secondes (6 par défaut), en alternant les requêtes.
-- `photo:` = photo animée (zoom lent). `file:` = votre fichier dans le dossier de l'épisode.
-- `<!-- … -->` = notes non lues.
-
-## Clés
-
-- ElevenLabs : déjà configurée dans l'environnement cloud.
-- Pexels (gratuite) : https://www.pexels.com/api/ — en-tête `Authorization`, **sans préfixe**.
+Commandes utiles (Claude les lance pour vous) :
+```bash
+bash tools/setup.sh
+python motion/preflight.py <slug>            # puis --valider
+node motion/render.mjs <slug> --workers 4
+python motion/deliver.py <slug>
+```

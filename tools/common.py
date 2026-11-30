@@ -14,7 +14,7 @@ EPISODES = ROOT / "episodes"
 
 DEFAULT_CONFIG = {
     "title": "",
-    "voice_id": None,                 # à choisir : python tools/voiceover.py --list-voices
+    "voice_id": None,                 # (voix off IA : non utilisée, la chaîne utilise la voix de l'auteur)
     "tts_model": "eleven_multilingual_v2",
     "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True},
     "resolution": [1920, 1080],
