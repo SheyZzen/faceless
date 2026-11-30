@@ -16,21 +16,21 @@
 De l'eau. Du sucre. Des bulles. Et pourtant, plus de 2 milliards de portions par jour, dans plus de 200 pays. Comment une boisson aussi simple est-elle devenue l'un des symboles les plus puissants de la planète ?
 
 00:00 Les règles du jeu
-01:33 Le premier joueur
-03:32 La feuille interdite
-05:27 Règle n°1 : ne fabrique rien
-07:39 Règle n°2 : sois reconnaissable dans le noir
-09:03 Règle n°3 : sois partout
-11:07 Pendant ce temps, en Allemagne
-13:00 Coca-colonisation
-14:42 Règle n°4 : ne vends pas une boisson
-16:44 L'ennemi
-18:15 Le bug
-19:47 Règle n°5 : efface ton propre nom
-20:59 La face cachée de la carte
-22:46 Fin de partie
+01:13 Le premier joueur
+02:42 La feuille interdite
+04:11 Règle n°1 : ne fabrique rien
+05:54 Règle n°2 : sois reconnaissable dans le noir
+07:00 Règle n°3 : sois partout
+08:30 Pendant ce temps, en Allemagne
+09:52 Coca-colonisation
+11:13 Règle n°4 : ne vends pas une boisson
+12:45 L'ennemi
+13:54 Le bug
+15:05 Règle n°5 : efface ton propre nom
+15:54 La face cachée de la carte
+17:28 Fin de partie
 
-(Chapitres estimés à 145 mots/min, à recaler après la voix off.)
+(Minutages réels du montage final, voix enregistrée.)
 
 Sources : voir notes/recherche.md. Crédits visuels : out/credits.txt
 
