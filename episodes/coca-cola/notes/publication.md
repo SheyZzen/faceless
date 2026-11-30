@@ -9,7 +9,7 @@
 
 ## Miniatures (minimalistes)
 1. **La canette seule** : une canette rouge sans marque, centrée sur un fond noir, une goutte de condensation. Aucun texte, ou deux mots en petit : « EAU SUCRÉE ».
-2. **Le contour** : la silhouette blanche de la bouteille sur fond noir, dessinée en un seul trait. Texte : « NIVEAU 5 ».
+2. **Le contour** : la silhouette blanche de la bouteille sur fond noir, dessinée en un seul trait. Texte : « RÈGLE N°2 ».
 3. **Les sept sucres** : sept morceaux de sucre alignés devant une canette rouge floue. Aucun texte.
 
 ## Description
