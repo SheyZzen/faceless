@@ -105,7 +105,9 @@
       M.bg(ctx, t, { glow: "rgba(200,185,157,0.10)" });
       M.txt(ctx, "LES « SIGHTS »", 150, 250, { size: 54, w: 900, ls: 6, a: M.p(t, tFacon, 0.5) });
       M.txt(ctx, "PLUSIEURS FOIS PAR AN · NÉGOCIANTS TRIÉS SUR LE VOLET", 152, 300, { size: 24, w: 600, fam: "t", ls: 3, col: C.beige, a: M.p(t, tSight - 1, 0.5) });
-      const sl = M.p(t, tBoite, 0.8, M.e.outCubic);
+      for (let i = 0; i < 5; i++) M.icon(ctx, "user", 220 + i * 110, 560, 70, { col: C.beige, a: M.env(t, tSight + i * 0.12, tChoisis - 0.3, 0.3, 0.3) });
+      M.txt(ctx, "LES « SIGHTHOLDERS » CONVOQUÉS", 220, 680, { size: 30, w: 800, ls: 3, a: M.env(t, tSight, tChoisis - 0.3, 0.4, 0.3) });
+      const sl = M.p(t, Math.min(tBoite, tSight + 0.8), 0.8, M.e.outCubic);
       M.sightBox(ctx, M.lerp(1900, 1250, sl), 520, 1.4, M.p(t, tChoisis - 0.2, 0.8), t, { a: sl, label: "CHOIX ET PRIX : DE BEERS" });
       M.facts(ctx, t, [["gem", "DIAMANTS CHOISIS PAR DE BEERS", tChoisis], ["tag", "PRIX FIXÉ PAR DE BEERS", tFixe]], 150, 430, { size: 34, step: 100 });
       M.stampTxt(ctx, t, tNeg, "ON NE NÉGOCIE PAS", 520, 700, { size: 56 });

@@ -16,7 +16,7 @@
     t0: S.start, tin: { type: "black", dur: 0.6 },
     draw(ctx, t, s) {
       M.bg(ctx, t, { glow: "rgba(70,70,90,0.16)" });
-      M.txt(ctx, "L'ENVERS DU DÉCOR", M.W / 2, 520, { size: 70, w: 900, ls: 8, al: "center", a: M.env(t, tEnv - 0.3, tJust, 0.4, 0.4) });
+      M.txt(ctx, "L'ENVERS DU DÉCOR", M.W / 2, 520, { size: 70, w: 900, ls: 8, al: "center", a: M.env(t, S.start + 0.2, tJust, 0.4, 0.4) });
       const a = M.p(t, tJust - 0.2, 0.5);
       if (a > 0) {
         M.icon(ctx, "scale", 360, 470, 200, { col: C.beige, a });

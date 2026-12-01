@@ -51,7 +51,7 @@
     t0: t38 - 0.3, tin: { type: "push", dir: "up", dur: 0.6 },
     draw(ctx, t, s) {
       M.bg(ctx, t);
-      const cam = M.camPath(t, [[s.t0, M.cam(-40, 30, 2600)], [tNY, M.cam(-74.5, 40.4, 30000)]]);
+      const cam = M.camPath(t, [[s.t0, M.cam(-40, 30, 2600)], [tNY, M.cam(-77.2, 40.3, 30000)]]);
       M.map(ctx, cam, { a: 0.55 });
       const [nx, ny] = M.proj(...M.CITY.newyork, cam), [px, py] = M.proj(...M.CITY.philadelphie, cam);
       M.pin(ctx, nx, ny, t, tNY, { label: "NEW YORK", col: M.ACCENT });

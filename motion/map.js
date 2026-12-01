@@ -50,13 +50,14 @@ M.map = (ctx, cam, o = {}) => {
       if (b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1) continue;
       if ((b[2] - b[0]) * z < 1.2 && (b[3] - b[1]) * z < 1.2) continue;
       const p = r.p; any = true;
+      let split = false;
       ctx.moveTo(ox + p[0] * z, oy + p[1] * z);
       for (let i = 2; i < p.length; i += 2) {
         // anneau qui traverse l'antiméridien (Russie, Fidji…) : couper au lieu de tracer un trait horizontal
-        if (Math.abs(p[i] - p[i - 2]) > M.MAP_SPAN / 2) ctx.moveTo(ox + p[i] * z, oy + p[i + 1] * z);
+        if (Math.abs(p[i] - p[i - 2]) > M.MAP_SPAN / 2) { ctx.moveTo(ox + p[i] * z, oy + p[i + 1] * z); split = true; }
         else ctx.lineTo(ox + p[i] * z, oy + p[i + 1] * z);
       }
-      ctx.closePath();
+      if (!split) ctx.closePath();             // un anneau coupé ne se referme pas (sinon trait en travers de la carte)
     }
     if (!any) return;
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }

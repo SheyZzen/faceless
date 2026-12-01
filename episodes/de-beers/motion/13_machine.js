@@ -33,7 +33,7 @@
     t0: tImit - 0.3, tin: { type: "push", dir: "left", dur: 0.6 },
     draw(ctx, t) {
       M.bg(ctx, t);
-      M.lattice(ctx, t, 520, 470, 220, { a: M.p(t, tCarb, 0.6), n: 4 });
+      M.lattice(ctx, t, 520, 470, 220, { a: M.p(t, tImit - 0.2, 0.6), n: 4 });
       M.lattice(ctx, t, 1400, 470, 220, { a: M.p(t, tStruct, 0.6), n: 4 });
       M.txt(ctx, "DIAMANT DE MINE", 520, 760, { size: 32, w: 900, ls: 4, al: "center", a: M.p(t, tCarb, 0.5) });
       M.txt(ctx, "DIAMANT DE LABORATOIRE", 1400, 760, { size: 32, w: 900, ls: 4, al: "center", col: M.ICE, a: M.p(t, tStruct, 0.5) });
@@ -56,7 +56,7 @@
       M.bg(ctx, t, { glow: "rgba(220,180,200,0.10)" });
       M.big(ctx, t, t18, "2018", { x: 150, y: 290, al: "left", size: 110 });
       M.txt(ctx, "DE BEERS TENTE UN COUP", 150, 360, { size: 36, w: 900, ls: 3, a: M.p(t, tCoup, 0.5) });
-      const al = M.p(t, tLB - 0.2, 0.5, M.e.outBack);
+      const al = M.p(t, Math.min(tLB - 0.2, tCoup + 0.9), 0.5, M.e.outBack);
       M.card(ctx, 150, 420, 760, 300, al, { accent: M.ICE });
       M.txt(ctx, "LIGHTBOX", 200, 520, { size: 64, w: 900, ls: 8, col: M.ICE, a: al });
       M.txt(ctx, "marque de diamants de laboratoire de De Beers", 202, 565, { size: 24, w: 500, fam: "t", col: C.beige, a: al });
@@ -107,12 +107,12 @@
       M.txt(ctx, "ÉTATS-UNIS · BAGUES DE FIANÇAILLES", M.W / 2, 240, { size: 28, w: 700, fam: "t", ls: 6, al: "center", col: C.beige, a: M.p(t, tFian, 0.5) });
       const p = M.p(t, t61 - 0.2, 1.6, M.e.outCubic), n = Math.round(61 * p);
       for (let i = 0; i < 100; i++) {
-        const x = 300 + (i % 20) * 66, y = 330 + Math.floor(i / 20) * 72, lab = i < n;
+        const x = 180 + (i % 20) * 60, y = 330 + Math.floor(i / 20) * 72, lab = i < n;
         M.gem(ctx, x, y, 22, { col: lab ? M.ICE : C.dim, fill: lab ? "rgba(207,227,234,.35)" : null, w: 2, a: M.p(t, tFian + i * 0.004, 0.4) });
       }
-      M.counter(ctx, 0, 61, p, 1600, 470, { size: 120, w: 900, al: "center", suf: " %", col: M.ICE, a: M.p(t, t61 - 0.2, 0.3) });
-      M.txt(ctx, "DIAMANT DE LABORATOIRE", 1600, 530, { size: 26, w: 800, ls: 3, al: "center", a: M.p(t, tLabo, 0.5) });
-      M.txt(ctx, "couples mariés en 2025", 1600, 570, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a: M.p(t, tLabo, 0.5) });
+      M.counter(ctx, 0, 61, p, 1640, 470, { size: 120, w: 900, al: "center", suf: " %", col: M.ICE, a: M.p(t, t61 - 0.2, 0.3) });
+      M.txt(ctx, "DIAMANT DE LABORATOIRE", 1640, 530, { size: 26, w: 800, ls: 3, al: "center", a: M.p(t, tLabo, 0.5) });
+      M.txt(ctx, "couples mariés en 2025", 1640, 570, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a: M.p(t, tLabo, 0.5) });
       M.txt(ctx, "ÉTUDE ANNUELLE THE KNOT", M.W / 2, 760, { size: 26, w: 700, ls: 4, al: "center", col: C.grey, a: M.p(t, tKnot, 0.5) });
       M.source(ctx, "Source : The Knot, Real Weddings Study 2026 (via JCK, Rapaport)", M.p(t, t61, 0.6));
     },

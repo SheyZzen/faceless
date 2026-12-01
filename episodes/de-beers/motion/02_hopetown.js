@@ -105,8 +105,9 @@
       const an = M.p(t, tNom, 0.5);
       if (an > 0) {
         M.veil(ctx, an * 0.9, { max: 1 });
-        M.chars(ctx, "DE BEER", M.W / 2 - 40, 560, t, tNom, { size: 160, w: 900, ls: 14, al: "center", stagger: 0.04 });
-        M.txt(ctx, "S", M.W / 2 + 390, 560, { size: 160, w: 900, col: M.ACCENT, a: M.p(t, tNom + 0.9, 0.4) });
+        const o = { size: 160, w: 900, ls: 14 }, wDB = M.measure(ctx, "DE BEER", o), wS = M.measure(ctx, "S", o), x0 = M.W / 2 - (wDB + wS) / 2;
+        M.chars(ctx, "DE BEER", x0, 560, t, tNom, { ...o, stagger: 0.04 });
+        M.txt(ctx, "S", x0 + wDB, 560, { size: 160, w: 900, col: M.ACCENT, a: M.p(t, tNom + 0.9, 0.4) });
         M.txt(ctx, "IL NE RESTE QUE LEUR NOM", M.W / 2, 680, { size: 32, w: 600, fam: "t", ls: 8, al: "center", col: C.beige, a: M.p(t, tNom + 0.4, 0.5) });
       }
     },

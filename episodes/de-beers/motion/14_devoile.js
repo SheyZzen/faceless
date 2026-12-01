@@ -16,16 +16,16 @@
     t0: S.start, tin: { type: "fade", dur: 0.6 },
     draw(ctx, t, s) {
       M.bg(ctx, t, { glow: "rgba(90,26,26,0.16)" });
-      M.txt(ctx, "REFAISONS LE TOUR, LENTEMENT", M.W / 2, 250, { size: 40, w: 700, fam: "t", ls: 10, al: "center", col: C.beige, a: M.p(t, tRef, 0.5) });
+      M.txt(ctx, "REFAISONS LE TOUR, LENTEMENT", M.W / 2, 300, { size: 40, w: 700, fam: "t", ls: 10, al: "center", col: C.beige, a: M.p(t, tRef, 0.5) });
       items.forEach(([n, d, tm], i) => {
         const a = M.p(t, tm - 0.1, 0.5, M.e.outBack), x = 330 + i * 420;
-        M.card(ctx, x - 190, 320, 380, 460, a, { accent: M.ACCENT });
-        M.gem(ctx, x, 420, 40, { col: M.ACCENT, fill: "rgba(165,42,42,.45)", w: 3, a });
-        M.txt(ctx, `ILLUSION N°${i + 1}`, x, 520, { size: 22, w: 700, fam: "t", ls: 5, al: "center", col: C.beige, a });
-        M.txt(ctx, n, x, 580, { size: 40, w: 900, ls: 3, al: "center", a });
+        M.card(ctx, x - 190, 360, 380, 460, a, { accent: M.ACCENT });
+        M.gem(ctx, x, 460, 40, { col: M.ACCENT, fill: "rgba(165,42,42,.45)", w: 3, a });
+        M.txt(ctx, `ILLUSION N°${i + 1}`, x, 560, { size: 22, w: 700, fam: "t", ls: 5, al: "center", col: C.beige, a });
+        M.txt(ctx, n, x, 620, { size: 40, w: 900, ls: 3, al: "center", a });
         const ws = d.split(" "), mid = Math.ceil(ws.length / 2);
-        M.txt(ctx, ws.slice(0, mid).join(" "), x, 650, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a });
-        M.txt(ctx, ws.slice(mid).join(" "), x, 684, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a });
+        M.txt(ctx, ws.slice(0, mid).join(" "), x, 690, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a });
+        M.txt(ctx, ws.slice(mid).join(" "), x, 724, { size: 24, w: 500, fam: "t", al: "center", col: C.beige, a });
       });
       M.chapter(ctx, t, s.t0 + 0.3, 13, "Le tour est dévoilé");
       M.curtain(ctx, M.p(t, s.t0, 1.6, M.e.inOutCubic));
@@ -123,8 +123,8 @@
       M.txt(ctx, "LE DIAMANT ÉTERNEL", M.W / 2, 470, { size: 70, w: 900, ls: 8, al: "center", a: M.p(t, tEnd + 0.6, 0.6) });
       M.txt(ctx, "UNE HISTOIRE DE BUSINESS ET DE MARQUES", M.W / 2, 530, { size: 26, w: 600, fam: "t", ls: 8, al: "center", col: C.beige, a: M.p(t, tEnd + 0.9, 0.6) });
       const ab = M.p(t, tEnd + 1.6, 0.5, M.e.outBack);
-      M.rrect(ctx, M.W / 2 - 230, 620, 460, 96, 48, { fill: M.ACCENT, a: ab });
-      M.icon(ctx, "bell", M.W / 2 - 160, 668, 44, { col: C.white, a: ab });
+      M.rrect(ctx, M.W / 2 - 290, 620, 580, 96, 48, { fill: M.ACCENT, a: ab });
+      M.icon(ctx, "bell", M.W / 2 - 220, 668, 44, { col: C.white, a: ab });
       M.txt(ctx, "ABONNEZ-VOUS", M.W / 2 + 30, 682, { size: 40, w: 900, ls: 4, al: "center", a: ab });
       M.txt(ctx, "LE PROCHAIN TOUR ARRIVE BIENTÔT", M.W / 2, 800, { size: 30, w: 700, ls: 6, al: "center", col: C.beige, a: M.p(t, tEnd + 2.4, 0.6) });
     },

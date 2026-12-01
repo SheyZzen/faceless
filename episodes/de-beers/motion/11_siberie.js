@@ -45,12 +45,12 @@
       const R = M.proj(100, 62, cam), Z = M.proj(24.5, -29, cam);
       M.txt(ctx, "URSS", R[0], R[1], { size: 40, w: 900, ls: 6, al: "center", col: M.ICE, a: M.p(t, s.t0, 0.5), shadow: 12 });
       M.txt(ctx, "DE BEERS", Z[0], Z[1] + 10, { size: 36, w: 900, ls: 4, al: "center", a: M.p(t, s.t0, 0.5), shadow: 12 });
-      M.txt(ctx, "UN DANGER MORTEL POUR LE ROBINET", M.W / 2, 220, { size: 40, w: 900, ls: 3, al: "center", col: M.ACCENT, a: M.env(t, tDang, tGF, 0.4, 0.4), shadow: 14 });
-      M.txt(ctx, "EN PLEINE GUERRE FROIDE…", M.W / 2, 220, { size: 40, w: 900, ls: 3, al: "center", a: M.p(t, tGF, 0.5), shadow: 14 });
+      M.txt(ctx, "UN DANGER MORTEL POUR LE ROBINET", M.W / 2, 150, { size: 40, w: 900, ls: 3, al: "center", col: M.ACCENT, a: M.env(t, tDang, tGF, 0.4, 0.4), shadow: 14 });
+      M.txt(ctx, "EN PLEINE GUERRE FROIDE…", M.W / 2, 150, { size: 40, w: 900, ls: 3, al: "center", a: M.env(t, tGF, tTient, 0.5, 0.3), shadow: 14 });
       M.route(ctx, cam, [100, 62], [24.5, -29], M.p(t, t60, 1.6), { col: M.ICE, w: 4, arrow: true, bend: -0.25 });
       M.stampTxt(ctx, t, tEnt + 0.5, "ACCORD", M.W / 2 + 60, 520, { size: 70 });
       M.txt(ctx, "DÉBUT DES ANNÉES 1960 : LES DIAMANTS SOVIÉTIQUES VENDUS VIA DE BEERS", M.W / 2, 840, { size: 28, w: 800, ls: 2, al: "center", a: M.p(t, t60, 0.5), shadow: 12 });
-      M.txt(ctx, "LE CARTEL TIENT", M.W / 2, 300, { size: 40, w: 900, ls: 6, al: "center", col: C.beige, a: M.p(t, tTient, 0.5), shadow: 14 });
+      M.txt(ctx, "LE CARTEL TIENT", M.W / 2, 150, { size: 40, w: 900, ls: 6, al: "center", col: C.beige, a: M.p(t, tTient, 0.5), shadow: 14 });
       M.source(ctx, "Sources : ALROSA (historique) ; GIA, Gems & Gemology (2017)", M.p(t, t60, 0.6) * (1 - M.p(t, tTient, 0.3)));
     },
   });
@@ -105,6 +105,7 @@
     t0: tAdap - 0.3, tin: { type: "push", dir: "up", dur: 0.6 },
     draw(ctx, t) {
       M.bg(ctx, t, { grid: 60 });
+      M.txt(ctx, "LE TOUR S'ADAPTE…", M.W / 2, 520, { size: 70, w: 900, ls: 6, al: "center", a: M.env(t, tAdap - 0.2, tEau - 0.6, 0.4, 0.3) });
       M.txt(ctx, "LE CARTEL PREND L'EAU", 150, 250, { size: 50, w: 900, ls: 4, a: M.p(t, tEau - 0.5, 0.5) });
       const ev = [["1996", "ARGYLE (AUSTRALIE) QUITTE LE CIRCUIT", t96], ["…", "D'AUTRES PRODUCTEURS VENDENT EN DIRECT", tDir - 0.5], ["1998", "STOCK DE DE BEERS : PRÈS DE 5 MD$", t98],
         ["2000", "DE BEERS RENONCE AU RÔLE DE « GARDIEN »", t2000]];
@@ -114,7 +115,7 @@
         M.txt(ctx, l, 380, yy - 6, { size: 32, w: 800, ls: 2, a });
       });
       const pv = M.p(t, t5 - 0.2, 1.4, M.e.outQuart);
-      M.counter(ctx, 0, 4.8, pv, 1650, 560, { size: 90, w: 900, al: "center", dec: 1, suf: " MD$", a: M.env(t, t98, t2000, 0.3, 0.4) });
+      M.counter(ctx, 0, 4.8, pv, 1650, 560, { size: 90, w: 900, al: "center", dec: 1, suf: " MD$", a: M.env(t, t5 - 0.3, t2000, 0.3, 0.4) });
       M.txt(ctx, "STOCK EN 1998", 1650, 620, { size: 24, w: 700, fam: "t", ls: 5, al: "center", col: C.beige, a: M.env(t, t98, t2000, 0.3, 0.4) });
       M.source(ctx, "Sources : GIA (2014) ; Global Policy Forum / presse 2000 (stock ~4,8 Md$ en 1998)", M.p(t, t96, 0.6) * (1 - M.p(t, tFini - 0.4, 0.3)));
       const af = M.p(t, tFini - 0.3, 0.4);

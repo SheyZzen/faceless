@@ -38,6 +38,7 @@
     t0: tId - 0.3, tin: { type: "fade", dur: 0.5 },
     draw(ctx, t) {
       M.bg(ctx, t, { grid: 60 });
+      M.txt(ctx, "SON IDÉE", M.W / 2, 260, { size: 34, w: 700, fam: "t", ls: 12, al: "center", col: C.beige, a: M.p(t, tId, 0.5) });
       const a = M.p(t, tSeul, 0.5);
       M.icon(ctx, "user", 520, 480, 200, { col: M.ACCENT, a });
       M.txt(ctx, "1 SEUL PROPRIÉTAIRE", 520, 680, { size: 40, w: 900, ls: 3, al: "center", a });
@@ -59,7 +60,7 @@
       M.look(ctx, "vintage", t, 0.35);
       M.big(ctx, t, t88, "13 MARS 1888", { y: 420, size: 130 });
       const a = M.p(t, tCons + 0.2, 0.5, M.e.outBack);
-      M.card(ctx, M.W / 2 - 520, 520, 1040, 170, a, { accent: M.ACCENT });
+      M.card(ctx, M.W / 2 - 620, 520, 1240, 170, a, { accent: M.ACCENT });
       M.txt(ctx, "DE BEERS CONSOLIDATED MINES", M.W / 2, 625, { size: 56, w: 900, ls: 4, al: "center", a });
     },
   });
@@ -110,7 +111,7 @@
       const p = M.p(t, t90 - 0.2, 1.4, M.e.outCubic);
       M.ring(ctx, 620, 480, 230, -Math.PI / 2, Math.PI * 1.5, 1, { col: "#262626", w: 46 });
       M.ring(ctx, 620, 480, 230, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.9, p, { col: M.ACCENT, w: 46 });
-      M.counter(ctx, 0, 90, p, 620, 520, { size: 120, w: 900, al: "center", suf: " %" });
+      M.counter(ctx, 0, 90, p, 620, 520, { size: 120, w: 900, al: "center", suf: " %", a: M.p(t, t90 - 0.2, 0.3) });
       M.big(ctx, t, t91, "1891", { x: 1050, y: 380, al: "left", size: 120 });
       M.txt(ctx, "DE BEERS CONTRÔLE ENVIRON", 1050, 470, { size: 34, w: 700, ls: 3, col: C.beige, a: M.p(t, t91 + 0.5, 0.5) });
       M.txt(ctx, "90 % DE LA PRODUCTION", 1050, 540, { size: 50, w: 900, ls: 2, a: M.p(t, t90, 0.5) });
@@ -129,13 +130,13 @@
     draw(ctx, t) {
       M.bg(ctx, t);
       M.txt(ctx, "VOILÀ LA PREMIÈRE ILLUSION…", M.W / 2, 520, { size: 50, w: 900, ls: 6, al: "center", col: C.beige, a: M.env(t, tIll, tRar - 0.1, 0.3, 0.2) });
-      const a2 = M.p(t, tNat - 0.1, 0.5);
+      const a2 = M.p(t, tNat, 0.5);
       M.txt(ctx, "LES DIAMANTS NE SONT PAS RARES", M.W / 2, 440, { size: 54, w: 900, ls: 3, al: "center", a: a2 });
       M.txt(ctx, "PAR NATURE", M.W / 2, 510, { size: 54, w: 900, ls: 3, al: "center", col: C.beige, a: a2 });
       M.line(ctx, M.W / 2 - 230, 495, M.W / 2 + 230, 495, M.p(t, tNat + 0.6, 0.3), { col: M.ACCENT, w: 6, a: a2 });
       M.txt(ctx, "ILS SONT RARES PARCE QU'UNE ENTREPRISE LE DÉCIDE", M.W / 2, 640, { size: 40, w: 900, ls: 2, al: "center", col: M.ACCENT, a: M.p(t, tDecide, 0.5) });
       M.tally(ctx, t, M.p(t, tRar + 1.5, 0.1) >= 1 ? 1 : 0, { t0: tNat });
-      M.illusion(ctx, t, tRar - 0.15, 1, 3.0);
+      M.illusion(ctx, t, tRar - 0.15, 1, Math.min(3.2, tNat - tRar + 0.15));
     },
   });
 

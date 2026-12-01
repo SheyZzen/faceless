@@ -110,6 +110,7 @@
     draw(ctx, t) {
       M.bg(ctx, t);
       M.look(ctx, "vintage", t, M.env(t, tTrad - 0.5, tVient, 0.5, 0.3) * 0.6);
+      M.txt(ctx, "LA RÈGLE DES 2 MOIS DE SALAIRE…", M.W / 2, 420, { size: 54, w: 900, ls: 3, al: "center", a: M.env(t, tReg, tTrad - 0.1, 0.4, 0.3) });
       M.txt(ctx, "« UNE VIEILLE TRADITION »", M.W / 2, 420, { size: 70, w: 900, ls: 3, al: "center", col: C.beige, a: M.p(t, tTrad, 0.5) });
       M.stampTxt(ctx, t, tVient + 0.5, "VIENT D'UNE PUBLICITÉ", M.W / 2, 600, { size: 60 });
       const ap = M.p(t, tPays, 0.5);

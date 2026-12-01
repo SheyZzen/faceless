@@ -56,7 +56,8 @@
       ctx.restore();
       M.gem(ctx, 1380 + 90, 520 - 30, 16, { col: M.ICE, fill: "rgba(207,227,234,.5)", a: am * M.p(t, tTen + 1.0, 0.4), w: 2 });
       M.txt(ctx, "PUBLICITÉ (SCHÉMA)", 1380, 930 - 40, { size: 20, w: 600, fam: "t", ls: 4, al: "center", col: C.grey, a: am });
-      M.txt(ctx, "TRAITS OCCIDENTAUX · TENUE EUROPÉENNE", 1380, 760, { size: 24, w: 800, ls: 2, al: "center", col: "#1a1a1a", a: am * M.p(t, tTen, 0.5) });
+      M.txt(ctx, "TRAITS OCCIDENTAUX", 1380, 740, { size: 26, w: 800, ls: 2, al: "center", col: "#1a1a1a", a: am * M.p(t, tTen - 1.2, 0.5) });
+      M.txt(ctx, "TENUE EUROPÉENNE", 1380, 780, { size: 26, w: 800, ls: 2, al: "center", col: "#1a1a1a", a: am * M.p(t, tTen, 0.5) });
       ctx.restore();
       const a2 = M.p(t, tMess - 0.1, 0.5);
       if (a2 > 0) {
@@ -85,7 +86,7 @@
     draw(ctx, t) {
       M.bg(ctx, t, { grid: 60, gridSpeed: 5 });
       M.txt(ctx, "JAPON · MARIÉES AVEC UNE BAGUE EN DIAMANT", 200, 230, { size: 26, w: 700, fam: "t", ls: 5, col: C.beige, a: M.p(t, tChif, 0.5) });
-      const x0 = 200, y0 = 780, w = 1300, h = 480, yr = (y) => x0 + (y - 1967) / 14 * w, pc = (v) => y0 - v / 70 * h;
+      const x0 = 200, y0 = 780, w = 1150, h = 480, yr = (y) => x0 + (y - 1967) / 14 * w, pc = (v) => y0 - v / 70 * h;
       M.line(ctx, x0, y0, x0 + w, y0, M.p(t, tChif, 0.6), { col: "#555", w: 2 });
       [[50, "50 %"], [25, "25 %"]].forEach(([v, l]) => { M.line(ctx, x0, pc(v), x0 + w, pc(v), 1, { col: "#2a2a2a", w: 1, a: M.p(t, tChif, 0.6) }); M.txt(ctx, l, x0 - 20, pc(v) + 8, { size: 20, w: 600, fam: "t", al: "right", col: C.grey, a: M.p(t, tChif, 0.6) }); });
       const pts = [[1967, 4, tChif], [1972, 27, t72], [1978, 50, t78], [1981, 60, t81]];

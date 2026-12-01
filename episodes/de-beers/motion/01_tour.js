@@ -41,6 +41,7 @@
       M.bg(ctx, t);
       M.spot(ctx, 640, 560, 420, 1);
       M.lattice(ctx, t, 1400, 460, 300, { a: M.p(t, tRange - 0.2, 1.0), n: 5 });
+      M.txt(ctx, "REGARDEZ BIEN MA MAIN…", 640, 300, { size: 34, w: 700, ls: 8, al: "center", col: C.beige, a: M.env(t, tMain - 0.2, tCarb, 0.3, 0.4) });
       // caillou gris (forme irrégulière)
       const pa = M.p(t, tCail, 0.6, M.e.outBack);
       if (pa > 0) {
@@ -107,7 +108,7 @@
       M.txt(ctx, "1 SUR 10", 330, 450, { size: 64, w: 900, col: C.beige, a: a1 });
       const a2 = M.p(t, t50, 0.5);
       M.txt(ctx, "50 ANS PLUS TARD", 160, 530, { size: 28, w: 600, fam: "t", ls: 6, col: C.grey, a: a2 });
-      M.txt(ctx, "8 SUR 10", 520, 530, { size: 64, w: 900, col: M.ACCENT, a: M.p(t, tHuit, 0.5) });
+      M.txt(ctx, "8 SUR 10", 160, 625, { size: 64, w: 900, col: M.ACCENT, a: M.p(t, tHuit, 0.5) });
       // Japon
       const aj = M.p(t, tJap, 0.5);
       M.kicker(ctx, "JAPON · MARIÉES AVEC UNE BAGUE EN DIAMANT", 1010, 230, aj);
@@ -218,7 +219,7 @@
   const tRap = c("Pour rappel");
   M.sfx("stamp_big", tRap + 0.1, -6);
   M.shot({
-    t0: tRap - 0.4, tin: { type: "cut" },
+    t0: tRap - 0.4, tin: { type: "cut", dur: 0 },
     draw(ctx, t) {
       M.bg(ctx, t);
       M.lattice(ctx, t, M.W / 2, 520, 460, { a: 0.6, n: 6 });

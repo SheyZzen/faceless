@@ -103,6 +103,8 @@
       const ae = M.p(t, tEp - 0.2, 0.5);
       if (ae > 0) {
         M.kicker(ctx, "SELON LE JOURNALISTE EDWARD JAY EPSTEIN", 150, 260, ae);
+        M.icon(ctx, "scroll-text", 1500, 480, 220, { col: C.beige, a: ae });
+        M.txt(ctx, "LES ARCHIVES DE L'AGENCE", 1500, 680, { size: 28, w: 800, ls: 4, al: "center", col: C.beige, a: ae });
         M.facts(ctx, t, [["gift", "OFFRIR DES DIAMANTS À DES PERSONNALITÉS", tPers], ["crown", "… JUSQU'À LA FAMILLE ROYALE BRITANNIQUE", tRoy],
           ["school", "DES CONFÉRENCIERS DANS LES LYCÉES", tLyc, true]], 150, 400, { size: 36, step: 120 });
         M.source(ctx, "Source : E. J. Epstein, « Have You Ever Tried to Sell a Diamond? », The Atlantic (1982)", ae);
@@ -149,7 +151,7 @@
       M.bg(ctx, t, { glow: "rgba(200,170,120,0.14)" });
       M.txt(ctx, "ET ÇA MARCHE.", M.W / 2, 250, { size: 40, w: 700, fam: "t", ls: 12, al: "center", col: C.beige, a: M.p(t, tMarche, 0.5) });
       const p = M.p(t, t55 - 0.2, 1.4, M.e.outQuart);
-      M.counter(ctx, 0, 55, p, M.W / 2, 560, { size: 260, w: 900, al: "center", pre: "+", suf: " %", col: p >= 1 ? M.ICE : C.white, a: M.p(t, t41, 0.4) });
+      M.counter(ctx, 0, 55, p, M.W / 2, 560, { size: 260, w: 900, al: "center", pre: "+", suf: " %", col: p >= 1 ? M.ICE : C.white, a: M.p(t, t55 - 0.3, 0.3) });
       M.txt(ctx, "VENTES DE DIAMANTS AUX ÉTATS-UNIS · 1938 → 1941", M.W / 2, 650, { size: 32, w: 800, ls: 4, al: "center", a: M.p(t, t41 + 0.4, 0.5) });
       M.source(ctx, "Source : rapport N.W. Ayer (1941) cité par E. J. Epstein", M.p(t, t55, 0.6));
       const ap = M.p(t, tPhrase - 0.3, 0.4);

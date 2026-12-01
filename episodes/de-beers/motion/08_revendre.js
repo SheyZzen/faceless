@@ -110,9 +110,9 @@
       M.txt(ctx, "À LA REVENTE", x0 + 570, base + 50, { size: 28, w: 800, ls: 3, al: "center", a: M.p(t, tMoit - 0.3, 0.4) });
       M.txt(ctx, "PARFOIS MOINS", x0 + 570, base + 95, { size: 24, w: 600, fam: "t", ls: 4, al: "center", col: C.beige, a: M.p(t, tMoins, 0.5) });
       M.txt(ctx, "ESTIMATION", 1400, 330, { size: 24, w: 700, fam: "t", ls: 6, col: C.grey, a: M.p(t, tMoit, 0.5) });
-      M.facts(ctx, t, [["hand-coins", "CHAQUE INTERMÉDIAIRE A PRIS SA MARGE", tMarge], ["piggy-bank", "UN PLACEMENT ?", tPlac]], 1100, 420, { size: 32, step: 110, w: 800 });
+      M.facts(ctx, t, [["hand-coins", "CHAQUE INTERMÉDIAIRE A PRIS SA MARGE", tMarge], ["piggy-bank", "UN PLACEMENT ?", tPlac]], 1000, 420, { size: 28, step: 100, w: 800 });
       M.stampTxt(ctx, t, tPas + 0.1, "PAS VRAIMENT", 1430, 690, { size: 54 });
-      M.txt(ctx, "LE DIAMANT EST ÉTERNEL. SA VALEUR, BEAUCOUP MOINS.", M.W / 2, 870, { size: 30, w: 800, ls: 2, al: "center", col: M.ICE, a: M.env(t, tVal - 1.2, tRap - 0.1, 0.4, 0.2) });
+      M.txt(ctx, "LE DIAMANT EST ÉTERNEL. SA VALEUR, BEAUCOUP MOINS.", M.W / 2, 220, { size: 30, w: 800, ls: 2, al: "center", col: M.ICE, a: M.env(t, tVal - 1.2, tRap - 0.1, 0.4, 0.2) });
       M.source(ctx, "Source : estimations citées par Al Jazeera (2025) — ordre de grandeur, variable selon la pierre", M.p(t, tMoit, 0.6) * (1 - M.p(t, tVal - 1.3, 0.3)));
       M.rappel(ctx, t, tRap);
     },
