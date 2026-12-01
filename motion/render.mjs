@@ -65,7 +65,7 @@ async function openPage(browser) {
 const fps = TL.fps;
 const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
 const { page: p0, errors: e0 } = await openPage(browser);
-const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, tail: M.TAIL, end: M.END, shots: M.shots.length,
+const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, mauto: M.MAUTO || [], tail: M.TAIL, end: M.END, shots: M.shots.length,
   cuts: M.shots.map((s) => ({ t0: s.t0, type: s.tin.type, dur: s.tin.dur })),
   subs: M._subs.map((g) => ({ t0: Math.max(0, g[0].s), t1: g.t1, text: g.map((w) => w.text).join(" ") })) }));
 {

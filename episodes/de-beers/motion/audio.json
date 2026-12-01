@@ -1,6 +1,114 @@
 {
   "music": {
-    "intro": [60, "Instrumental only, no vocals. Mood and instruments for this part, built to sit under a voice-over: steady, no sudden drops, ends with a soft hit."]
+    "tour": [
+      90,
+      "Elegant mysterious magic-show opening: velvet cabaret atmosphere, delicate music-box melody over low pizzicato strings and soft brushed percussion, a sense of wonder and illusion, slowly building curiosity, ends on a soft shimmering hit."
+    ],
+    "hopetown": [
+      87,
+      "1860s southern African frontier discovery: warm fingerpicked acoustic guitar, hand percussion and dusty open landscape feel, gentle wonder at first, then a steady driving rhythm like a gold rush with pickaxes, growing urgency at the end."
+    ],
+    "rhodes": [
+      78,
+      "Victorian imperial ambition with a dark edge: stately orchestral strings and low brass, a slow determined march, grand and cold, turning ominous and heavy in the final third."
+    ],
+    "robinet": [
+      70,
+      "Cold calculating control in the 1930s Depression: minimal ticking clock pulse, sparse low piano notes and muted cello ostinato, film noir restraint, tense and precise, like a vault being locked."
+    ],
+    "amerique": [
+      57,
+      "1938 New York Art Deco: smoky jazz with muted trumpet, walking upright bass and soft brushed drums, confident and slightly conspiratorial, a secret mission atmosphere."
+    ],
+    "hollywood": [
+      77,
+      "1940s Hollywood glamour: lush golden-age orchestra with sparkling harp glissandos and gentle swing rhythm, romantic and glittering, building to a triumphant celebratory finish."
+    ],
+    "mots": [
+      61,
+      "Intimate late night in an empty office: solo warm piano, tender and thoughtful, a lonely writer finding the perfect words, soft strings join, then a subtle suspenseful double-meaning turn in the last 20 seconds."
+    ],
+    "revendre": [
+      65,
+      "Dark investigative suspense: low pulsing synth bass, sparse eerie piano, cold tension, documentary true-crime atmosphere, restrained and stressful."
+    ],
+    "prix": [
+      56,
+      "Ironic 1980s television commercial feel: glossy bright synths and soft funk bass, cheesy and playful on the surface, with an undercurrent of slightly uneasy tension growing toward the end."
+    ],
+    "japon": [
+      63,
+      "Late 1960s to early 1980s Japan modernising: gentle koto plucks blending into a smooth instrumental city-pop groove with electric piano and bass, elegant, optimistic, rising momentum, no vocals."
+    ],
+    "siberie": [
+      79,
+      "Cold War Siberia: icy wind textures, deep low strings and slow ominous brass, vast frozen taiga, tense secret deal atmosphere, then a slow sense of decline and erosion at the end."
+    ],
+    "envers": [
+      58,
+      "Dark, serious and respectful: low drones, distant war-like percussion, sparse melancholic piano, heavy tension, sober and grave, no melodrama."
+    ],
+    "machine": [
+      83,
+      "Modern laboratory and market collapse: pulsing electronic arpeggios and clean synth textures, futuristic and clinical, increasingly stressful and anxious, a sense of prices falling, ending suspended and uncertain."
+    ],
+    "devoile": [
+      68,
+      "Magic trick revealed, cinematic finale: the elegant music-box motif returns over warm piano and strings, reflective and wondrous, building to an emotional and slightly ironic grand ending, then a soft fade."
+    ]
   },
-  "sfx": {}
+  "sfx": {
+    "shimmer": [
+      1.5,
+      "magical sparkle shimmer, glittering chime, like a magic trick reveal"
+    ],
+    "diamond_ting": [
+      0.8,
+      "single delicate crystal glass ting, bright and clean"
+    ],
+    "pickaxe": [
+      2.0,
+      "pickaxes striking rocky earth in a mine, several hits"
+    ],
+    "pen_sign": [
+      1.5,
+      "fountain pen signing a cheque on paper, quick signature"
+    ],
+    "box_slide": [
+      1.0,
+      "small cardboard box sliding across a wooden table"
+    ],
+    "projector": [
+      5.0,
+      "old film projector running, soft mechanical clicking"
+    ],
+    "fire_ignite": [
+      1.6,
+      "small intense flame igniting with a whoosh"
+    ],
+    "lab_hum": [
+      5.0,
+      "clean laboratory machine humming, soft electrical whir"
+    ],
+    "price_drop": [
+      1.5,
+      "descending synth tone, falling pitch, sense of decline"
+    ],
+    "stamp_big": [
+      0.9,
+      "heavy rubber stamp hitting a document"
+    ],
+    "vault": [
+      2.5,
+      "heavy bank vault door closing with a deep metallic clang"
+    ],
+    "wind_ice": [
+      5.0,
+      "cold arctic wind blowing over frozen land"
+    ],
+    "magic_hit": [
+      1.5,
+      "theatrical magic reveal hit with cymbal swell and sparkle"
+    ]
+  }
 }

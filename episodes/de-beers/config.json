@@ -1,5 +1,27 @@
 {
   "title": "Comment une entreprise nous a convaincus que le diamant était éternel",
-  "subtitle_fixes": {},
-  "keep_repeats": []
+  "subtitle_fixes": {
+    "devient rouge.": "devient un trou.",
+    "Vander ferme": "vendent leur ferme",
+    "première allusion.": "première illusion.",
+    "minière anglo-américaine": "minière, Anglo American,",
+    "leur rareté": "la rareté",
+    "Edward J. Epstein,": "Edward Jay Epstein,",
+    "pays de Beers": "pays, De Beers",
+    "se finance": "se fiance",
+    "des mariés.": "des mariées.",
+    "des mariés": "des mariées",
+    "Le Tour": "Le tour",
+    "d'argile": "d'Argyle",
+    "vrai programmeur,": "vrai progrès,",
+    "de beers.": "De Beers.",
+    "sight holders": "sightholders",
+    "« L'éternité,": "L'éternité,",
+    "Alors, c'est la": "Alors, la",
+    "de près de 100 millions": "de plus de 100 millions"
+  },
+  "keep_repeats": [
+    "Un diamant est éternel",
+    "c'est du carbone"
+  ]
 }

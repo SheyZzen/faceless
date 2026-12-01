@@ -6,7 +6,7 @@ const M = (window.M = {});
 M.TAIL = 0;                                  // secondes ajoutées après la narration (écran de fin)
 M.C = { black: "#101010", white: "#F2F0EA", anth: "#292929", red: "#A52A2A", beige: "#C8B99D",
   grey: "#8C8981", dim: "#4A4844", line: "#2F2F2F", redHi: "#C2413A" };
-M.SFX = []; M.MUSIC = []; M.shots = [];
+M.SFX = []; M.MUSIC = []; M.MAUTO = []; M.shots = [];
 
 // ---------- maths & easing ---------------------------------------------------
 M.clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -72,6 +72,11 @@ M.cues = (sid) => (phrase, o) => M.cue(sid, phrase, o);
 /** Effet sonore à t (s). o.len : durée (boucle si le son est plus court), o.fo : fondu de sortie. */
 M.sfx = (name, t, db = 0, o = {}) => { M.SFX.push({ name, t: +t.toFixed(3), db, ...o }); };
 M.music = (track, t0, t1, db = 0, fi = 1.5, fo = 2) => M.MUSIC.push({ track, t0, t1, db, fi, fo });
+// Mise en scène de la musique (appliquée par mix.py, en plus du lit atténué par phrase) :
+//  M.musicCut(t0, t1)  → la musique s'arrête net à t0 (blanc dramatique) et revient à t1 (fondu fi) ;
+//  M.musicLift(t0, t1, dB) → la musique monte de dB entre t0 et t1 (montée de tension, culmination).
+M.musicCut = (t0, t1, o = {}) => M.MAUTO.push({ kind: "cut", t0: +t0.toFixed(3), t1: +t1.toFixed(3), fo: o.fo ?? 0.12, fi: o.fi ?? 0.35 });
+M.musicLift = (t0, t1, db = 3, o = {}) => M.MAUTO.push({ kind: "lift", t0: +t0.toFixed(3), t1: +t1.toFixed(3), db, fi: o.fi ?? 1.5, fo: o.fo ?? 0.8 });
 
 // ---------- plans --------------------------------------------------------------
 /** shot({t0, draw(ctx, t, s), tin:{type, dur, ...}}) — t1 = début du plan suivant */

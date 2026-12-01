@@ -94,6 +94,25 @@ def cap_under(bus: np.ndarray, voice: np.ndarray, env: np.ndarray, margin_db: fl
     return bus * full[:, None]
 
 
+def automation(events: list, N: int) -> np.ndarray:
+    """Courbe de gain de la musique : « cut » = silence entre t0 et t1 (sortie fo, retour fi),
+    « lift » = +db entre t0 et t1 (montée fi, descente fo). Pas de 10 ms puis ré-échantillonnage."""
+    hop = SR // 100
+    k = N // hop + 1
+    tt = np.arange(k) / 100
+    g = np.ones(k, np.float32)
+    for e in events:
+        t0, t1 = e["t0"], e["t1"]
+        if e["kind"] == "cut":
+            down = np.clip((tt - t0) / max(e["fo"], 0.01), 0, 1)
+            up = np.clip((tt - t1) / max(e["fi"], 0.01), 0, 1)
+            g *= 1 - down * (1 - up)
+        elif e["kind"] == "lift":
+            a = np.clip((tt - t0) / max(e["fi"], 0.01), 0, 1) * np.clip((t1 + e["fo"] - tt) / max(e["fo"], 0.01), 0, 1)
+            g *= 1 + (db(e["db"]) - 1) * a
+    return np.interp(np.arange(N) / SR, tt, g).astype(np.float32)
+
+
 def main() -> None:
     slug = sys.argv[1]
     b = ROOT / "episodes" / slug / "motion" / "build"
@@ -139,6 +158,7 @@ def main() -> None:
     music_db = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--music-db=")), -17.5))
     duck = float(next((x.split("=")[1] for x in sys.argv if x.startswith("--duck=")), 0.55))
     music *= db(music_db) * (1 - duck * phrase)           # lit musical, atténué par phrase (pas de pompage)
+    music *= automation(ev.get("mauto", []), N)[:, None]  # mise en scène : coupures dramatiques et montées
     sfx *= db(-13) * (1 - 0.7 * env)                     # bruitages discrets, atténués sous la voix
     # écran de fin (plus de voix) : la musique remonte au niveau de la narration
     e0 = int((ev["end"] + 0.3) * SR)
