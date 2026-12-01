@@ -60,8 +60,8 @@
       const x = cx + (i + (j % 2 ? 0.5 : 0)) * step, y = cy + j * step * 0.86;
       if (Math.hypot(x - cx, y - cy) < R) pts.push([x, y]);
     }
-    const rot = (o.spin ?? 0.05) * t;
-    const P = pts.map(([x, y]) => { const dx = x - cx, dy = y - cy; return [cx + dx * Math.cos(rot) - dy * Math.sin(rot) * 0.4, cy + dy * Math.cos(rot * 0.7) + dx * Math.sin(rot) * 0.15]; });
+    const ang = 0.5 * Math.sin(t * (o.spin ?? 0.15)), k = Math.cos(ang);
+    const P = pts.map(([x, y]) => [cx + (x - cx) * k, y + (x - cx) * Math.sin(ang) * 0.12]);
     ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = o.col || "rgba(200,185,157,.35)"; ctx.lineWidth = 1.4;
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
@@ -149,7 +149,7 @@
     ctx.strokeStyle = C.beige; ctx.lineWidth = 2; ctx.strokeRect(-160, -40, 320, 120);
     const r = M.rng(o.seed || 7);
     for (let i = 0; i < 26 * open; i++) M.gem(ctx, -130 + r() * 260, -10 + r() * 70, 7 + r() * 7, { col: M.ICE, a: 0.85, w: 1.2 });
-    ctx.save(); ctx.translate(-160, -40); ctx.rotate(-1.9 * open); ctx.fillStyle = "#332e29"; ctx.fillRect(0, -16, 320, 16); ctx.strokeRect(0, -16, 320, 16); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= 1 - open; ctx.fillStyle = "#332e29"; ctx.fillRect(-170, -56, 340, 20); ctx.strokeRect(-170, -56, 340, 20); ctx.restore();
     M.txt(ctx, o.label || "", 0, 115, { size: 20, w: 700, fam: "t", ls: 5, al: "center", col: C.beige });
     ctx.restore();
   };

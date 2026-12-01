@@ -36,7 +36,7 @@ def main() -> None:
         sid = sc["id"]
         mp3 = ep / "audio" / f"{sid}.mp3"
         meta = json.loads((ep / "audio" / f"{sid}.json").read_text())
-        frames = round((probe_duration(mp3) + cfg["scene_pad_s"]) * FPS)
+        frames = round((probe_duration(mp3) + cfg["scene_pad_s"] + (cfg.get("pad_after") or {}).get(sid, 0)) * FPS)
         dur = frames / FPS
         words = meta.get("words") or words_from_alignment(meta["alignment"])
         words = apply_fixes([dict(w) for w in words], cfg.get("subtitle_fixes") or {})

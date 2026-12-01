@@ -23,5 +23,8 @@
   "keep_repeats": [
     "Un diamant est éternel",
     "c'est du carbone"
-  ]
+  ],
+  "pad_after": {
+    "01": 4.2
+  }
 }
