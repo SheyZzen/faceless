@@ -10,10 +10,14 @@
 // Le son est découpé dans le mixage final de la vidéo longue (build/mix.wav) : lancer mix.py avant.
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
+// processus de rendu en parallèle : la moitié des threads (Chromium + x264 par processus), au moins 4
+//   (session cloud 4 cœurs → 4 ; Ryzen 9 9950X3D, 32 threads → 16). Forçable : --workers N ou FACELESS_WORKERS=N
+const defaultWorkers = () => +process.env.FACELESS_WORKERS || Math.max(4, Math.floor(os.availableParallelism() / 2));
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -104,7 +108,7 @@ async function renderShort(browser, def) {
     return null;
   }
 
-  const workers = +opt("workers", 4);
+  const workers = +opt("workers", defaultWorkers());
   const pages = [first];
   for (let w = 1; w < workers; w++) pages.push(await openPage(browser, html, def));
   const chunk = Math.ceil(total / workers);

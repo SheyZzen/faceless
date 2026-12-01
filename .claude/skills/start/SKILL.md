@@ -6,7 +6,13 @@ argument-hint: video "Nom du sujet de la vidéo"
 
 # /start video "<sujet>" — épisode guidé de A à Z
 
-Arguments reçus : `$ARGUMENTS` (forme attendue : `video "Sujet"` ; si le sujet manque, le demander).
+Arguments reçus : `$ARGUMENTS` (forme attendue : `video "Sujet"`, éventuellement suivie de
+`episodes/<slug>` quand l'épisode a été créé depuis le Studio ; si le sujet manque, le demander).
+
+**Session cloud ou locale ?** Cloud si `/root/.ccr/README.md` existe ; sinon la session tourne sur
+l'ordinateur de l'utilisateur (Windows + WSL2, voir `docs/installation-windows.md`). Les différences
+sont signalées « En local » ci-dessous. Le Studio (`node studio/server.mjs`, tableau de bord dans le
+navigateur) lit les mêmes fichiers : l'utilisateur peut y suivre l'avancement et lancer contrôle et rendu.
 
 Tu pilotes **toute** la production d'un épisode dans cette session, en posant des questions à
 l'utilisateur aux moments où sa décision compte (outil AskUserQuestion, 1 à 4 questions par appel,
@@ -24,13 +30,18 @@ Tiens une liste de tâches (TaskCreate) avec les 8 étapes ci-dessous et mets-la
 
 ## Étape 0 — Préparer la session (sans question)
 1. `bash tools/setup.sh` (polices, cartes, dépendances ; idempotent).
-2. Créer le slug (minuscules, tirets, sans accents : « Red Bull » → `red-bull`) et la branche :
+2. Créer le slug (minuscules, tirets, sans accents : « Red Bull » → `red-bull`), ou reprendre celui
+   donné en argument (`episodes/<slug>`), et la branche :
    `git checkout -b episode-<slug>` à partir de `main` à jour. Ne jamais commiter sur `main`.
 3. Vérifier la clé ElevenLabs : `GET https://api.elevenlabs.io/v1/user/subscription` (en-tête
    `xi-api-key` avec une valeur factice : le proxy injecte la vraie). Si 401 : demander la clé avec
    l'outil de credential (hôte `api.elevenlabs.io`, en-tête `xi-api-key`, sans préfixe), jamais dans le chat.
+   En local : pas de proxy ; la clé est lue dans `.env` (`ELEVENLABS_API_KEY=…`, fichier hors git) par
+   `tools/common.py`. Si elle manque, demander à l'utilisateur de l'ajouter lui-même dans `.env`
+   (jamais dans le chat), puis refaire le test avec cette clé.
    Noter le quota de caractères restant (musiques + bruitages + transcription).
-4. Si `episodes/<slug>` existe déjà : c'est une reprise. Lire `episodes/<slug>/` (script, notes, état
+4. Si `episodes/<slug>` existe déjà (épisode commencé, ou créé depuis le Studio avec seulement les
+   modèles) : c'est une reprise. Lire `episodes/<slug>/` (script, notes, état
    des fichiers) et reprendre à l'étape où le travail s'est arrêté, en le disant à l'utilisateur.
 
 ## Étape 1 — Cadrer l'épisode (questions)
@@ -61,6 +72,9 @@ Donner ces consignes en une liste courte :
 - en cas d'erreur : pause, puis reprendre **la phrase entière** (les reprises sont coupées automatiquement) ;
 - **désactiver la réduction de bruit du téléphone** (iPhone, Dictaphone : « Améliorer l'enregistrement »).
 Puis attendre les fichiers. Ils arrivent dans `/root/.claude/uploads/<session>/…-NN.mp4`.
+En local : l'utilisateur les dépose directement dans `episodes/<slug>/recordings/` (bouton « Ouvrir le
+dossier recordings » du Studio, ou `\\wsl.localhost\Ubuntu\home\<utilisateur>\faceless\episodes\<slug>\recordings`
+dans l'Explorateur Windows).
 
 ## Étape 4 — Importer la voix et tout vérifier sur la narration
 1. Extraire l'audio sans perte vers `episodes/<slug>/recordings/NN.m4a` (`ffmpeg -vn -c:a copy`).
@@ -110,7 +124,7 @@ Puis attendre les fichiers. Ils arrivent dans `/root/.claude/uploads/<session>/�
 5. `python motion/preflight.py <slug> --valider`.
 
 ## Étape 7 — Rendu unique et livraison
-1. `node motion/render.mjs <slug> --workers 4` en arrière-plan (supprimer avant une ancienne
+1. `node motion/render.mjs <slug>` en arrière-plan (nombre de processus réglé selon le processeur) (supprimer avant une ancienne
    `build/video.mp4`). Attendre la notification de fin.
 2. `python motion/deliver.py <slug>` : vérifie le nombre d'images, mixe, compresse avec une **taille
    garantie ≤ 400 Mio** (limite d'envoi), produit `sous-titres.srt`, `chapitres.txt`, la piste audio et
@@ -118,11 +132,13 @@ Puis attendre les fichiers. Ils arrivent dans `/root/.claude/uploads/<session>/�
 3. Contrôle rapide du fichier final : une image au milieu de 6 transitions, niveau sonore par partie
    (`ebur128`), et les Shorts (2 images chacun : titre lisible, sous-titres dans le cadre).
 4. Envoyer à l'utilisateur (SendUserFile, `display: attach`) : vidéo, `sous-titres.srt`, les 3 Shorts.
+   En local : rien à envoyer, les fichiers sont déjà sur son disque ; donner le chemin du dossier `out/`
+   (visible dans le Studio, étape Livraison).
    Vérifier dans la réponse de l'outil que chaque fichier est bien parti.
 5. Commit + push de la branche `episode-<slug>` (les médias restent hors git).
 
 ## Étape 8 — Message final
 Court et structuré : fichiers (taille, durée), ambiance choisie par partie, ce qui a été vérifié et
 comment, limites honnêtes (« je ne peux pas écouter : ce sont des mesures »), faits signalés, chapitres
-YouTube (`out/chapitres.txt`), rappel de télécharger les fichiers (la session cloud est temporaire),
+YouTube (`out/chapitres.txt`), rappel de télécharger les fichiers (session cloud seulement : elle est temporaire),
 puis une question : publier tel quel, ou une retouche ?

@@ -1,14 +1,18 @@
 // Rendu image par image dans Chromium (Playwright) → ffmpeg.
-//   node motion/render.mjs zara                      vidéo complète (4 processus)
+//   node motion/render.mjs zara                      vidéo complète (processus parallèles : auto, ou --workers N)
 //   node motion/render.mjs zara --from 0 --to 20     extrait
 //   node motion/render.mjs zara --stills 3.5,12,40   images fixes PNG (contrôle)
 //   node motion/render.mjs zara --check              vérifie les repères et exporte l'audio
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
+// processus de rendu en parallèle : la moitié des threads (Chromium + x264 par processus), au moins 4
+//   (session cloud 4 cœurs → 4 ; Ryzen 9 9950X3D, 32 threads → 16). Forçable : --workers N ou FACELESS_WORKERS=N
+const defaultWorkers = () => +process.env.FACELESS_WORKERS || Math.max(4, Math.floor(os.availableParallelism() / 2));
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -121,11 +125,12 @@ if (!opt("from") && !opt("to") && !flag("force")) {
   }
 }
 const from = Math.round(+opt("from", 0) * fps), to = Math.min(total, Math.round(+opt("to", 1e9) * fps));
-const workers = +opt("workers", 4);
+const workers = +opt("workers", defaultWorkers());
 const out = opt("out", path.join(build, from === 0 && to === total ? "video.mp4" : `extrait_${from / fps}-${to / fps}.mp4`));
 const crf = opt("crf", "16");
 const chunk = Math.ceil((to - from) / workers);
 const t0 = Date.now();
+console.log(`rendu : ${workers} processus en parallèle (${os.availableParallelism()} threads disponibles)`);
 let done = 0;
 
 async function work(w, page, errors) {

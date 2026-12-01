@@ -5,6 +5,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 
 ## Pour l'utilisateur
 - Une nouvelle vidéo = une nouvelle session, puis : `/start video "Nom du sujet"`.
+- Travail possible en local sous Windows (WSL2) : `docs/installation-windows.md`. Tableau de bord :
+  `node studio/server.mjs` → http://localhost:4321.
 - Parler en **français**, **vouvoyer**, messages courts et concrets.
 
 ## Règles permanentes
@@ -18,14 +20,16 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
   aucune fausse archive, aucun faux portrait, aucun logo reproduit.
 - Branche `episode-<slug>` par épisode, jamais de commit direct sur `main`.
 - Clé ElevenLabs : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ;
-  ne jamais la demander dans le chat (outil de credential).
-- Les médias (enregistrements, audio, rendus) sont hors git : rappeler à l'utilisateur de télécharger
-  les fichiers livrés, la session cloud est temporaire.
+  ne jamais la demander dans le chat (outil de credential). En local : fichier `.env` (hors git).
+- Les médias (enregistrements, audio, rendus) sont hors git : en session cloud, rappeler à l'utilisateur
+  de télécharger les fichiers livrés (session temporaire) ; en local ils restent dans `episodes/<slug>/`.
 
 ## Carte du dépôt
 - `tools/` : `setup.sh` (préparer la session), `new_episode.py`, `import_voice.py` (voix), `common.py`
 - `motion/` : moteur (`engine.js`, `map.js`, `kit.js`), `render.mjs`, `preflight.py`, `deliver.py`,
   `mix.py`, `gen_audio.py`, `shorts.mjs`, `cuecheck.mjs`, `build_timeline.py`
 - `templates/` : modèles copiés dans chaque nouvel épisode
+- `studio/` : tableau de bord local (`server.mjs` + `public/`) : suivi des étapes, contrôle, rendu, livraison
+- `docs/installation-windows.md` : installation locale (WSL2) et rendu sur le processeur de l'utilisateur
 - `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
 - `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)

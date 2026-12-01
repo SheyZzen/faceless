@@ -24,6 +24,17 @@ chiffres, infographies), une musique et des bruitages par partie, puis une vidé
 
 Pour reprendre un épisode commencé : nouvelle session, puis `/start video "même sujet"`.
 
+## Travailler en local (Windows) et Studio
+
+Tout peut tourner sur votre ordinateur, avec un rendu bien plus rapide (tous les cœurs du processeur) :
+guide pas à pas dans [`docs/installation-windows.md`](docs/installation-windows.md).
+
+Le **Studio** est un tableau de bord dans le navigateur : épisodes, avancement par étape, script et
+recherche, planches du contrôle, boutons Contrôle / Valider / Rendu / Livraison avec la progression en direct.
+```bash
+node studio/server.mjs --open      # → http://localhost:4321
+```
+
 ## Conseils d'enregistrement
 - Même pièce (petite, meublée), même distance du micro (20-30 cm), mode avion.
 - **Désactivez la réduction de bruit** du téléphone (iPhone, Dictaphone : « Améliorer l'enregistrement »).
@@ -36,6 +47,8 @@ Pour reprendre un épisode commencé : nouvelle session, puis `/start video "mê
 .claude/skills/start/              commande /start (le déroulé guidé)
 .claude/skills/video-documentaire/ méthode technique détaillée
 CLAUDE.md                          règles permanentes, lues à chaque session
+studio/     tableau de bord local (server.mjs + public/)
+docs/       installation-windows.md (WSL2, rendu local)
 tools/      setup.sh · new_episode.py · import_voice.py · common.py · assemble.py (fonctions de sous-titres)
 motion/     engine.js · map.js · kit.js       moteur de motion design
             render.mjs                         rendu (bloqué tant que le contrôle n'est pas validé)
@@ -51,6 +64,6 @@ Commandes utiles (Claude les lance pour vous) :
 ```bash
 bash tools/setup.sh
 python motion/preflight.py <slug>            # puis --valider
-node motion/render.mjs <slug> --workers 4
+node motion/render.mjs <slug>                # processus parallèles : auto selon le processeur
 python motion/deliver.py <slug>
 ```

@@ -166,7 +166,7 @@ python motion/gen_audio.py <slug>          # en arrière-plan, ~10 min ; 2 requ�
 python motion/preflight.py <slug>            # repères, dessin complet, audio, Shorts, textes, planches
 # → regarder TOUTES les planches build/preflight/planche_*.png et lire textes.txt, corriger, relancer
 python motion/preflight.py <slug> --valider  # autorise le rendu pour ces fichiers exacts
-node motion/render.mjs <slug> --workers 4    # → motion/build/video.mp4 (en arrière-plan)
+node motion/render.mjs <slug>    # → motion/build/video.mp4 (en arrière-plan ; processus parallèles : auto)
 ```
 `render.mjs` refuse le rendu complet si un fichier (scènes, moteur, timeline, audio.json, config) a changé
 depuis la validation. Les Shorts (étape 12) et `shorts.json` doivent être prêts AVANT : preflight les vérifie.

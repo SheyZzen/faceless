@@ -89,7 +89,7 @@ def main() -> None:
         if st["hash"] != inputs_hash(ep):
             fail("des fichiers ont changé depuis le dernier contrôle : relancez-le")
         stamp.write_text(json.dumps(st, indent=1))
-        ok("validation enregistrée : le rendu complet est autorisé (node motion/render.mjs " + slug + " --workers 4)")
+        ok("validation enregistrée : le rendu complet est autorisé (node motion/render.mjs " + slug + ")")
         return
 
     step = float(next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--pas"), 2.5))
