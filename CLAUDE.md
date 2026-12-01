@@ -5,8 +5,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 
 ## Pour l'utilisateur
 - Une nouvelle vidéo = une nouvelle session, puis : `/start video "Nom du sujet"`.
-- Travail possible en local sous Windows (WSL2) : `docs/installation-windows.md`. Tableau de bord :
-  `node studio/server.mjs` → http://localhost:4321.
+- Travail possible en local, directement sous Windows : `docs/installation-windows.md` (`Installer.cmd`).
+  Tableau de bord : `Studio.cmd` (ou `node studio/server.mjs`) → http://localhost:4321.
 - Parler en **français**, **vouvoyer**, messages courts et concrets.
 
 ## Règles permanentes
@@ -30,6 +30,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
   `mix.py`, `gen_audio.py`, `shorts.mjs`, `cuecheck.mjs`, `build_timeline.py`
 - `templates/` : modèles copiés dans chaque nouvel épisode
 - `studio/` : tableau de bord local (`server.mjs` + `public/`) : suivi des étapes, contrôle, rendu, livraison
-- `docs/installation-windows.md` : installation locale (WSL2) et rendu sur le processeur de l'utilisateur
+- `docs/installation-windows.md` : installation sur PC Windows et rendu sur le processeur de l'utilisateur
+- `Installer.cmd` (→ `tools/setup.ps1`), `Studio.cmd`, `Claude.cmd` : lanceurs Windows
+- `assets/fonts/inter/` : polices Inter / Inter Display (OFL) utilisées par tous les rendus
 - `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
 - `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)

@@ -192,7 +192,7 @@ async function pageSystem() {
       <div class="kpi"><small>Threads</small><b>${s.threads}</b></div>
       <div class="kpi"><small>Processus de rendu (auto)</small><b>${s.workers}</b></div>
       <div class="kpi"><small>Mémoire</small><b>${gb(s.ram)}</b></div>
-      <div class="kpi"><small>Système</small><b>${s.wsl ? "Windows · WSL2" : "Linux"}</b></div>
+      <div class="kpi"><small>Système</small><b>${s.win ? "Windows" : "Linux"}</b></div>
     </div>
     <div class="card"><h3 style="margin-bottom:14px">Vérifications</h3><div class="checks">
       ${s.checks.map((c) => `<div><span class="${c.ok ? "y" : ""}" style="${c.ok ? "" : "color:var(--bad);font-weight:700"}">${c.ok ? "✓" : "✗"}</span>${esc(c.name)}${c.ok ? "" : `<code>${esc(c.hint)}</code>`}</div>`).join("")}
@@ -333,7 +333,9 @@ function sidePanel() {
   return `
     <div class="card"><div class="head" style="margin-bottom:10px"><div class="ico">✦</div><div><h3>Claude Code</h3><p>Pour avancer ou reprendre cet épisode</p></div></div>
       <div class="copy"><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}">Copier</button></div>
-      <p class="meta" style="margin:10px 0 0">Ouvrez Claude Code dans le dossier du dépôt (Ubuntu : <code>cd ~/faceless && claude</code>), collez la commande : Claude reprend là où l'épisode s'est arrêté.</p></div>
+      ${SYS?.win ? `<div class="actions"><button class="btn primary" id="claude">✦ Ouvrir Claude Code</button></div>
+        <p class="meta" style="margin:6px 0 0">Copiez la commande, ouvrez Claude Code puis collez-la (clic droit) : Claude reprend là où l'épisode s'est arrêté.</p>`
+      : `<p class="meta" style="margin:10px 0 0">Lancez <code>claude</code> dans le dossier du dépôt et collez la commande : Claude reprend là où l'épisode s'est arrêté.</p>`}</div>
     <div class="card"><h3 style="margin-bottom:6px">Ressources du projet</h3><div class="res">
       ${res.map(([i, l, k, c]) => `<a href="#/ep/${encodeURIComponent(EP.slug)}/${k}">${i} ${l}<span class="c">${c ?? ""} ›</span></a>`).join("")}
       <button data-open="">📁 Dossier de l'épisode<span class="c">›</span></button></div></div>`;
@@ -372,6 +374,7 @@ function bindEpisode() {
   app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast("Commande copiée"); } catch { toast("Copie impossible : sélectionnez le texte", true); }
   }));
+  $("#claude")?.addEventListener("click", () => api("/api/claude", { method: "POST" }).then(() => toast("Claude Code s'ouvre dans une nouvelle fenêtre"), (e) => toast(e.message, true)));
   $("#textes")?.addEventListener("click", () => loadDoc("motion/build/preflight/textes.txt"));
   $("#pub")?.addEventListener("click", async () => {
     await api(`/api/episodes/${encodeURIComponent(EP.slug)}/studio`, { method: "PUT", body: { published: !EP.published, youtube: $("#yt").value } })

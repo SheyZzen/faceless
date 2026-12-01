@@ -35,7 +35,7 @@ def main() -> None:
     for sc in scenes:
         sid = sc["id"]
         mp3 = ep / "audio" / f"{sid}.mp3"
-        meta = json.loads((ep / "audio" / f"{sid}.json").read_text())
+        meta = json.loads((ep / "audio" / f"{sid}.json").read_text(encoding="utf-8"))
         frames = round((probe_duration(mp3) + cfg["scene_pad_s"]) * FPS)
         dur = frames / FPS
         words = meta.get("words") or words_from_alignment(meta["alignment"])
@@ -52,7 +52,7 @@ def main() -> None:
         t += dur
 
     lst = out / "voice.txt"
-    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    lst.write_text("".join(f"file '{Path(p).as_posix()}'\n" for p in parts), encoding="utf-8")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out / "voice.wav"])
     for p in parts:
         p.unlink()

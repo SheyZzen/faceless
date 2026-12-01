@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 // processus de rendu en parallèle : la moitié des threads (Chromium + x264 par processus), au moins 4
@@ -21,6 +21,8 @@ const defaultWorkers = () => +process.env.FACELESS_WORKERS || Math.max(4, Math.f
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
+const FONT_DIR = path.join(root, "assets", "fonts", "inter");   // polices du dépôt : rendu identique cloud / Windows / Linux
+const furl = (p) => pathToFileURL(p).href;                          // file:///C:/… sous Windows, file:///home/… sous Linux
 const args = process.argv.slice(2);
 const slug = args[0];
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -36,8 +38,8 @@ const fps = TL.fps;
 
 const FONTS = [[300, "Light"], [400, "Regular"], [500, "Medium"], [600, "SemiBold"], [700, "Bold"], [800, "ExtraBold"], [900, "Black"]];
 const ff = (fam, file) => FONTS.map(([w, n]) =>
-  `@font-face{font-family:${fam};font-weight:${w};src:url("file:///usr/share/fonts/opentype/inter/${file}-${n}.otf")}`).join("\n");
-const js = (f) => `<script src="file://${f}"></script>`;
+  `@font-face{font-family:${fam};font-weight:${w};src:url("${furl(path.join(FONT_DIR, `${file}-${n}.otf`))}")}`).join("\n");
+const js = (f) => `<script src="${furl(f)}"></script>`;
 
 function pageHtml(def) {
   const scenes = def.native
@@ -68,7 +70,7 @@ async function openPage(browser, html, def) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  await page.goto("file://" + html);
+  await page.goto(furl(html));
   if (errors.length) throw new Error("erreur dans la page :\n" + errors.join("\n"));
   const res = await page.evaluate(async (def) => {
     const need = [];
@@ -131,7 +133,7 @@ async function renderShort(browser, def) {
   for (const p of pages.slice(1)) await p.page.close();
   await first.page.close();
   const list = path.join(build, `short_${def.id}.txt`);
-  fs.writeFileSync(list, segFiles.filter(Boolean).map((s) => `file '${s}'`).join("\n"));
+  fs.writeFileSync(list, segFiles.filter(Boolean).map((s) => `file '${s.replace(/\\/g, "/")}'`).join("\n"));
   const video = path.join(build, `short_${def.id}_video.mp4`);
   spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", video], { stdio: "inherit" });
   segFiles.filter(Boolean).forEach((s) => fs.unlinkSync(s)); fs.unlinkSync(list);

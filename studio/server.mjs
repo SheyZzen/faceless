@@ -1,6 +1,7 @@
 // Studio : tableau de bord local de la chaîne (suivi des épisodes + lancement des commandes du dépôt).
 //   node studio/server.mjs            → http://localhost:4321
-//   node studio/server.mjs --open     ouvre aussi le navigateur (Windows via WSL, Linux, macOS)
+//   node studio/server.mjs --open     ouvre aussi le navigateur
+//   Sous Windows : double-cliquer sur Studio.cmd (ou le raccourci « Studio vidéos » du bureau).
 //   PORT=5000 node studio/server.mjs
 // Aucune dépendance. Écoute uniquement sur 127.0.0.1. Seules les commandes listées dans ACTIONS peuvent être lancées.
 import fs from "node:fs";
@@ -15,8 +16,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const EPISODES = path.join(root, "episodes");
 const PORT = +process.env.PORT || 4321;
-const PY = process.env.PYTHON || "python3";
-const IS_WSL = /microsoft/i.test(os.release());
+const WIN = process.platform === "win32";
+const PY = process.env.PYTHON || (WIN ? "python" : "python3");
+const SETUP_HINT = WIN ? "double-cliquer sur Installer.cmd" : "bash tools/setup.sh";
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const workersAuto = () => +process.env.FACELESS_WORKERS || Math.max(4, Math.floor(os.availableParallelism() / 2));
 
@@ -118,8 +120,8 @@ function episodeState(slug) {
 
   const doneN = S.filter((s) => s.done).length;
   const current = S.find((s) => !s.done)?.key || "publication";
-  const thumb = ["miniature.png", "miniature.jpg"].map((f) => path.join("out", f)).find((f) => exists(path.join(ep, f)))
-    || (planches.length ? path.join("motion", "build", "preflight", planches[0]) : null);
+  const thumb = ["miniature.png", "miniature.jpg"].map((f) => `out/${f}`).find((f) => exists(path.join(ep, f)))
+    || (planches.length ? `motion/build/preflight/${planches[0]}` : null);
   return {
     slug, title: cfg.title || slug, steps: S, current, progress: Math.round((doneN / S.length) * 100),
     modified: latestMtime(ep), duration: tl?.duration || etat?.total_s || (words ? (words / 150) * 60 : 0), estimated: !tl && !etat,
@@ -136,7 +138,8 @@ const listEpisodes = () => ls(EPISODES).filter((s) => SLUG_RE.test(s) && exists(
 
 // ───────────────────────── commandes autorisées ─────────────────────────
 const ACTIONS = {
-  setup:       { label: "Préparer l'environnement", global: true, cmd: () => ["bash", ["tools/setup.sh"]] },
+  setup:       { label: "Préparer l'environnement", global: true,
+    cmd: () => (WIN ? ["powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools\\setup.ps1", "-Auto"]] : ["bash", ["tools/setup.sh"]]) },
   timeline:    { label: "Construire la timeline", cmd: (s) => [PY, ["motion/build_timeline.py", s]] },
   gen_audio:   { label: "Générer musiques et bruitages (ElevenLabs)", cmd: (s) => [PY, ["motion/gen_audio.py", s]] },
   cuecheck:    { label: "Vérifier les repères", cmd: (s) => ["node", ["motion/cuecheck.mjs", s]] },
@@ -162,8 +165,9 @@ function startJob(action, slug, opts = {}) {
   const id = String(++jobSeq);
   const job = { id, action, label: A.label, slug: A.global ? null : slug, cmd: [bin, ...args].join(" "), status: "en cours",
     code: null, start: Date.now(), end: null, lines: [], progress: null, listeners: new Set() };
-  // groupe de processus à part : « Arrêter » coupe aussi les sous-processus (Chromium, ffmpeg, node lancé par Python)
-  const proc = spawn(bin, args, { cwd: root, detached: true, env: { ...process.env, PYTHONUNBUFFERED: "1", FORCE_COLOR: "0" } });
+  // Linux : groupe de processus à part pour que « Arrêter » coupe aussi Chromium, ffmpeg… (Windows : taskkill /T)
+  const proc = spawn(bin, args, { cwd: root, detached: !WIN, windowsHide: true,
+    env: { ...process.env, PYTHONUNBUFFERED: "1", PYTHONUTF8: "1", FORCE_COLOR: "0" } });
   job.proc = proc;
   const push = (chunk) => {
     for (const line of chunk.toString().split(/\r?\n|\r/)) {
@@ -193,26 +197,30 @@ const jobView = (j) => ({ id: j.id, action: j.action, label: j.label, slug: j.sl
   start: j.start, end: j.end, progress: j.progress });
 
 // ───────────────────────── système ─────────────────────────
-function which(bin) { return spawnSync("bash", ["-lc", `command -v ${bin}`], { encoding: "utf8" }).status === 0; }
+function which(bin) {
+  return WIN ? spawnSync("where", [bin], { encoding: "utf8", windowsHide: true }).status === 0
+    : spawnSync("bash", ["-lc", `command -v ${bin}`], { encoding: "utf8" }).status === 0;
+}
 function systemInfo() {
   const pyMods = spawnSync(PY, ["-c", "import numpy, requests, PIL, scipy, soundfile"], { encoding: "utf8" }).status === 0;
   const pw = spawnSync("node", ["-e", "require('playwright')"], { cwd: path.join(root, "motion"), encoding: "utf8" }).status === 0;
   const env = read(path.join(root, ".env"));
   const key = !!process.env.ELEVENLABS_API_KEY || /^ELEVENLABS_API_KEY=.+/m.test(env) || exists("/root/.ccr/README.md");
   const checks = [
-    { name: "ffmpeg", ok: which("ffmpeg"), hint: "bash tools/setup.sh" },
-    { name: "Python + modules", ok: pyMods, hint: "bash tools/setup.sh" },
-    { name: "Polices Inter", ok: exists("/usr/share/fonts/opentype/inter"), hint: "bash tools/setup.sh" },
-    { name: "Cartes et pictogrammes", ok: exists(path.join(root, "motion", "build", "static.js")), hint: "bash tools/setup.sh" },
-    { name: "Playwright + Chromium", ok: pw, hint: "bash tools/setup.sh" },
-    { name: "Clé ElevenLabs (.env)", ok: key, hint: "ajouter ELEVENLABS_API_KEY=… dans le fichier .env à la racine du dépôt" },
-    { name: "Claude Code", ok: which("claude"), hint: "curl -fsSL https://claude.ai/install.sh | bash" },
+    { name: "ffmpeg", ok: which("ffmpeg"), hint: SETUP_HINT },
+    { name: "Python + modules", ok: pyMods, hint: SETUP_HINT },
+    { name: "Polices Inter (dans le dépôt)", ok: exists(path.join(root, "assets", "fonts", "inter", "Inter-Bold.otf")), hint: "git pull" },
+    { name: "Cartes et pictogrammes", ok: exists(path.join(root, "motion", "build", "static.js")), hint: SETUP_HINT },
+    { name: "Playwright + Chromium", ok: pw, hint: SETUP_HINT },
+    { name: "Clé ElevenLabs (.env)", ok: key, hint: WIN ? "relancer Installer.cmd et saisir la clé" : "ajouter ELEVENLABS_API_KEY=… dans .env" },
+    { name: "Claude Code", ok: which("claude"), hint: SETUP_HINT },
   ];
-  if (IS_WSL) checks.push({ name: "Dépôt dans le disque Linux (rapide)", ok: !root.startsWith("/mnt/"), hint: "cloner le dépôt dans ~/faceless, pas dans /mnt/c" });
+  if (WIN) checks.push({ name: "Python en UTF-8 (accents)", ok: process.env.PYTHONUTF8 === "1", hint: SETUP_HINT + ", puis relancer le Studio" });
+  if (WIN) checks.push({ name: "Dossier hors OneDrive", ok: !/onedrive/i.test(root), hint: "déplacer le dépôt dans C:\\Users\\<vous>\\faceless" });
   let disk = null;
   try { const s = fs.statfsSync(root); disk = { free: s.bavail * s.bsize, total: s.blocks * s.bsize }; } catch { /* ignoré */ }
   return { cpu: os.cpus()[0]?.model?.trim() || "?", threads: os.availableParallelism(), workers: workersAuto(),
-    ram: os.totalmem(), wsl: IS_WSL, root, disk, checks, branch: spawnSync("git", ["branch", "--show-current"], { cwd: root, encoding: "utf8" }).stdout.trim() };
+    ram: os.totalmem(), win: WIN, root, disk, checks, branch: spawnSync("git", ["branch", "--show-current"], { cwd: root, encoding: "utf8" }).stdout.trim() };
 }
 async function dirSize(d) {
   let n = 0;
@@ -224,9 +232,8 @@ async function dirSize(d) {
 }
 
 function openInOS(p) {
-  if (IS_WSL) {
-    const win = spawnSync("wslpath", ["-w", p], { encoding: "utf8" }).stdout.trim();
-    spawn("explorer.exe", [win], { detached: true, stdio: "ignore" }).unref();
+  if (WIN) {
+    spawn("explorer.exe", [p], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
   } else {
     spawn(process.platform === "darwin" ? "open" : "xdg-open", [p], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
   }
@@ -363,6 +370,12 @@ const server = http.createServer(async (req, res) => {
       fs.writeFileSync(p, JSON.stringify(cur, null, 1) + "\n");
       return send(res, 200, cur);
     }
+    if (a === "claude" && M === "POST") {
+      if (!WIN) throw httpErr(400, "disponible sous Windows : ailleurs, lancez « claude » dans le dossier du dépôt");
+      if (!which("claude")) throw httpErr(400, "Claude Code n'est pas installé : double-cliquez sur Installer.cmd");
+      spawn("cmd.exe", ["/c", "start", "Claude", path.join(root, "Claude.cmd")], { cwd: root, detached: true, stdio: "ignore" }).on("error", () => {}).unref();
+      return send(res, 200, { ok: true });
+    }
     if (a === "episodes" && slug && b === "open" && M === "POST") {
       const { path: rel } = await readBody(req);
       const p = safeEpPath(slug, rel || "");
@@ -381,11 +394,14 @@ server.listen(PORT, "127.0.0.1", () => {
   const u = `http://localhost:${PORT}`;
   console.log(`Studio prêt : ${u}   (Ctrl+C pour arrêter)`);
   if (process.argv.includes("--open")) {
-    if (IS_WSL) spawn("cmd.exe", ["/c", "start", u], { detached: true, stdio: "ignore", cwd: "/mnt/c" }).on("error", () => {}).unref();
+    if (WIN) spawn("cmd.exe", ["/c", "start", "", u], { detached: true, stdio: "ignore", windowsHide: true }).on("error", () => {}).unref();
     else spawn(process.platform === "darwin" ? "open" : "xdg-open", [u], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
   }
 });
-function killTree(proc, sig) { try { process.kill(-proc.pid, sig); } catch { try { proc.kill(sig); } catch { /* déjà fini */ } } }
+function killTree(proc, sig) {
+  if (WIN) { spawnSync("taskkill", ["/pid", String(proc.pid), "/T", "/F"], { windowsHide: true }); return; }
+  try { process.kill(-proc.pid, sig); } catch { try { proc.kill(sig); } catch { /* déjà fini */ } }
+}
 const stopAll = () => { for (const j of jobs.values()) if (j.status === "en cours") killTree(j.proc, "SIGTERM"); process.exit(0); };
 process.on("SIGINT", stopAll);
 process.on("SIGTERM", stopAll);

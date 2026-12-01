@@ -31,9 +31,7 @@ guide pas à pas dans [`docs/installation-windows.md`](docs/installation-windows
 
 Le **Studio** est un tableau de bord dans le navigateur : épisodes, avancement par étape, script et
 recherche, planches du contrôle, boutons Contrôle / Valider / Rendu / Livraison avec la progression en direct.
-```bash
-node studio/server.mjs --open      # → http://localhost:4321
-```
+Sous Windows : double-clic sur `Studio.cmd` (ou le raccourci « Studio vidéos » du bureau) → http://localhost:4321.
 
 ## Conseils d'enregistrement
 - Même pièce (petite, meublée), même distance du micro (20-30 cm), mode avion.
@@ -48,7 +46,8 @@ node studio/server.mjs --open      # → http://localhost:4321
 .claude/skills/video-documentaire/ méthode technique détaillée
 CLAUDE.md                          règles permanentes, lues à chaque session
 studio/     tableau de bord local (server.mjs + public/)
-docs/       installation-windows.md (WSL2, rendu local)
+docs/       installation-windows.md (PC Windows, rendu local)
+Installer.cmd · Studio.cmd · Claude.cmd   lanceurs Windows (double-clic)
 tools/      setup.sh · new_episode.py · import_voice.py · common.py · assemble.py (fonctions de sous-titres)
 motion/     engine.js · map.js · kit.js       moteur de motion design
             render.mjs                         rendu (bloqué tant que le contrôle n'est pas validé)

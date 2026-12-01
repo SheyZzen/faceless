@@ -7,7 +7,12 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+for _s in (sys.stdout, sys.stderr):   # Windows : ✓, é… affichés sans erreur même quand la sortie est redirigée
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent.parent
 EPISODES = ROOT / "episodes"
@@ -125,7 +130,7 @@ def elevenlabs_key() -> str:
         return os.environ["ELEVENLABS_API_KEY"]
     for env in (ROOT / ".env", Path.home() / "Developer/video-use/.env"):
         if env.exists():
-            for line in env.read_text().splitlines():
+            for line in env.read_text(encoding="utf-8-sig").splitlines():
                 if line.startswith("ELEVENLABS_API_KEY="):
                     v = line.split("=", 1)[1].strip().strip("'\"")
                     if v:
@@ -138,7 +143,7 @@ def env_key(name: str) -> str:
         return os.environ[name]
     env = ROOT / ".env"
     if env.exists():
-        for line in env.read_text().splitlines():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
             if line.startswith(f"{name}="):
                 v = line.split("=", 1)[1].strip().strip("'\"")
                 if v:

@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# Prépare une session (cloud ou locale : Ubuntu / WSL2 sous Windows). Idempotent : relançable sans risque.
+# Prépare une session (cloud Linux, ou PC Windows). Idempotent : relançable sans risque.
 #   bash tools/setup.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+# Windows (Claude Code lance les commandes dans Git Bash) : installateur PowerShell, sans question
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/setup.ps1 -Auto ;;
+esac
 
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 APT_UPDATED=""
@@ -11,11 +16,7 @@ apt_install() {   # apt_install paquet… (une seule mise à jour de l'index par
   $SUDO apt-get install -y -qq "$@" >/dev/null
 }
 
-# polices Inter / Inter Display (titres et sous-titres)
-if [ ! -d /usr/share/fonts/opentype/inter ]; then
-  echo "… polices Inter"
-  apt_install fonts-inter
-fi
+# polices Inter / Inter Display : fournies dans assets/fonts/inter (rien à installer)
 # outils audio/vidéo
 command -v ffmpeg >/dev/null || { echo "… ffmpeg"; apt_install ffmpeg; }
 # « python » (les commandes du dépôt l'utilisent) → python3

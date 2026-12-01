@@ -10,8 +10,10 @@ Arguments reçus : `$ARGUMENTS` (forme attendue : `video "Sujet"`, éventuelleme
 `episodes/<slug>` quand l'épisode a été créé depuis le Studio ; si le sujet manque, le demander).
 
 **Session cloud ou locale ?** Cloud si `/root/.ccr/README.md` existe ; sinon la session tourne sur
-l'ordinateur de l'utilisateur (Windows + WSL2, voir `docs/installation-windows.md`). Les différences
-sont signalées « En local » ci-dessous. Le Studio (`node studio/server.mjs`, tableau de bord dans le
+le PC Windows de l'utilisateur (Windows natif, commandes dans Git Bash ; voir `docs/installation-windows.md`).
+Les différences sont signalées « En local » ci-dessous. En local, `bash tools/setup.sh` lance l'installateur
+Windows (`tools/setup.ps1 -Auto`) ; `python`, `node`, `ffmpeg` s'utilisent comme dans le cloud ; si un script
+Python échoue sur un accent (UnicodeEncodeError), relancer avec `PYTHONUTF8=1`. Le Studio (`node studio/server.mjs`, tableau de bord dans le
 navigateur) lit les mêmes fichiers : l'utilisateur peut y suivre l'avancement et lancer contrôle et rendu.
 
 Tu pilotes **toute** la production d'un épisode dans cette session, en posant des questions à
@@ -73,7 +75,7 @@ Donner ces consignes en une liste courte :
 - **désactiver la réduction de bruit du téléphone** (iPhone, Dictaphone : « Améliorer l'enregistrement »).
 Puis attendre les fichiers. Ils arrivent dans `/root/.claude/uploads/<session>/…-NN.mp4`.
 En local : l'utilisateur les dépose directement dans `episodes/<slug>/recordings/` (bouton « Ouvrir le
-dossier recordings » du Studio, ou `\\wsl.localhost\Ubuntu\home\<utilisateur>\faceless\episodes\<slug>\recordings`
+dossier recordings » du Studio, ou `C:\Users\<utilisateur>\faceless\episodes\<slug>\recordings`
 dans l'Explorateur Windows).
 
 ## Étape 4 — Importer la voix et tout vérifier sur la narration
