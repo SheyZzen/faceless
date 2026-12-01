@@ -22,14 +22,40 @@ function PythonOk {   # « python » existe et n'est pas le raccourci du Microso
 function WingetInstall($id, $label) {
   if (-not (Have winget)) { throw "winget est introuvable : installez « App Installer » depuis le Microsoft Store, puis relancez." }
   Say "installation de $label"
-  winget install -e --id $id --silent --accept-source-agreements --accept-package-agreements | Out-Null
+  winget install -e --id $id --silent --accept-source-agreements --accept-package-agreements
   RefreshPath
+}
+function AddToUserPath([string[]]$dirs) {   # en tête du PATH utilisateur : passe devant l'alias Microsoft Store
+  $user = [Environment]::GetEnvironmentVariable("Path", "User"); if (-not $user) { $user = "" }
+  $parts = @($user.Split(";") | Where-Object { $_ -and ($dirs -notcontains $_.TrimEnd("\")) })
+  [Environment]::SetEnvironmentVariable("Path", (($dirs + $parts) -join ";"), "User")
+  RefreshPath
+}
+function FindPython {   # python.exe réel (pas l'alias du Store), même si le PATH n'est pas à jour
+  $found = @()
+  foreach ($pat in "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe", "$env:ProgramFiles\Python3*\python.exe") {
+    $found += @(Get-ChildItem $pat -ErrorAction SilentlyContinue)
+  }
+  if ($found.Count -eq 0 -and (Have py)) {
+    $exe = & py -3 -c "import sys; print(sys.executable)" 2>$null
+    if ($LASTEXITCODE -eq 0 -and $exe -and (Test-Path "$exe".Trim())) { $found += Get-Item "$exe".Trim() }
+  }
+  $found | Where-Object { $_.FullName -notlike "*WindowsApps*" } |
+    Sort-Object FullName -Descending |
+    Select-Object -First 1
 }
 
 # 1. logiciels (winget)
 if (-not (Have git))    { WingetInstall "Git.Git" "Git" }
 if (-not (Have node))   { WingetInstall "OpenJS.NodeJS.LTS" "Node.js" }
-if (-not (PythonOk))    { WingetInstall "Python.Python.3.12" "Python 3.12" }
+if (-not (PythonOk)) {
+  $py = FindPython
+  if (-not $py) { WingetInstall "Python.Python.3.12" "Python 3.12"; $py = FindPython }
+  if ($py) {
+    Say "ajout de Python au PATH ($($py.DirectoryName))"
+    AddToUserPath @($py.DirectoryName, (Join-Path $py.DirectoryName "Scripts"))
+  }
+}
 if (-not (Have ffmpeg)) { WingetInstall "Gyan.FFmpeg" "ffmpeg" }
 if (-not (Have gh))     { WingetInstall "GitHub.cli" "GitHub CLI" }
 if (-not (PythonOk)) {
