@@ -373,7 +373,9 @@ const server = http.createServer(async (req, res) => {
     if (a === "claude" && M === "POST") {
       if (!WIN) throw httpErr(400, "disponible sous Windows : ailleurs, lancez « claude » dans le dossier du dépôt");
       if (!which("claude")) throw httpErr(400, "Claude Code n'est pas installé : double-cliquez sur Installer.cmd");
-      spawn("cmd.exe", ["/c", "start", "Claude", path.join(root, "Claude.cmd")], { cwd: root, detached: true, stdio: "ignore" }).on("error", () => {}).unref();
+      // ligne de commande passée telle quelle : « start » exige un titre entre guillemets avant le programme
+      spawn("cmd.exe", [`/c start "Claude Code" "${path.join(root, "Lancer-Claude.cmd")}"`],
+        { cwd: root, detached: true, stdio: "ignore", windowsVerbatimArguments: true }).on("error", () => {}).unref();
       return send(res, 200, { ok: true });
     }
     if (a === "episodes" && slug && b === "open" && M === "POST") {

@@ -334,7 +334,7 @@ function sidePanel() {
     <div class="card"><div class="head" style="margin-bottom:10px"><div class="ico">✦</div><div><h3>Claude Code</h3><p>Pour avancer ou reprendre cet épisode</p></div></div>
       <div class="copy"><code>${esc(cmd)}</code><button data-copy="${esc(cmd)}">Copier</button></div>
       ${SYS?.win ? `<div class="actions"><button class="btn primary" id="claude">✦ Ouvrir Claude Code</button></div>
-        <p class="meta" style="margin:6px 0 0">Copiez la commande, ouvrez Claude Code puis collez-la (clic droit) : Claude reprend là où l'épisode s'est arrêté.</p>`
+        <p class="meta" style="margin:6px 0 0">Le bouton copie la commande et ouvre Claude Code : faites clic droit dans la fenêtre pour la coller, puis Entrée. Claude reprend là où l'épisode s'est arrêté.</p>`
       : `<p class="meta" style="margin:10px 0 0">Lancez <code>claude</code> dans le dossier du dépôt et collez la commande : Claude reprend là où l'épisode s'est arrêté.</p>`}</div>
     <div class="card"><h3 style="margin-bottom:6px">Ressources du projet</h3><div class="res">
       ${res.map(([i, l, k, c]) => `<a href="#/ep/${encodeURIComponent(EP.slug)}/${k}">${i} ${l}<span class="c">${c ?? ""} ›</span></a>`).join("")}
@@ -374,7 +374,14 @@ function bindEpisode() {
   app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast("Commande copiée"); } catch { toast("Copie impossible : sélectionnez le texte", true); }
   }));
-  $("#claude")?.addEventListener("click", () => api("/api/claude", { method: "POST" }).then(() => toast("Claude Code s'ouvre dans une nouvelle fenêtre"), (e) => toast(e.message, true)));
+  $("#claude")?.addEventListener("click", async () => {
+    const cmd = app.querySelector("[data-copy]")?.dataset.copy;
+    const copied = cmd ? await navigator.clipboard.writeText(cmd).then(() => true, () => false) : false;
+    api("/api/claude", { method: "POST" }).then(
+      () => toast(copied ? "Claude Code s'ouvre. La commande est copiée : clic droit dans la fenêtre pour la coller, puis Entrée."
+        : "Claude Code s'ouvre dans une nouvelle fenêtre"),
+      (e) => toast(e.message, true));
+  });
   $("#textes")?.addEventListener("click", () => loadDoc("motion/build/preflight/textes.txt"));
   $("#pub")?.addEventListener("click", async () => {
     await api(`/api/episodes/${encodeURIComponent(EP.slug)}/studio`, { method: "PUT", body: { published: !EP.published, youtube: $("#yt").value } })

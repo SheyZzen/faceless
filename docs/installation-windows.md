@@ -69,9 +69,9 @@ Une petite fenêtre noire s'ouvre (le Studio tourne dedans : ne la fermez pas), 
 
 ## 4. Produire un épisode avec Claude Code
 
-Dans le Studio, sur la page de l'épisode : **Copier** la commande, puis **« Ouvrir Claude Code »**, et collez
-(clic droit) dans la fenêtre qui s'ouvre. Pour un nouveau sujet sans passer par le Studio : double-clic sur
-`Claude.cmd`, puis `/start video "Nom du sujet"`.
+Dans le Studio, sur la page de l'épisode : **« Ouvrir Claude Code »**. Le bouton copie la commande de
+l'épisode et ouvre Claude Code : clic droit dans la fenêtre pour coller, puis Entrée. Pour un nouveau sujet sans passer par le Studio : double-clic sur
+`Lancer-Claude.cmd`, puis `/start video "Nom du sujet"`.
 
 Différences avec la session cloud :
 - **enregistrements** : déposez `01.mp4`, `02.mp4`… directement dans le dossier `recordings` de l'épisode

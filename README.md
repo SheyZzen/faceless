@@ -47,7 +47,7 @@ Sous Windows : double-clic sur `Studio.cmd` (ou le raccourci « Studio vidéos �
 CLAUDE.md                          règles permanentes, lues à chaque session
 studio/     tableau de bord local (server.mjs + public/)
 docs/       installation-windows.md (PC Windows, rendu local)
-Installer.cmd · Studio.cmd · Claude.cmd   lanceurs Windows (double-clic)
+Installer.cmd · Studio.cmd · Lancer-Claude.cmd   lanceurs Windows (double-clic)
 tools/      setup.sh · new_episode.py · import_voice.py · common.py · assemble.py (fonctions de sous-titres)
 motion/     engine.js · map.js · kit.js       moteur de motion design
             render.mjs                         rendu (bloqué tant que le contrôle n'est pas validé)

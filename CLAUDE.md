@@ -31,7 +31,7 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 - `templates/` : modèles copiés dans chaque nouvel épisode
 - `studio/` : tableau de bord local (`server.mjs` + `public/`) : suivi des étapes, contrôle, rendu, livraison
 - `docs/installation-windows.md` : installation sur PC Windows et rendu sur le processeur de l'utilisateur
-- `Installer.cmd` (→ `tools/setup.ps1`), `Studio.cmd`, `Claude.cmd` : lanceurs Windows
+- `Installer.cmd` (→ `tools/setup.ps1`), `Studio.cmd`, `Lancer-Claude.cmd` : lanceurs Windows
 - `assets/fonts/inter/` : polices Inter / Inter Display (OFL) utilisées par tous les rendus
 - `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
 - `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)
