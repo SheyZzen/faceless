@@ -124,6 +124,16 @@ video { width: 100%; border-radius: 10px; background: #000; }
 .files { display: grid; gap: 6px; font-size: 14px; }
 .files a { color: var(--red); }
 
+/* modèles de miniature */
+.models { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.model { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit; }
+.model:hover { border-color: #d5d5dc; box-shadow: 0 2px 10px #0000000a; }
+.model b { font-size: 17px; }
+.model p { margin: 0; color: var(--mute); font-size: 13.5px; line-height: 1.45; flex: 1; white-space: pre-line; overflow: hidden; }
+.model small { color: var(--mute); }
+.model.add { border: 2px dashed #f0b8a5; background: var(--soft); color: var(--red); font-weight: 700; font-size: 16px; align-items: center; justify-content: center; cursor: pointer; }
+.model.add span { font-size: 46px; line-height: 1; font-weight: 400; }
+
 /* console */
 .console { background: #141418; color: #e7e7ea; border-radius: 14px; padding: 14px 16px; margin-top: 20px; }
 .console .h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; }

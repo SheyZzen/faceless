@@ -111,6 +111,8 @@ dans l'Explorateur Windows).
    - `motion/shorts.json` + scènes du Short natif dans `motion/shorts/<id>/`
      (`node motion/shorts.mjs <slug> --only <id> --stills <id>:3,10,20,30`) ;
    - `notes/publication.md` (titres, miniature, description).
+   - miniature : proposer à l'utilisateur de la créer avec `/miniature episodes/<slug> modele=<id>` (modèles
+     enregistrés dans le Studio, page « Miniatures », `assets/miniatures/modeles.json`) ; suivre `.claude/skills/miniature/SKILL.md`.
 
 ## Étape 6 — Contrôle avant rendu (le plus important)
 1. `python motion/preflight.py <slug>` : repères, dessin de toute la vidéo, fichiers audio, trous de

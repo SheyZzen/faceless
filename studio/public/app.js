@@ -227,13 +227,17 @@ const STEPS = {
     todo: ["Facultatif : un extrait de test de 60 s pour mesurer la vitesse.", "Puis le rendu complet. La console affiche l'avancement et le temps restant."] },
   livraison: { ico: "📦", title: "Livraison", desc: "Mixage, compression, sous-titres, chapitres, piste audio et les 3 Shorts.",
     todo: ["Lancez la livraison après le rendu.", "Les fichiers finaux sont dans le dossier « out » de l'épisode."] },
+  miniature: { ico: "🖼️", title: "Création de la miniature", desc: "1280×720, dessinée en code par Claude en suivant le prompt du modèle choisi.",
+    todo: ["Choisissez un modèle (page « Miniatures » pour en créer ou les modifier).",
+      "« Créer avec Claude » copie la commande et ouvre Claude Code : collez-la (clic droit), puis Entrée.",
+      "Claude vous montre les propositions ; demandez-lui les retouches dans la même fenêtre."] },
   publication: { ico: "🚀", title: "Publication", desc: "Titres, miniature, description et chapitres pour YouTube.",
     todo: ["Reprenez titre, description et chapitres ci-dessous.", "Une fois en ligne, marquez l'épisode comme publié."], doc: "notes/publication.md" },
 };
 
 let EP = null, SEL = null, DOC = null;
 async function pageEpisode(slug, sel) {
-  EP = await api(`/api/episodes/${encodeURIComponent(slug)}`);
+  [EP] = await Promise.all([api(`/api/episodes/${encodeURIComponent(slug)}`), loadModels()]);
   if (!SYS) await loadSystem();
   SEL = sel && STEPS[sel] ? sel : EP.current;
   const idx = EP.steps.findIndex((s) => s.key === SEL);
@@ -285,6 +289,16 @@ function stepActions(k) {
       ${A("rendu", "Lancer le rendu complet", "primary", !v, `data-confirm="Lancer le rendu final complet ?"`)}
       ${v ? "" : `<span class="meta">Validez d'abord le contrôle (étape 6).</span>`}</div>`;
     case "livraison": return `<div class="actions">${A("livrer", "Lancer la livraison", "primary", !EP.hasVideo)}${A("shorts", "Refaire les Shorts seulement", "", !EP.hasVideo)}${O("out", "Ouvrir le dossier out")}</div>`;
+    case "miniature": {
+      if (!MODELS.length) return `<div class="actions"><a class="btn primary" href="#/miniatures">＋ Créer un premier modèle</a></div>`;
+      const cur = curModel().id;
+      return `<div class="actions"><label>Modèle <select id="modele" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit">
+        ${MODELS.map((m) => `<option value="${esc(m.id)}" ${m.id === cur ? "selected" : ""}>${esc(m.nom)}</option>`).join("")}</select></label>
+        <button class="btn primary" id="mini-claude">✦ Créer avec Claude</button>
+        <a class="btn" href="#/miniatures">Gérer les modèles</a>
+        ${EP.miniatures.length ? O("out/miniatures", "Ouvrir le dossier") : ""}</div>
+        <div class="copy" style="margin-top:8px"><code id="mini-cmd"></code></div>`;
+    }
     case "publication": return `<div class="actions">
       <label>Lien YouTube <input id="yt" style="width:280px" value="${esc(EP.youtube)}" placeholder="https://youtu.be/…"></label>
       <button class="btn ${EP.published ? "" : "primary"}" id="pub">${EP.published ? "Marquer comme non publiée" : "✓ Marquer comme publiée"}</button></div>`;
@@ -301,6 +315,14 @@ function partsTable(col, label) {
 function stepContent(k) {
   const info = STEPS[k];
   if (info.doc) return `<div id="docbox"><div class="meta">Chargement…</div></div>${k === "script" ? `<h3 style="margin:18px 0 0">Parties</h3>${partsTable()}` : ""}`;
+  if (k === "miniature") {
+    const cur = curModel();
+    return `${cur ? `<h3>Prompt du modèle « ${esc(cur.nom)} »</h3><pre class="doc" style="white-space:pre-wrap;max-height:200px">${esc(cur.prompt || "(prompt vide)")}</pre>` : ""}
+      <h3 style="margin-top:16px">Miniatures de l'épisode (${EP.miniatures.length})</h3>
+      ${EP.miniatures.length ? `<div class="gallery">${EP.miniatures.map((m) => `<a href="${media(EP.slug, m.file)}" target="_blank">
+        <img loading="lazy" src="${media(EP.slug, m.file)}?v=${Math.round(m.mtime)}"><span>${esc(m.file.split("/").pop())} · ${fmtDate(m.mtime)}</span></a>`).join("")}</div>`
+        : `<div class="meta">Aucune miniature pour l'instant.</div>`}`;
+  }
   if (k === "enregistrement") return `<h3>Parties à enregistrer</h3>${partsTable("rec", "Enregistré")}
     ${EP.recordings.length ? `<p class="meta">Fichiers : ${EP.recordings.map(esc).join(", ")}</p>` : ""}`;
   if (k === "voix") return `<h3>Voix par partie</h3>${partsTable("voice", "Importée")}`;
@@ -328,7 +350,7 @@ function sidePanel() {
   const cmd = `/start video "${EP.title.replace(/"/g, "'")}" episodes/${EP.slug}`;
   const res = [
     ["📝", "Script", "script"], ["🔎", "Recherche", "recherche"], ["🖼️", "Planches", "controle", EP.planches.length],
-    ["🎞️", "Vidéo rendue", "rendu", EP.hasVideo ? "✓" : ""], ["📦", "Fichiers livrés", "livraison", EP.outFiles.length + EP.shorts.length], ["🚀", "Publication", "publication"],
+    ["🎞️", "Vidéo rendue", "rendu", EP.hasVideo ? "✓" : ""], ["📦", "Fichiers livrés", "livraison", EP.outFiles.length + EP.shorts.length], ["🖼️", "Miniatures", "miniature", EP.miniatures.length], ["🚀", "Publication", "publication"],
   ];
   return `
     <div class="card"><div class="head" style="margin-bottom:10px"><div class="ico">✦</div><div><h3>Claude Code</h3><p>Pour avancer ou reprendre cet épisode</p></div></div>
@@ -374,14 +396,13 @@ function bindEpisode() {
   app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast("Commande copiée"); } catch { toast("Copie impossible : sélectionnez le texte", true); }
   }));
-  $("#claude")?.addEventListener("click", async () => {
-    const cmd = app.querySelector("[data-copy]")?.dataset.copy;
-    const copied = cmd ? await navigator.clipboard.writeText(cmd).then(() => true, () => false) : false;
-    api("/api/claude", { method: "POST" }).then(
-      () => toast(copied ? "Claude Code s'ouvre. La commande est copiée : clic droit dans la fenêtre pour la coller, puis Entrée."
-        : "Claude Code s'ouvre dans une nouvelle fenêtre"),
-      (e) => toast(e.message, true));
-  });
+  $("#claude")?.addEventListener("click", () => openClaude(app.querySelector("[data-copy]")?.dataset.copy));
+  const miniCmd = () => `/miniature episodes/${EP.slug} modele=${$("#modele").value}`;
+  if ($("#modele")) {
+    $("#mini-cmd").textContent = miniCmd();
+    $("#modele").addEventListener("change", (e) => { localStorage.setItem("modele", e.target.value); pageEpisode(EP.slug, "miniature"); });
+    $("#mini-claude").addEventListener("click", () => openClaude(miniCmd()));
+  }
   $("#textes")?.addEventListener("click", () => loadDoc("motion/build/preflight/textes.txt"));
   $("#pub")?.addEventListener("click", async () => {
     await api(`/api/episodes/${encodeURIComponent(EP.slug)}/studio`, { method: "PUT", body: { published: !EP.published, youtube: $("#yt").value } })
@@ -391,15 +412,104 @@ function bindEpisode() {
   $("#yt")?.addEventListener("change", (e) => api(`/api/episodes/${encodeURIComponent(EP.slug)}/studio`, { method: "PUT", body: { youtube: e.target.value } }).then(() => toast("Lien enregistré")));
 }
 
+// Copie la commande puis ouvre Claude Code (Windows) ; ailleurs, copie seulement.
+async function openClaude(cmd) {
+  const copied = cmd ? await navigator.clipboard.writeText(cmd).then(() => true, () => false) : false;
+  if (!SYS?.win) { toast(copied ? "Commande copiée : collez-la dans Claude Code" : "Copie impossible : sélectionnez la commande", !copied); return; }
+  api("/api/claude", { method: "POST" }).then(
+    () => toast(copied ? "Claude Code s'ouvre. La commande est copiée : clic droit dans la fenêtre pour la coller, puis Entrée."
+      : "Claude Code s'ouvre dans une nouvelle fenêtre"),
+    (e) => toast(e.message, true));
+}
+
+// ───────────────────────── modèles de miniature ─────────────────────────
+let MODELS = [];
+const curModel = () => MODELS.find((m) => m.id === localStorage.getItem("modele")) || MODELS[0];
+const loadModels = async () => { MODELS = await api("/api/modeles").catch(() => []); return MODELS; };
+const PROMPT_HINT = `Exemple :
+Fond noir profond, une seule couleur d'accent rouge vif (#e8382b).
+Texte : 3 à 5 mots maximum, énormes, en Inter Display Black, alignés à gauche ; le mot clé en rouge.
+Au-dessus, petit sur-titre en majuscules espacées : MARQUE · ANNÉE.
+À droite : un objet emblématique du sujet en grand (pictogramme ou forme simple), légèrement incliné.
+Ambiance : choc, curiosité ; un chiffre fort si l'épisode en a un.
+Rien dans le coin en bas à droite (durée affichée par YouTube).`;
+
+async function pageMinis(id) {
+  await loadModels();
+  if (id) return pageModel(id);
+  app.innerHTML = `
+    <div class="top"><div class="grow"><h1>Miniatures</h1><p>Vos modèles : chacun contient le prompt que Claude suit pour créer la miniature d'un épisode.</p></div></div>
+    <div class="models">
+      <button class="model add" id="add"><span>＋</span>Nouveau modèle</button>
+      ${MODELS.map((m) => `<a class="model" href="#/miniatures/${encodeURIComponent(m.id)}">
+        <b>${esc(m.nom)}</b><p>${esc((m.prompt || "Prompt vide").slice(0, 220))}${(m.prompt || "").length > 220 ? "…" : ""}</p>
+        <small>Modifié le ${fmtDate(Date.parse(m.modifie))}</small></a>`).join("")}
+    </div>`;
+  $("#add").addEventListener("click", () => { location.hash = "#/miniatures/nouveau"; });
+}
+
+async function pageModel(id) {
+  const isNew = id === "nouveau";
+  const m = isNew ? { id: "", nom: "", prompt: "" } : MODELS.find((x) => x.id === id);
+  if (!m) { app.innerHTML = `<div class="empty">Modèle introuvable. <a href="#/miniatures">Retour</a></div>`; return; }
+  const eps = await api("/api/episodes").catch(() => []);
+  app.innerHTML = `
+    <div class="top"><a class="back" href="#/miniatures" style="display:flex;align-items:center;justify-content:center">←</a>
+      <div class="grow"><h1>${isNew ? "Nouveau modèle" : esc(m.nom)}</h1><p>${isNew ? "Donnez-lui un nom et écrivez le prompt, puis enregistrez."
+        : `Modèle de miniature · identifiant <code>${esc(m.id)}</code>`}</p></div>
+      ${isNew ? "" : `<button class="btn danger" id="del">Supprimer</button>`}</div>
+    <div class="grid"><div class="card"><form class="form" id="f" style="max-width:none">
+      <label>Nom du modèle<input name="nom" value="${esc(m.nom)}" required maxlength="80" placeholder="Choc rouge" ${isNew ? "autofocus" : ""}></label>
+      <label>Prompt <small>— les consignes que Claude suivra : style, couleurs, texte, composition, émotion, éléments à montrer ou à éviter</small>
+        <textarea class="editor" name="prompt" style="min-height:46vh" placeholder="${esc(PROMPT_HINT)}">${esc(m.prompt)}</textarea></label>
+      <div class="actions"><button class="btn primary">Enregistrer</button><span class="meta" id="saved"></span></div>
+    </form></div>
+    <div>${isNew ? "" : `<div class="card"><h3 style="margin-bottom:10px">Utiliser ce modèle</h3>
+      ${eps.length ? `<label class="meta" style="display:grid;gap:6px">Épisode<select id="ep" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit">
+        ${eps.map((e) => `<option value="${esc(e.slug)}">${esc(e.title)}</option>`).join("")}</select></label>
+        <div class="actions"><button class="btn primary" id="use">✦ Créer avec Claude</button></div>
+        <p class="meta" style="margin:6px 0 0">Enregistrez d'abord vos modifications : Claude lit le prompt enregistré.</p>` : `<p class="meta">Aucun épisode.</p>`}</div>`}
+      <div class="card"><h3 style="margin-bottom:8px">Bon à savoir</h3><ul class="todo">
+        <li>La miniature est dessinée en code (formes, texte, pictogrammes, cartes) : pas de photo générée par IA.</li>
+        <li>Pour une photo ou une image à vous, déposez-la dans le dossier « miniature » de l'épisode et citez son nom dans le prompt.</li>
+        <li>Les règles de la chaîne restent prioritaires : aucun logo reproduit, aucun faux portrait de personne réelle.</li></ul></div></div></div>`;
+  const form = $("#f");
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(form);
+    if (isNew) {
+      try { const c = await api("/api/modeles", { method: "POST", body: { nom: fd.get("nom"), prompt: fd.get("prompt") } });
+        toast("Modèle créé"); location.hash = `#/miniatures/${encodeURIComponent(c.id)}`; }
+      catch (e) { toast(e.message, true); }
+      return;
+    }
+    try { await api(`/api/modeles/${encodeURIComponent(id)}`, { method: "PUT", body: { nom: fd.get("nom"), prompt: fd.get("prompt") } });
+      toast("Modèle enregistré"); $("#saved").textContent = "Enregistré"; app.querySelector(".top h1").textContent = fd.get("nom"); await loadModels(); }
+    catch (e) { toast(e.message, true); }
+  });
+  form.addEventListener("input", () => { $("#saved").textContent = "Modifications non enregistrées"; });
+  $("#del")?.addEventListener("click", async () => {
+    if (!confirm(`Supprimer le modèle « ${m.nom} » ?`)) return;
+    await api(`/api/modeles/${encodeURIComponent(id)}`, { method: "DELETE" }).catch((e) => toast(e.message, true));
+    location.hash = "#/miniatures";
+  });
+  $("#use")?.addEventListener("click", () => {
+    if ($("#saved").textContent.startsWith("Modifications") && !confirm("Le prompt n'est pas enregistré : Claude utilisera l'ancienne version. Continuer ?")) return;
+    localStorage.setItem("modele", id);
+    openClaude(`/miniature episodes/${$("#ep").value} modele=${id}`);
+  });
+}
+
 // ───────────────────────── routage ─────────────────────────
 async function route() {
   stream?.close(); stream = null; onJobEnd = null;
   const [, page, slug, step] = location.hash.replace(/^#/, "").split("/").map(decodeURIComponent);
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on",
-    a.dataset.nav === (page === "nouvelle" ? "new" : page === "systeme" ? "system" : page === "ep" ? "" : "home")));
+    a.dataset.nav === (page === "nouvelle" ? "new" : page === "systeme" ? "system" : page === "miniatures" ? "minis" : page === "ep" ? "" : "home")));
   try {
     if (page === "nouvelle") pageNew();
     else if (page === "systeme") await pageSystem();
+    else if (page === "miniatures") await pageMinis(slug);
     else if (page === "ep" && slug) await pageEpisode(slug, step);
     else await pageHome();
   } catch (e) { app.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }

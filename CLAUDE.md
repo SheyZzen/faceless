@@ -32,6 +32,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 - `studio/` : tableau de bord local (`server.mjs` + `public/`) : suivi des étapes, contrôle, rendu, livraison
 - `docs/installation-windows.md` : installation sur PC Windows et rendu sur le processeur de l'utilisateur
 - `Installer.cmd` (→ `tools/setup.ps1`), `Studio.cmd`, `Lancer-Claude.cmd` : lanceurs Windows
+- `assets/miniatures/modeles.json` : modèles de miniature (prompts de l'utilisateur, édités dans le Studio) ;
+  `/miniature` (`.claude/skills/miniature/`) les applique, rendu par `motion/miniature.mjs`
 - `assets/fonts/inter/` : polices Inter / Inter Display (OFL) utilisées par tous les rendus
 - `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
 - `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)

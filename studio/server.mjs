@@ -114,18 +114,24 @@ function episodeState(slug) {
     exists(video) ? `video.mp4 · ${mib(size(video))}${videoOk ? "" : " (antérieure à la dernière validation)"}` : "pas encore rendu", "machine");
   step("livraison", "Livraison", outFiles.includes(finalName),
     outFiles.includes(finalName) ? `${mib(size(path.join(out, finalName)))} · ${shorts.length} Shorts` : "fichiers finaux pas encore produits", "machine", outFiles.length > 0);
+  const minis = ls(path.join(out, "miniatures"), /^[^_].*\.(png|jpg)$/).filter((f) => !f.includes("_petit"));
+  step("miniature", "Miniature", minis.length > 0,
+    minis.length ? `${minis.length} miniature${minis.length > 1 ? "s" : ""} prête${minis.length > 1 ? "s" : ""}` : "à créer à partir d'un modèle", "claude");
   step("publication", "Publication", !!studio.published,
     studio.published ? `publiée le ${new Date(studio.published).toLocaleDateString("fr-FR")}` : "à publier sur YouTube", "vous", publication.length > 400);
   if (studio.published) S.forEach((s) => { s.done = true; s.partial = false; });
 
   const doneN = S.filter((s) => s.done).length;
   const current = S.find((s) => !s.done)?.key || "publication";
-  const thumb = ["miniature.png", "miniature.jpg"].map((f) => `out/${f}`).find((f) => exists(path.join(ep, f)))
+  const lastMini = [...minis].sort((x, y) => mtime(path.join(out, "miniatures", y)) - mtime(path.join(out, "miniatures", x)))[0];
+  const thumb = (lastMini ? `out/miniatures/${lastMini}` : null)
+    || ["miniature.png", "miniature.jpg"].map((f) => `out/${f}`).find((f) => exists(path.join(ep, f)))
     || (planches.length ? `motion/build/preflight/${planches[0]}` : null);
   return {
     slug, title: cfg.title || slug, steps: S, current, progress: Math.round((doneN / S.length) * 100),
     modified: latestMtime(ep), duration: tl?.duration || etat?.total_s || (words ? (words / 150) * 60 : 0), estimated: !tl && !etat,
     thumb, published: studio.published || null, youtube: studio.youtube || "",
+    miniatures: minis.map((f) => ({ file: `out/miniatures/${f}`, mtime: mtime(path.join(out, "miniatures", f)) })).sort((x, y) => y.mtime - x.mtime),
     parts: parts.map((p) => ({ id: p.id, label: p.label, words: p.words, rec: recIds.has(p.id), voice: voices.includes(p.id), scene: sceneIds.has(p.id) })),
     planches, outFiles, shorts, shortsDef: Array.isArray(shortsDef) ? shortsDef.map((s) => ({ id: s.id, native: !!s.native, title: (s.title || []).join(" ").replace(/\*/g, "") })) : [],
     hasVideo: exists(video), hasExtracts: ls(build, /^extrait_.*\.mp4$/), recordings: recs,
@@ -238,6 +244,17 @@ function openInOS(p) {
     spawn(process.platform === "darwin" ? "open" : "xdg-open", [p], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
   }
 }
+
+// ───────────────────────── modèles de miniature (assets/miniatures/modeles.json, lu par /miniature) ─────────────────────────
+const MODELS = path.join(root, "assets", "miniatures", "modeles.json");
+const readModels = () => { const l = json(MODELS, []); return Array.isArray(l) ? l : []; };
+function writeModels(list) {
+  fs.mkdirSync(path.dirname(MODELS), { recursive: true });
+  const tmp = MODELS + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(list, null, 2) + "\n", "utf8");
+  fs.renameSync(tmp, MODELS);
+}
+const slugify = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 
 // ───────────────────────── fichiers éditables ─────────────────────────
 const EDITABLE = ["script.md", "notes/recherche.md", "notes/publication.md"];
@@ -369,6 +386,31 @@ const server = http.createServer(async (req, res) => {
       if ("youtube" in body) cur.youtube = String(body.youtube || "").slice(0, 300);
       fs.writeFileSync(p, JSON.stringify(cur, null, 1) + "\n");
       return send(res, 200, cur);
+    }
+    if (a === "modeles") {
+      if (M === "GET" && !slug) return send(res, 200, readModels());
+      if (M === "POST" && !slug) {
+        const { nom, prompt } = await readBody(req);
+        const list = readModels();
+        const base = slugify(nom || "modele") || "modele";
+        let id = base; for (let i = 2; id === "nouveau" || list.some((m) => m.id === id); i++) id = `${base}-${i}`;
+        const now = new Date().toISOString();
+        const m = { id, nom: String(nom || "Nouveau modèle").slice(0, 80), prompt: String(prompt || ""), cree: now, modifie: now };
+        writeModels([...list, m]);
+        return send(res, 200, m);
+      }
+      const list = readModels(), i = list.findIndex((m) => m.id === slug);
+      if (i < 0) throw httpErr(404, "modèle introuvable");
+      if (M === "GET") return send(res, 200, list[i]);
+      if (M === "PUT") {
+        const { nom, prompt } = await readBody(req);
+        if (nom != null) list[i].nom = String(nom).slice(0, 80) || list[i].nom;
+        if (prompt != null) list[i].prompt = String(prompt).slice(0, 20000);
+        list[i].modifie = new Date().toISOString();
+        writeModels(list);
+        return send(res, 200, list[i]);
+      }
+      if (M === "DELETE") { list.splice(i, 1); writeModels(list); return send(res, 200, { ok: true }); }
     }
     if (a === "claude" && M === "POST") {
       if (!WIN) throw httpErr(400, "disponible sous Windows : ailleurs, lancez « claude » dans le dossier du dépôt");
