@@ -6,3 +6,4 @@ episodes/*/out/
 __pycache__/
 episodes/*/recordings/
 episodes/*/motion/build/
+miniatures/*/render_*.png
