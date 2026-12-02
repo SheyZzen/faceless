@@ -1,0 +1,174 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const S=+(new URLSearchParams(location.search).get("s")||2), W=1280, H=720;
+const c=document.getElementById('c'); c.width=W*S; c.height=H*S;
+const g=c.getContext('2d'); g.scale(S,S);
+let seed=3; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+const GX=455, TOPY=196, BOTY=676, TW=205, BW=165;  // glass: center x, rim y, base y, half widths
+const SURF=330;           // liquid surface y
+const EX=GX, EY=268, ER=150;  // earth
+
+// background: red spotlight
+let bg=g.createRadialGradient(GX,330,20,GX,330,820);
+bg.addColorStop(0,'#d1101a');bg.addColorStop(.3,'#7a0309');bg.addColorStop(.65,'#200103');bg.addColorStop(1,'#000');
+g.fillStyle=bg;g.fillRect(0,0,W,H);
+// table
+let tb=g.createLinearGradient(0,600,0,H);tb.addColorStop(0,'#1a0103');tb.addColorStop(1,'#000');
+g.fillStyle=tb;g.fillRect(0,640,W,80);
+g.fillStyle='rgba(255,60,60,.15)';g.fillRect(0,640,W,1);
+
+// glass shape helpers (front ellipses)
+const ell=(y,hw)=>({y,hw,h:hw*.16});
+function glassBody(){g.beginPath();g.moveTo(GX-TW,TOPY);g.lineTo(GX-BW,BOTY);g.ellipse(GX,BOTY,BW,BW*.16,0,Math.PI,0,true);g.lineTo(GX+TW,TOPY);g.ellipse(GX,TOPY,TW,TW*.16,0,0,Math.PI,false);g.closePath();}
+const hwAt=y=>TW+(BW-TW)*(y-TOPY)/(BOTY-TOPY);
+
+// shadow + red caustic on table
+g.save();g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.ellipse(GX+30,BOTY+8,BW*1.3,22,0,0,7);g.fill();
+g.globalCompositeOperation='lighter';let cs=g.createRadialGradient(GX+120,BOTY+14,0,GX+120,BOTY+14,180);cs.addColorStop(0,'rgba(255,120,60,.35)');cs.addColorStop(1,'rgba(0,0,0,0)');
+g.fillStyle=cs;g.save();g.translate(GX+120,BOTY+14);g.scale(1.8,.22);g.beginPath();g.arc(0,0,180,0,7);g.fill();g.restore();g.restore();
+
+// back of glass (slight tint)
+g.save();glassBody();g.fillStyle='rgba(255,255,255,.03)';g.fill();g.restore();
+
+// --- liquid (cola) inside glass below SURF
+function liquidPath(){const hs=hwAt(SURF);g.beginPath();g.moveTo(GX-hs,SURF);g.lineTo(GX-BW,BOTY);g.ellipse(GX,BOTY,BW,BW*.16,0,Math.PI,0,true);g.lineTo(GX+hs,SURF);g.ellipse(GX,SURF,hs,hs*.16,0,0,Math.PI,false);g.closePath();}
+g.save();liquidPath();
+let lq=g.createLinearGradient(GX-TW,0,GX+TW,0);lq.addColorStop(0,'#0c0302');lq.addColorStop(.3,'#2a0d05');lq.addColorStop(.62,'#5a1f08');lq.addColorStop(.85,'#1a0603');lq.addColorStop(1,'#050100');
+g.fillStyle=lq;g.fill();
+let lv=g.createLinearGradient(0,SURF,0,BOTY);lv.addColorStop(0,'rgba(140,50,10,.35)');lv.addColorStop(.5,'rgba(0,0,0,0)');lv.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=lv;g.fill();
+g.restore();
+
+// --- EARTH (orthographic)
+const lat0=18*Math.PI/180, lon0=-18*Math.PI/180, TILT=-.25;
+function proj(lat,lon){lat*=Math.PI/180;lon*=Math.PI/180;
+ let x=Math.cos(lat)*Math.sin(lon-lon0), y=Math.cos(lat0)*Math.sin(lat)-Math.sin(lat0)*Math.cos(lat)*Math.cos(lon-lon0);
+ const cc=Math.sin(lat0)*Math.sin(lat)+Math.cos(lat0)*Math.cos(lat)*Math.cos(lon-lon0);
+ if(cc<0){const n=Math.hypot(x,y);x/=n;y/=n;}
+ const xr=x*Math.cos(TILT)-y*Math.sin(TILT), yr=x*Math.sin(TILT)+y*Math.cos(TILT);
+ return [EX+xr*ER, EY-yr*ER];}
+const LANDS=[
+ [[35,-6],[37,10],[32,32],[30,33],[12,44],[11,51],[-1,42],[-10,40],[-25,35],[-34,26],[-34,18],[-17,12],[-6,12],[4,9],[5,-4],[4,-8],[10,-15],[15,-17],[21,-17],[28,-13],[35,-6]],
+ [[36,-9],[43,-9],[48,-5],[51,2],[54,8],[57,8],[58,11],[56,12],[55,20],[60,25],[65,25],[70,28],[70,40],[60,50],[45,40],[41,29],[37,24],[40,20],[38,15],[44,12],[44,8],[43,3],[36,-6]],
+ [[30,33],[28,35],[13,43],[13,45],[17,55],[22,59],[26,56],[30,48],[30,33]],
+ [[12,-72],[10,-62],[5,-52],[-5,-35],[-23,-41],[-34,-53],[-40,-62],[-55,-68],[-50,-75],[-40,-73],[-18,-70],[-5,-81],[1,-80],[8,-77],[12,-72]],
+ [[60,-95],[60,-65],[47,-53],[44,-66],[35,-76],[25,-80],[30,-85],[29,-95],[20,-97],[15,-92],[8,-78],[20,-105],[32,-110],[50,-110],[60,-95]],
+ [[60,-45],[70,-22],[82,-30],[80,-65],[70,-55],[60,-45]],
+ [[50,-5],[58,-6],[58,-2],[52,1],[50,-5]],
+ [[64,-24],[66,-14],[64,-14],[63,-20],[64,-24]],
+ [[-12,49],[-16,50],[-25,47],[-22,43],[-12,49]]
+];
+function earth(){
+ // ocean
+ let oc=g.createRadialGradient(EX-60,EY-60,10,EX,EY,ER);oc.addColorStop(0,'#2f8cff');oc.addColorStop(.6,'#0a4ad0');oc.addColorStop(1,'#031a5c');
+ g.fillStyle=oc;g.beginPath();g.arc(EX,EY,ER,0,7);g.fill();
+ g.save();g.beginPath();g.arc(EX,EY,ER,0,7);g.clip();
+ // land
+ LANDS.forEach(poly=>{const P=poly.slice(0,-1).map(([a,b])=>proj(a,b));const n=P.length;g.beginPath();
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let m0=mid(P[n-1],P[0]);g.moveTo(m0[0],m0[1]);
+  for(let i=0;i<n;i++){const m=mid(P[i],P[(i+1)%n]);g.quadraticCurveTo(P[i][0],P[i][1],m[0],m[1]);}g.closePath();
+  let lg=g.createRadialGradient(EX-50,EY-70,0,EX,EY,ER);lg.addColorStop(0,'#ffffff');lg.addColorStop(1,'#b9c6d8');g.fillStyle=lg;g.fill();});
+ // graticule
+ g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=.8;
+ for(let la=-60;la<=60;la+=30){g.beginPath();for(let lo=-110;lo<=80;lo+=4){const [x,y]=proj(la,lo);lo===-110?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();}
+ for(let lo=-100;lo<=80;lo+=30){g.beginPath();for(let la=-85;la<=85;la+=4){const [x,y]=proj(la,lo);la===-85?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();}
+ // terminator shading (light from upper-left), red rim on right
+ let sh=g.createRadialGradient(EX-70,EY-80,ER*.2,EX-20,EY-20,ER*1.35);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.7,'rgba(0,0,20,.35)');sh.addColorStop(1,'rgba(0,0,10,.85)');
+ g.fillStyle=sh;g.fillRect(EX-ER,EY-ER,ER*2,ER*2);
+ g.globalCompositeOperation='lighter';
+ let rim=g.createRadialGradient(EX-25,EY-15,ER*.82,EX,EY,ER*1.02);rim.addColorStop(0,'rgba(255,40,40,0)');rim.addColorStop(1,'rgba(255,60,60,.55)');
+ g.fillStyle=rim;g.fillRect(EX-ER,EY-ER,ER*2,ER*2);
+ let spec=g.createRadialGradient(EX-60,EY-75,0,EX-60,EY-75,55);spec.addColorStop(0,'rgba(255,255,255,.55)');spec.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=spec;g.fillRect(EX-ER,EY-ER,ER*2,ER*2);
+ g.restore();
+}
+earth();
+
+// submerged part of earth: dark cola tint over earth below surface (inside glass)
+g.save();liquidPath();g.clip();
+g.beginPath();g.arc(EX,EY,ER,0,7);g.fillStyle='rgba(40,10,2,.72)';g.fill();
+g.restore();
+
+// liquid surface ring + foam around earth
+g.save();
+const hs=hwAt(SURF);
+g.strokeStyle='rgba(255,170,120,.35)';g.lineWidth=2;g.beginPath();g.ellipse(GX,SURF,hs,hs*.16,0,0,Math.PI);g.stroke();
+// meniscus contact around earth (foam)
+for(let i=0;i<140;i++){const a=rnd()*Math.PI*2,rx=ER*(.75+rnd()*.35)*Math.cos(a),ry=hs*.16*(.6+rnd()*.6)*Math.sin(a);
+ const x=EX+rx,y=SURF+ry+(Math.sin(a)<0?0:0);if(Math.abs(x-GX)>hs-6)continue;
+ g.fillStyle=`rgba(255,${220+rnd()*35|0},${200+rnd()*40|0},${.25+rnd()*.5})`;g.beginPath();g.arc(x,y,1+rnd()*3,0,7);g.fill();}
+g.restore();
+
+// bubbles in liquid
+g.save();liquidPath();g.clip();
+for(let i=0;i<260;i++){const y=SURF+10+rnd()*(BOTY-SURF-10),hw=hwAt(y)-10,x=GX+(rnd()*2-1)*hw,r=.6+rnd()*rnd()*4.5;
+ g.strokeStyle=`rgba(255,200,160,${.25+rnd()*.45})`;g.lineWidth=.8;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+ g.fillStyle='rgba(255,240,220,.7)';g.fillRect(x-r*.4,y-r*.5,r*.35,r*.35);}
+// bubble streams
+for(let s=0;s<6;s++){let x=GX-120+s*48+rnd()*20;for(let y=BOTY-20;y>SURF+10;y-=8+rnd()*10){const r=.8+(BOTY-y)/220;g.strokeStyle='rgba(255,210,170,.45)';g.beginPath();g.arc(x+Math.sin(y*.08+s)*2,y,r,0,7);g.stroke();}}
+g.restore();
+
+// --- falling sugar cubes
+function cube(x,y,s,rot,alpha){g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=alpha;
+ const d=s*.45;
+ g.fillStyle='#ffffff';g.fillRect(-s/2,-s/2,s,s);
+ g.fillStyle='#d9d4d0';g.beginPath();g.moveTo(s/2,-s/2);g.lineTo(s/2+d,-s/2-d*.6);g.lineTo(s/2+d,s/2-d*.6);g.lineTo(s/2,s/2);g.fill();
+ g.fillStyle='#f1eeea';g.beginPath();g.moveTo(-s/2,-s/2);g.lineTo(-s/2+d,-s/2-d*.6);g.lineTo(s/2+d,-s/2-d*.6);g.lineTo(s/2,-s/2);g.fill();
+ // grain
+ for(let i=0;i<s*1.6;i++){g.fillStyle=`rgba(${rnd()<.5?255:170},${rnd()<.5?255:160},${rnd()<.5?255:160},.5)`;g.fillRect(-s/2+rnd()*s,-s/2+rnd()*s,1,1);}
+ g.restore();}
+const cubes=[[612,92,36,.4],[700,30,30,-.3],[548,44,24,.9],[655,175,40,-.15]];
+cubes.forEach(([x,y,s,r])=>{
+ // motion streak
+ let st=g.createLinearGradient(x,y-s*3,x,y);st.addColorStop(0,'rgba(255,255,255,0)');st.addColorStop(1,'rgba(255,255,255,.25)');g.fillStyle=st;g.fillRect(x-s/2,y-s*3,s,s*3);
+ g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14*S;cube(x,y,s,r,1);g.restore();});
+// splash where cube hits near surface right of earth
+g.save();
+for(let i=0;i<26;i++){const a=-Math.PI/2+(rnd()-.5)*2.2,r=10+rnd()*55,x=600+Math.cos(a)*r,y=SURF-4+Math.sin(a)*r*.9,rr=1.5+rnd()*3.5;
+ let dg=g.createRadialGradient(x-rr*.3,y-rr*.3,0,x,y,rr);dg.addColorStop(0,'#ffcf9e');dg.addColorStop(.5,'#6a2408');dg.addColorStop(1,'#1a0602');g.fillStyle=dg;g.beginPath();g.arc(x,y,rr,0,7);g.fill();}
+g.restore();
+
+// --- glass front: edges, highlights, rim, condensation
+g.save();
+g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;
+g.beginPath();g.ellipse(GX,TOPY,TW,TW*.16,0,0,7);g.stroke();
+g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1.5;g.beginPath();g.moveTo(GX-TW,TOPY);g.lineTo(GX-BW,BOTY);g.stroke();g.beginPath();g.moveTo(GX+TW,TOPY);g.lineTo(GX+BW,BOTY);g.stroke();
+g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=2;g.beginPath();g.ellipse(GX,BOTY,BW,BW*.16,0,0,Math.PI);g.stroke();
+// thick base glass
+let bs=g.createLinearGradient(0,BOTY-26,0,BOTY+26);bs.addColorStop(0,'rgba(255,200,180,.05)');bs.addColorStop(1,'rgba(255,255,255,.18)');
+g.fillStyle=bs;g.beginPath();g.ellipse(GX,BOTY,BW,BW*.16,0,0,Math.PI);g.lineTo(GX-BW,BOTY-26);g.ellipse(GX,BOTY-26,BW,BW*.16,0,Math.PI,0,true);g.closePath();g.fill();
+// vertical highlight streaks
+g.globalCompositeOperation='lighter';
+const streak=(x0,x1,w,a)=>{let s=g.createLinearGradient(0,TOPY,0,BOTY);s.addColorStop(0,`rgba(255,255,255,${a})`);s.addColorStop(.5,`rgba(255,255,255,${a*.4})`);s.addColorStop(1,`rgba(255,255,255,${a*.8})`);
+ g.fillStyle=s;g.beginPath();g.moveTo(x0,TOPY+12);g.lineTo(x0+w,TOPY+12);g.lineTo(x1+w*.8,BOTY-30);g.lineTo(x1,BOTY-30);g.fill();};
+streak(GX-TW+22,GX-BW+20,14,.35);streak(GX-TW+44,GX-BW+38,5,.25);streak(GX+TW-40,GX+BW-34,8,.18);
+g.globalCompositeOperation='source-over';
+// condensation droplets
+g.save();glassBody();g.clip();
+for(let i=0;i<520;i++){const y=SURF+rnd()*(BOTY-SURF-30),hw=hwAt(y),x=GX+(rnd()*2-1)*hw*.97,r=.5+rnd()*rnd()*3.2;
+ g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(x+.4,y+.6,r,0,7);g.fill();
+ g.fillStyle=`rgba(255,230,210,${.18+rnd()*.3})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ g.fillStyle='rgba(255,255,255,.8)';g.fillRect(x-r*.4,y-r*.5,Math.max(.5,r*.4),Math.max(.5,r*.4));}
+// a couple of running drips
+for(let k=0;k<5;k++){const x=GX-150+rnd()*300,y0=SURF+40+rnd()*150,l=40+rnd()*90;g.strokeStyle='rgba(255,230,210,.35)';g.lineWidth=2;g.beginPath();g.moveTo(x,y0);g.lineTo(x+(rnd()-.5)*4,y0+l);g.stroke();g.fillStyle='rgba(255,240,230,.6)';g.beginPath();g.arc(x,y0+l,2.4,0,7);g.fill();}
+g.restore();
+g.restore();
+
+// vignette
+let vg=g.createRadialGradient(W*.45,H*.5,H*.3,W*.45,H*.5,W*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.85)');
+g.fillStyle=vg;g.fillRect(0,0,W,H);
+
+// text right
+g.save();g.textAlign='left';const TX=772;
+g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=22*S;
+g.font='900 118px "Inter Display"';g.fillStyle='#fff';g.fillText('2,2',TX,350);
+g.font='900 74px "Inter Display"';g.fillText('MILLIARDS',TX,432);
+g.shadowBlur=0;g.fillStyle='#ff2a2a';g.fillRect(TX,462,250,60);
+g.font='900 44px "Inter Display"';g.fillStyle='#fff';g.fillText('PAR JOUR',TX+14,507);
+g.restore();
+
+const id=g.getImageData(0,0,W*S,H*S),d=id.data;
+for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*12;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+g.putImageData(id,0,0);document.title='done';
+</script></body></html>
