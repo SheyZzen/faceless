@@ -472,7 +472,7 @@ async function pageModel(id) {
       <div class="card"><h3 style="margin-bottom:8px">Bon à savoir</h3><ul class="todo">
         <li>La miniature est dessinée en code (formes, texte, pictogrammes, cartes) : pas de photo générée par IA.</li>
         <li>Pour une photo ou une image à vous, déposez-la dans le dossier « miniature » de l'épisode et citez son nom dans le prompt.</li>
-        <li>Les règles de la chaîne restent prioritaires : aucun logo reproduit, aucun faux portrait de personne réelle.</li></ul></div></div></div>`;
+        <li>Logos et photos sont permis : déposez le fichier (logo officiel, photo) dans le dossier « miniature » de l'épisode et citez son nom dans le prompt.</li></ul></div></div></div>`;
   const form = $("#f");
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();

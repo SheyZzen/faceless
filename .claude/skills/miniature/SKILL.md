@@ -20,10 +20,13 @@ messages courts.
 3. Lire l'épisode : `config.json` (titre), `script.md`, `notes/publication.md` (titres et idée de miniature
    déjà proposés), `notes/recherche.md` (chiffres et dates vérifiés).
 
-## 2. Limites (prioritaires sur le prompt, à signaler si le prompt les touche)
-- Règles de la chaîne : **aucun logo reproduit** (écrire le nom de la marque en typographie à la place),
-  **aucun faux portrait** d'une personne réelle, aucune fausse archive ; tout chiffre ou date affiché vient de
-  `notes/recherche.md` (statut ✅, ou ⚠️ formulé prudemment).
+## 2. Limites techniques (à signaler si le prompt les touche)
+- Logos de marques, portraits, photos : **autorisés sur les miniatures** si le prompt les demande (la règle
+  « aucun logo / aucun portrait » de la chaîne ne s'applique pas aux miniatures, choix de l'utilisateur).
+  Ils doivent venir d'un fichier (logo officiel en SVG/PNG, photo) déposé par l'utilisateur dans
+  `episodes/<slug>/miniature/` : ne pas redessiner un logo à la main (résultat approximatif). Fichier absent :
+  le demander, en précisant le nom attendu.
+- Chiffres et dates affichés : ceux de `notes/recherche.md`.
 - La miniature est **dessinée en code** (HTML/CSS, SVG, canvas) : formes, typographie, dégradés, textures,
   pictogrammes (`window.ICONS` : SVG lucide par nom) et cartes du monde (`window.GEO`), dans `motion/build/static.js`. Pas de génération
   d'image photoréaliste. Si le prompt demande une photo : utiliser une image fournie par l'utilisateur et
@@ -55,6 +58,6 @@ messages courts.
 - Session cloud : envoyer les PNG (SendUserFile, `display: render`). En local : indiquer qu'elles sont
   visibles dans le Studio (étape « Miniature » de l'épisode) et dans `episodes/<slug>/out/miniatures/`.
 - Pour chaque variante, une ligne : ce qui la distingue et comment elle suit le prompt ; signaler tout écart
-  imposé par la section 2. Demander laquelle garder ou quelles retouches faire, et itérer.
+  imposé par la section 2 (fichier manquant, limite du dessin en code). Demander laquelle garder ou quelles retouches faire, et itérer.
 - Commit des pages `episodes/<slug>/miniature/*.html` (et images fournies) sur la branche de l'épisode
   `episode-<slug>` (jamais sur `main`). Les PNG de `out/` restent hors git.

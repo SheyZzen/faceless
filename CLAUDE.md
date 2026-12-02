@@ -17,7 +17,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 - Livraison par `python motion/deliver.py <slug>` : taille garantie ≤ 400 Mio par fichier
   (limite d'envoi dans la conversation) ; vérifier que chaque fichier envoyé est bien parti.
 - Respect absolu de la narration de l'utilisateur ; faits sourcés dans `notes/recherche.md` ;
-  aucune fausse archive, aucun faux portrait, aucun logo reproduit.
+  aucune fausse archive, aucun faux portrait, aucun logo reproduit (dans les vidéos : les miniatures en
+  sont exemptées, voir `.claude/skills/miniature/SKILL.md`).
 - Branche `episode-<slug>` par épisode, jamais de commit direct sur `main`.
 - Clé ElevenLabs : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ;
   ne jamais la demander dans le chat (outil de credential). En local : fichier `.env` (hors git).
