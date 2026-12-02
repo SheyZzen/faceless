@@ -34,26 +34,24 @@ L(mg,nz.outputs['Fac'],rr.inputs['Value']); L(mg,rr.outputs['Result'],p.inputs['
 gr.data.materials.append(mg)
 
 # --- buildings with lit windows
-mb=mat('bldg'); nt=mb.node_tree; p=P(mb); p.inputs['Base Color'].default_value=(0.02,0.02,0.022,1); p.inputs['Roughness'].default_value=0.6
-tco=nt.nodes.new('ShaderNodeTexCoord'); br=nt.nodes.new('ShaderNodeTexBrick')
-br.inputs['Color1'].default_value=(0,0,0,1); br.inputs['Color2'].default_value=(1,1,1,1); br.inputs['Mortar'].default_value=(0,0,0,1)
-br.inputs['Scale'].default_value=0.5; br.inputs['Mortar Size'].default_value=0.35; br.inputs['Brick Width'].default_value=1.0; br.inputs['Row Height'].default_value=0.6
-br.offset=0.0
-vm=nt.nodes.new('ShaderNodeVectorMath'); vm.operation='MULTIPLY'; vm.inputs[1].default_value=(1,1,1)
-# use object x+y for horizontal, z vertical
+mb=mat('bldg'); nt=mb.node_tree; p=P(mb); p.inputs['Base Color'].default_value=(0.008,0.008,0.009,1); p.inputs['Roughness'].default_value=0.5
+tco=nt.nodes.new('ShaderNodeTexCoord')
 sepo=nt.nodes.new('ShaderNodeSeparateXYZ'); L(mb,tco.outputs['Object'],sepo.inputs[0])
 addxy=nt.nodes.new('ShaderNodeMath'); addxy.operation='ADD'; L(mb,sepo.outputs['X'],addxy.inputs[0]); L(mb,sepo.outputs['Y'],addxy.inputs[1])
 comb=nt.nodes.new('ShaderNodeCombineXYZ'); L(mb,addxy.outputs[0],comb.inputs['X']); L(mb,sepo.outputs['Z'],comb.inputs['Y'])
-L(mb,comb.outputs[0],br.inputs['Vector'])
-th=nt.nodes.new('ShaderNodeValToRGB'); th.color_ramp.elements[0].position=0.55; th.color_ramp.elements[1].position=0.56
-th.color_ramp.interpolation='CONSTANT'
-L(mb,br.outputs['Color'],th.inputs['Fac'])
-inv=nt.nodes.new('ShaderNodeMath'); inv.operation='SUBTRACT'; inv.inputs[0].default_value=1.0; L(mb,br.outputs['Fac'],inv.inputs[1])
-mm=nt.nodes.new('ShaderNodeMath'); mm.operation='MULTIPLY'; L(mb,th.outputs['Color'],mm.inputs[0]); L(mb,inv.outputs[0],mm.inputs[1])
-L(mb,mm.outputs[0],p.inputs['Emission Strength'])
+cell=nt.nodes.new('ShaderNodeVectorMath'); cell.operation='DIVIDE'; cell.inputs[1].default_value=(2.2,1.4,1); L(mb,comb.outputs[0],cell.inputs[0])
+fl=nt.nodes.new('ShaderNodeVectorMath'); fl.operation='FLOOR'; L(mb,cell.outputs[0],fl.inputs[0])
+fr=nt.nodes.new('ShaderNodeVectorMath'); fr.operation='FRACTION'; L(mb,cell.outputs[0],fr.inputs[0])
+wn=nt.nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='3D'; L(mb,fl.outputs[0],wn.inputs['Vector'])
+lit=nt.nodes.new('ShaderNodeMath'); lit.operation='GREATER_THAN'; lit.inputs[1].default_value=0.87; L(mb,wn.outputs['Value'],lit.inputs[0])
+sf=nt.nodes.new('ShaderNodeSeparateXYZ'); L(mb,fr.outputs[0],sf.inputs[0])
+mxw=nt.nodes.new('ShaderNodeMath'); mxw.operation='LESS_THAN'; mxw.inputs[1].default_value=0.62; L(mb,sf.outputs['X'],mxw.inputs[0])
+myw=nt.nodes.new('ShaderNodeMath'); myw.operation='LESS_THAN'; myw.inputs[1].default_value=0.55; L(mb,sf.outputs['Y'],myw.inputs[0])
+m1=nt.nodes.new('ShaderNodeMath'); m1.operation='MULTIPLY'; L(mb,mxw.outputs[0],m1.inputs[0]); L(mb,myw.outputs[0],m1.inputs[1])
+m2=nt.nodes.new('ShaderNodeMath'); m2.operation='MULTIPLY'; L(mb,m1.outputs[0],m2.inputs[0]); L(mb,lit.outputs[0],m2.inputs[1])
+m3=nt.nodes.new('ShaderNodeMath'); m3.operation='MULTIPLY'; m3.inputs[1].default_value=2.5; L(mb,m2.outputs[0],m3.inputs[0])
+L(mb,m3.outputs[0],p.inputs['Emission Strength'])
 p.inputs['Emission Color'].default_value=(1.0,0.62,0.32,1)
-emul=nt.nodes.new('ShaderNodeMath'); emul.operation='MULTIPLY'; emul.inputs[1].default_value=1.6
-L(mb,mm.outputs[0],emul.inputs[0]); L(mb,emul.outputs[0],p.inputs['Emission Strength'])
 def bldg(x,y,wx,wy,h):
     bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,h/2)); b=bpy.context.object; b.scale=(wx,wy,h)
     bpy.ops.object.transform_apply(scale=True); b.data.materials.append(mb)
@@ -77,12 +75,12 @@ def lathe(profile,name,seg=160):
     return ob
 GY=95; RT,RB,HG,TH=19.0,15.5,62.0,0.6
 rt=lambda zz:RB+(RT-RB)*zz/HG
-prof=[(0,0),(RB-0.8,0),(RB,0.8)]+[(rt(z),z) for z in [3,20,40,HG-0.3]]+[(RT-TH*.5,HG+0.1),(RT-TH,HG-0.3)]+[(rt(z)-TH,z) for z in [40,20,7]]+[(RB-TH-0.8,6.2),(0,6.5)]
+prof=[(0,0),(RB-0.8,0),(RB,0.8)]+[(rt(z),z) for z in [3,20,40,HG-0.3]]+[(RT-TH*.5,HG+0.1),(RT-TH,HG-0.3)]+[(rt(z)-TH,z) for z in [40,20,3.2]]+[(RB-TH-0.8,2.6),(0,2.8)]
 gl=lathe(prof,'glass'); gl.location=(0,GY,0)
 mgl=mat('glass'); p=P(mgl); p.inputs['Roughness'].default_value=0; p.inputs['IOR'].default_value=1.5; p.inputs['Transmission Weight'].default_value=1
 gl.data.materials.append(mgl)
 LZ=50.0
-lp=[(0,6.55),(RB-TH-0.85,6.25)]+[(rt(z)-TH-0.05,z) for z in [8,20,35,LZ-0.3]]+[(rt(LZ)-TH-0.5,LZ),(0,LZ)]
+lp=[(0,2.85),(RB-TH-0.85,2.65)]+[(rt(z)-TH-0.05,z) for z in [3.5,20,35,LZ-0.3]]+[(rt(LZ)-TH-0.5,LZ),(0,LZ)]
 lq=lathe(lp,'cola'); lq.location=(0,GY,0)
 ml=mat('cola'); nt=ml.node_tree; p=P(ml); p.inputs['Base Color'].default_value=(0.6,0.25,0.08,1); p.inputs['Roughness'].default_value=0
 p.inputs['IOR'].default_value=1.34; p.inputs['Transmission Weight'].default_value=1
@@ -99,7 +97,7 @@ def spheres(name,pts,m):
 mbub=mat('bub'); p=P(mbub); p.inputs['Transmission Weight'].default_value=1; p.inputs['IOR'].default_value=1/1.34; p.inputs['Roughness'].default_value=0
 pts=[]
 for i in range(1200):
-    z=random.uniform(7,LZ-0.5); r=(rt(z)-TH-1)*math.sqrt(random.random()); a=random.uniform(0,2*math.pi)
+    z=random.uniform(3.5,LZ-0.5); r=(rt(z)-TH-1)*math.sqrt(random.random()); a=random.uniform(0,2*math.pi)
     pts.append((r*math.cos(a),GY+r*math.sin(a),z,random.choice([0.08,0.12,0.18,0.25,0.35])))
 spheres('bubbles',pts,mbub)
 mf=mat('foam'); p=P(mf); p.inputs['Base Color'].default_value=(0.8,0.6,0.45,1); p.inputs['Roughness'].default_value=0.3; p.inputs['Subsurface Weight'].default_value=0.4
@@ -131,7 +129,7 @@ area('rimL',(-60,GY+30,60),(0,GY,30),6,1.2e6,(1,0.95,0.9),sy=80)
 area('rimR',(60,GY+30,60),(0,GY,30),6,1.6e6,(1,0.2,0.15),sy=80)
 area('key',(-40,GY-80,90),(0,GY,30),20,2.5e5,(0.75,0.82,1.0),spread=30)
 # plaza spot pool under the glass
-sp=bpy.data.lights.new('pool','SPOT'); sp.energy=1.6e6; sp.color=(1,0.25,0.1); sp.spot_size=math.radians(50); sp.spot_blend=1; sp.shadow_soft_size=3
+sp=bpy.data.lights.new('pool','SPOT'); sp.energy=8e5; sp.color=(1,0.25,0.1); sp.spot_size=math.radians(50); sp.spot_blend=1; sp.shadow_soft_size=3
 so=bpy.data.objects.new('pool',sp); sc.collection.objects.link(so); so.location=(0,GY-20,70); so.rotation_euler=(Vector((0,GY-15,0))-so.location).to_track_quat('-Z','Y').to_euler()
 
 rc=bpy.data.collections.new('hero')
@@ -164,6 +162,10 @@ for i in range(260):
     o=bpy.data.objects.new('p',pm); sc.collection.objects.link(o); o.location=(r*math.cos(a),GY+r*math.sin(a),0)
     o.rotation_euler=(0,0,a+math.pi/2+random.uniform(-.4,.4))
 
+sb=bpy.data.collections.new('street'); sb.objects.link(bpy.data.objects['Plane'])
+for ob in sc.collection.objects:
+    if ob.name.startswith('p') and ob.data==pm: sb.objects.link(ob)
+for n in ('streetback','pool'): bpy.data.objects[n].light_linking.receiver_collection=sb
 cam=bpy.data.cameras.new('cam'); cam.lens=26; co=bpy.data.objects.new('cam',cam); sc.collection.objects.link(co); sc.camera=co
 co.location=(-8,-34,7.5); tgt=Vector((16,GY,27)); co.rotation_euler=(tgt-co.location).to_track_quat('-Z','Y').to_euler()
 cam.dof.use_dof=True; cam.dof.focus_distance=110; cam.dof.aperture_fstop=8
