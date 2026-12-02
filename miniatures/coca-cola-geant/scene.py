@@ -112,11 +112,6 @@ for i in range(2500):
     z=random.uniform(2,LZ+2); a=random.uniform(math.pi*1.1,math.pi*1.9); r=rt(z)+0.02
     dp.append((r*math.cos(a),GY+r*math.sin(a),z,random.choice([0.1,0.16,0.25,0.4])))
 spheres('drops',dp,md)
-# giant straw (red)
-bpy.ops.mesh.primitive_cylinder_add(radius=1.1,depth=78,location=(6,GY+3,40),rotation=(math.radians(-8),math.radians(14),0)); st=bpy.context.object
-sol=st.modifiers.new('s','SOLIDIFY'); sol.thickness=0.15
-mst=mat('straw'); p=P(mst); p.inputs['Base Color'].default_value=(0.8,0.02,0.02,1); p.inputs['Roughness'].default_value=0.25; p.inputs['Coat Weight'].default_value=0.6
-st.data.materials.append(mst); bpy.ops.object.shade_smooth()
 # a light inside/behind the glass to make the cola glow
 def area(n,loc,tgt,size,e,col,sy=None,spread=None):
     l=bpy.data.lights.new(n,'AREA'); l.energy=e; l.color=col; l.size=size
