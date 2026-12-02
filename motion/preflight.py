@@ -29,6 +29,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
+for _s in (sys.stdout, sys.stderr):   # Windows : ✓, é… affichés sans erreur même quand la sortie est redirigée
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 MOTION = ROOT / "motion"
 
@@ -83,19 +87,19 @@ def main() -> None:
     if "--valider" in sys.argv:
         if not state.exists():
             fail("lancez d'abord : python motion/preflight.py " + slug)
-        st = json.loads(state.read_text())
+        st = json.loads(state.read_text(encoding="utf-8"))
         if not st.get("ok"):
             fail("le dernier contrôle a échoué : corrigez puis relancez-le")
         if st["hash"] != inputs_hash(ep):
             fail("des fichiers ont changé depuis le dernier contrôle : relancez-le")
-        stamp.write_text(json.dumps(st, indent=1))
-        ok("validation enregistrée : le rendu complet est autorisé (node motion/render.mjs " + slug + " --workers 4)")
+        stamp.write_text(json.dumps(st, indent=1), encoding="utf-8")
+        ok("validation enregistrée : le rendu complet est autorisé (node motion/render.mjs " + slug + ")")
         return
 
     step = float(next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--pas"), 2.5))
     if stamp.exists():
         stamp.unlink()                                   # un nouveau contrôle annule la validation précédente
-    state.write_text(json.dumps({"ok": False}))
+    state.write_text(json.dumps({"ok": False}), encoding="utf-8")
 
     # 1. timeline à jour
     tl_path = build / "timeline.json"
@@ -107,7 +111,7 @@ def main() -> None:
         ok("timeline reconstruite (voix ou config.json modifiées)")
     else:
         ok("timeline à jour")
-    tl = json.loads(tl_path.read_text())
+    tl = json.loads(tl_path.read_text(encoding="utf-8"))
     scene_txt = {s["id"]: " " + norm(" ".join(w["w"] for w in s["words"])) + " " for s in tl["scenes"]}
     starts = {s["id"]: s["start"] for s in tl["scenes"]}
 
@@ -122,7 +126,7 @@ def main() -> None:
     if r.returncode:
         fail("erreurs de dessin :\n" + (r.stdout + r.stderr)[-3000:])
     ok(r.stdout.strip().splitlines()[-1])
-    ev = json.loads((build / "audio_events.json").read_text())
+    ev = json.loads((build / "audio_events.json").read_text(encoding="utf-8"))
     total = ev["end"] + ev["tail"]
 
     # 4. musiques et bruitages présents
@@ -150,7 +154,7 @@ def main() -> None:
     sj = mdir / "shorts.json"
     if not sj.exists():
         fail("shorts.json manquant (2 à 3 Shorts, dont au moins 1 vertical natif)")
-    shorts = json.loads(sj.read_text())
+    shorts = json.loads(sj.read_text(encoding="utf-8"))
     if not 2 <= len(shorts) <= 3:
         warn(f"{len(shorts)} Shorts définis (attendu : 2 à 3)")
     if not any(s.get("native") for s in shorts):
@@ -188,9 +192,9 @@ def main() -> None:
     # 7. textes à l'écran
     texts = []
     for f in sorted(mdir.glob("[0-9][0-9]_*.js")) + sorted((mdir / "shorts").glob("*/*.js")):
-        for m in re.finditer(r'M\.(?:txt|words|chars|big|stampTxt|head|person|rappel)\(ctx,[^"]*?"([^"]{2,})"', f.read_text()):
+        for m in re.finditer(r'M\.(?:txt|words|chars|big|stampTxt|head|person|rappel)\(ctx,[^"]*?"([^"]{2,})"', f.read_text(encoding="utf-8")):
             texts.append(f"{f.relative_to(mdir)} : {m.group(1)}")
-    (pre / "textes.txt").write_text("\n".join(texts) + "\n")
+    (pre / "textes.txt").write_text("\n".join(texts) + "\n", encoding="utf-8")
     ok(f"{len(texts)} textes à l'écran → {(pre / 'textes.txt').relative_to(ROOT)} (relire l'orthographe)")
 
     # 8. planches d'images
@@ -231,7 +235,7 @@ def main() -> None:
     ok(f"{frames} images à rendre (~{frames / 17 / 60:.0f} min) ; fichier final estimé ~{size:.0f} Mo en CRF {crf} "
        f"(limite d'envoi : 400 Mio, deliver.py ajuste automatiquement)")
 
-    state.write_text(json.dumps({"ok": True, "hash": inputs_hash(ep), "total_s": total, "frames": frames}, indent=1))
+    state.write_text(json.dumps({"ok": True, "hash": inputs_hash(ep), "total_s": total, "frames": frames}, indent=1), encoding="utf-8")
     print("\nÀ FAIRE avant de valider : regarder TOUTES les planches et relire textes.txt.\n"
           f"Puis : python motion/preflight.py {slug} --valider")
 

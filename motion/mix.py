@@ -12,6 +12,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+for _s in (sys.stdout, sys.stderr):   # Windows : ✓, é… affichés sans erreur même quand la sortie est redirigée
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,7 +101,7 @@ def cap_under(bus: np.ndarray, voice: np.ndarray, env: np.ndarray, margin_db: fl
 def main() -> None:
     slug = sys.argv[1]
     b = ROOT / "episodes" / slug / "motion" / "build"
-    ev = json.loads((b / "audio_events.json").read_text())
+    ev = json.loads((b / "audio_events.json").read_text(encoding="utf-8"))
     total = ev["end"] + ev["tail"]
     N = int(total * SR) + SR
 

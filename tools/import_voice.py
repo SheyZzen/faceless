@@ -351,7 +351,7 @@ def main() -> None:
     ref_prof = ref_level = None
     chaine = ROOT / "assets" / "voix_reference.json"          # profil de la voix de la chaîne (timbre + niveau)
     if a.ref == "chaine":
-        d = json.loads(chaine.read_text())
+        d = json.loads(chaine.read_text(encoding="utf-8"))
         ref_prof, ref_level = np.array(d["profile"]), d["level"]
     elif a.ref:
         ref = [p for p in rec.glob(f"{a.ref}.*") if p.suffix.lower() in EXTS]
@@ -379,7 +379,7 @@ def main() -> None:
         h = file_hash(src, flt + a.language + (file_hash(debut[0], "") if debut else "") + (a.ref or ""))
         meta_path, mp3 = audio / f"{sid}.json", audio / f"{sid}.mp3"
         if not a.force and mp3.exists() and meta_path.exists():
-            if json.loads(meta_path.read_text()).get("hash") == h:
+            if json.loads(meta_path.read_text(encoding="utf-8")).get("hash") == h:
                 print(f"  [{sid}] en cache")
                 continue
         before = probe_duration(src)

@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-from common import episode_dir, load_config, parse_script, probe_duration, run
+from common import ROOT, episode_dir, load_config, parse_script, probe_duration, run
 
 PUNCT = set(".,!?;:…")
 
@@ -52,8 +52,9 @@ def clip_card(label: str, frames: int, cfg: dict, out: Path, draft: bool, tmp: P
     W, H = cfg["resolution"]
     txt = tmp / (out.stem + ".txt")
     txt.write_text(label or " ", encoding="utf-8")
-    font = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-    vf = (f"drawtext=fontfile={font}:textfile={txt}:fontcolor=white:fontsize={H // 14}:"
+    ff = lambda p: Path(p).as_posix().replace(":", "\\:")          # chemin lisible par ffmpeg, Windows compris (C\:/…)
+    font = ff(ROOT / "assets" / "fonts" / "inter" / "Inter-Bold.otf")
+    vf = (f"drawtext=fontfile='{font}':textfile='{ff(txt)}':fontcolor=white:fontsize={H // 14}:"
           f"x=(w-text_w)/2:y=(h-text_h)/2")
     run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c={cfg['card_color']}:s={W}x{H}:r={cfg['fps']}",
          "-frames:v", frames, "-vf", vf, *vid_args(cfg, draft), out])
@@ -140,7 +141,7 @@ def main() -> None:
     fps = cfg["fps"]
     scenes = parse_script(ep / "script.md")["scenes"]
     man_path = ep / "broll/manifest.json"
-    manifest = json.loads(man_path.read_text()) if man_path.exists() else {}
+    manifest = json.loads(man_path.read_text(encoding="utf-8")) if man_path.exists() else {}
     work = ep / "out/work"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -184,7 +185,7 @@ def main() -> None:
         credits += [v["credit"] for v in vis if v.get("credit") and v["credit"] != "propre"]
 
         if cfg["subtitles"] and meta.exists():
-            m = json.loads(meta.read_text())
+            m = json.loads(meta.read_text(encoding="utf-8"))
             words = m.get("words") or (words_from_alignment(m["alignment"]) if m.get("alignment") else [])
             words = apply_fixes(words, cfg.get("subtitle_fixes") or {})
             if words:
@@ -195,11 +196,11 @@ def main() -> None:
 
     # concat vidéo (sans réencodage) et voix
     vlist = work / "video.txt"
-    vlist.write_text("".join(f"file '{p}'\n" for p in clips))
+    vlist.write_text("".join(f"file '{Path(p).as_posix()}'\n" for p in clips), encoding="utf-8")
     video = work / "video.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", vlist, "-c", "copy", video])
     alist = work / "voice.txt"
-    alist.write_text("".join(f"file '{p}'\n" for p in voice_parts))
+    alist.write_text("".join(f"file '{Path(p).as_posix()}'\n" for p in voice_parts), encoding="utf-8")
     voice = work / "voice.wav"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alist, "-c", "copy", voice])
 

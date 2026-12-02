@@ -21,6 +21,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+for _s in (sys.stdout, sys.stderr):   # Windows : ✓, é… affichés sans erreur même quand la sortie est redirigée
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 400 * 1024 * 1024          # limite d'envoi d'un fichier dans la conversation (400 Mio)
 TARGET = 380 * 1024 * 1024         # marge de sécurité
@@ -53,8 +57,8 @@ def main() -> None:
     ep = ROOT / "episodes" / slug
     build, out = ep / "motion" / "build", ep / "out"
     out.mkdir(exist_ok=True)
-    tl = json.loads((build / "timeline.json").read_text())
-    ev = json.loads((build / "audio_events.json").read_text())
+    tl = json.loads((build / "timeline.json").read_text(encoding="utf-8"))
+    ev = json.loads((build / "audio_events.json").read_text(encoding="utf-8"))
     fps, total = tl["fps"], ev["end"] + ev["tail"]
 
     # 1. vidéo complète ?
@@ -107,7 +111,7 @@ def main() -> None:
     for i, s in enumerate(tl["scenes"]):
         t = 0 if i == 0 else int(s["start"])
         lines.append(f"{t // 60:02d}:{t % 60:02d} {s['label']}")
-    (out / "chapitres.txt").write_text("\n".join(lines) + "\n")
+    (out / "chapitres.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "mix.wav"), "-c:a", "aac", "-b:a", "320k", str(out / f"{slug}_audio.m4a")])
     print("✓ sous-titres.srt, chapitres.txt, piste audio M4A\n" + "\n".join("   " + l for l in lines))
 
