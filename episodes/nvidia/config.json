@@ -1,6 +1,19 @@
 {
   "title": "NVIDIA : l'entreprise qui contrôle secrètement l'avenir de l'IA",
   "music": false,
-  "subtitle_fixes": {},
+  "subtitle_fixes": {
+    "ces gars acceptent": "Sega accepte",
+    "Krishevsky": "Krizhevsky",
+    "Paris Moke": "pari moqué",
+    "dans la piste": "dans la pièce",
+    "les plantes puces": "les plans de puces",
+    "CoreWave": "CoreWeave",
+    "du Denise": "du Denny's",
+    "chez Denise": "chez Denny's",
+    "Denise": "Denny's",
+    "les presses": "la presse",
+    "Sorti en": "Sortie en",
+    "est sauvé.": "est sauvée."
+  },
   "keep_repeats": []
 }
