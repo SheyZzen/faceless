@@ -438,6 +438,50 @@ M.card = (ctx, x, y, w, h, a, o = {}) => {
   ctx.restore();
 };
 
+// ---------- plans 3D réalistes pré-rendus (Blender : motion/blender_rendu.py → motion/clips/<nom>/) ----------
+// M.clip(ctx, "immeuble", lt, { debut: 0, vitesse: 1, a: 1, x, y, w, h }) : affiche l'image du plan au temps lt (s).
+// Les images sont chargées avant chaque image vidéo par M.prep (render.mjs / shorts.mjs) ; sinon : cadre d'attente.
+M.CLIPS = window.CLIPS || {};
+M._clipCache = new Map(); M._clipNeed = null;
+M.clipFrame = (nom, lt, o = {}) => {
+  const c = M.CLIPS[nom]; if (!c) return null;
+  const k = Math.max(0, Math.min(c.images - 1, Math.floor(((o.debut || 0) + lt * (o.vitesse ?? 1)) * c.fps + 1e-6)));
+  return k;
+};
+M.clipUrl = (nom, k) => { const c = M.CLIPS[nom]; return c.base + String(c.premiere + k * (c.pas || 1)).padStart(c.chiffres, "0") + ".jpg"; };
+M.clip = (ctx, nom, lt, o = {}) => {
+  const x = o.x ?? 0, y = o.y ?? 0, w = o.w ?? M.W, h = o.h ?? M.H, c = M.CLIPS[nom];
+  const k = M.clipFrame(nom, lt, o);
+  const img = k == null ? null : M._clipCache.get(M.clipUrl(nom, k));
+  if (k != null && M._clipNeed) for (let j = 0; j < 3 && k + j < c.images; j++) M._clipNeed.add(M.clipUrl(nom, k + j));
+  ctx.save(); ctx.globalAlpha *= o.a ?? 1;
+  if (img) {
+    const s = Math.max(w / img.width, h / img.height) * (o.zoom ?? 1);
+    ctx.drawImage(img, x + (w - img.width * s) / 2, y + (h - img.height * s) / 2, img.width * s, img.height * s);
+  } else {                                                   // pas encore rendu (ou contrôle rapide) : cadre d'attente
+    ctx.fillStyle = "#0b0d12"; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#3a4256"; ctx.lineWidth = 3; ctx.setLineDash([18, 12]); ctx.strokeRect(x + 30, y + 30, w - 60, h - 60);
+    ctx.setLineDash([]); ctx.fillStyle = "#8d97ad"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 46px IDisp, sans-serif"; ctx.fillText(`PLAN 3D « ${nom} »`, x + w / 2, y + h / 2 - 30);
+    ctx.font = "400 26px IText, sans-serif";
+    ctx.fillText(c ? `image ${k + 1} / ${c.images}` : "pas encore rendu : python motion/blender_rendu.py …/motion/3d/" + nom + ".py", x + w / 2, y + h / 2 + 30);
+  }
+  ctx.restore();
+};
+// charge les images de plans 3D dont l'image f aura besoin (essai à blanc du dessin), puis garde un petit cache
+M.prep = async (run) => {
+  if (!Object.keys(M.CLIPS).length) return;
+  M._clipNeed = new Set();
+  try { run(); } finally { }
+  const need = [...M._clipNeed]; M._clipNeed = null;
+  await Promise.all(need.filter((u) => !M._clipCache.has(u)).map(async (u) => {
+    const im = new Image(); im.src = u;
+    try { await im.decode(); M._clipCache.set(u, im); } catch (e) { throw new Error("image de plan 3D illisible : " + u); }
+  }));
+  for (const u of need) { const v = M._clipCache.get(u); M._clipCache.delete(u); M._clipCache.set(u, v); }   // récents en dernier
+  while (M._clipCache.size > 40) M._clipCache.delete(M._clipCache.keys().next().value);
+};
+
 // ---------- rendu d'une image -----------------------------------------------------------------
 M.canvas = document.getElementById("c");
 M.ctx = M.canvas.getContext("2d");

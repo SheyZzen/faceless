@@ -8,3 +8,7 @@ episodes/*/recordings/
 episodes/*/motion/build/
 episodes/*/intro/images/
 episodes/*/intro/candidats/
+
+# plans 3D réalistes (images rendues par Blender) et ressources Poly Haven téléchargées
+episodes/*/motion/clips/
+assets/polyhaven/

@@ -58,6 +58,10 @@ if (-not (PythonOk)) {
 }
 if (-not (Have ffmpeg)) { WingetInstall "Gyan.FFmpeg" "ffmpeg" }
 if (-not (Have gh))     { WingetInstall "GitHub.cli" "GitHub CLI" }
+# Blender (plans 3D réalistes, rendu sur la carte graphique) : ~400 Mo, trouvé par motion/blender_rendu.py
+if (-not (Have blender) -and -not (Get-ChildItem "$env:ProgramFiles\Blender Foundation\Blender*\blender.exe" -ErrorAction SilentlyContinue)) {
+  try { WingetInstall "BlenderFoundation.Blender" "Blender (plans 3D réalistes)" } catch { Say "Blender non installé (facultatif) : $_" }
+}
 if (-not (PythonOk)) {
   throw "« python » ne répond pas. Paramètres Windows > Applications > Paramètres avancés des applications > Alias d'exécution d'application : désactivez « python.exe » et « python3.exe », puis relancez Installer.cmd."
 }

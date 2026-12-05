@@ -37,7 +37,7 @@ Installation : environ 15 minutes, une seule fois.
 Ouvrez le dossier `C:\Users\<vous>\faceless` dans l'Explorateur et double-cliquez sur **`Installer.cmd`**.
 Il installe ou vérifie, sans rien vous demander de technique :
 
-- Node.js, Python 3.12, ffmpeg (via winget) ;
+- Node.js, Python 3.12, ffmpeg, **Blender** (plans 3D réalistes) (via winget) ;
 - les modules Python, les cartes et pictogrammes, Playwright et son navigateur Chromium ;
 - **Claude Code** ;
 - votre **clé ElevenLabs** : il vous la demande (saisie masquée) et l'enregistre dans le fichier `.env`,
@@ -118,3 +118,15 @@ puis double-clic sur `Installer.cmd`.
 | La page http://localhost:4321 ne s'ouvre pas | vérifier que la fenêtre noire affiche « Studio prêt » ; essayer http://127.0.0.1:4321 |
 | Accents illisibles ou erreur « UnicodeEncodeError » | relancer `Installer.cmd`, puis fermer et rouvrir le Studio et Claude Code |
 | `401` d'ElevenLabs | clé absente ou erronée : relancer `Installer.cmd` (ou corriger la ligne dans `.env`) |
+
+## 6. Les plans 3D réalistes (Blender, carte graphique)
+
+Les plans 3D réalistes (rue, immeuble en pierre, vue en transparence…) sont calculés par **Blender** sur
+votre carte graphique. Installer.cmd l'installe ; sinon : `winget install BlenderFoundation.Blender`.
+
+Avec une **Radeon RX 6800 XT**, Blender utilise HIP (AMD) : gardez le pilote AMD Adrenalin à jour. Le script
+affiche au démarrage « rendu sur la carte graphique (HIP) ». S'il indique « processeur », mettez à jour le
+pilote, puis dans Blender : Édition → Préférences → Système → Cycles → HIP, la carte doit apparaître.
+
+Claude lance lui-même les rendus (`python motion/blender_rendu.py …`). Comptez quelques secondes par image en
+1080p, soit 10 à 30 min pour un plan de 10 s. Un rendu interrompu reprend où il s'était arrêté.
