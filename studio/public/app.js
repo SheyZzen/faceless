@@ -278,7 +278,10 @@ function stepActions(k) {
   switch (k) {
     case "enregistrement": return `<div class="actions">${O("recordings", "Ouvrir le dossier recordings")}</div>`;
     case "voix": return `<div class="actions">${A("timeline", "Reconstruire la timeline", "", !EP.parts.some((p) => p.voice))}</div>`;
-    case "motion": return `<div class="actions">${A("gen_audio", "Générer musiques et bruitages")}${A("cuecheck", "Vérifier les repères")}${A("check", "Contrôle rapide du dessin")}</div>`;
+    case "motion": return `<div class="actions">${A("gen_audio", "Générer musiques et bruitages")}${A("cuecheck", "Vérifier les repères")}${A("check", "Contrôle rapide du dessin")}</div>
+      <div class="actions"><strong style="align-self:center">Intro</strong>
+      ${EP.intro.conf ? `${A("intro_planche", "Planche de l'intro")}${A("intro", "Rendre l'intro (image + son)")}${EP.intro.images ? "" : A("intro_images", "Retélécharger les images")}`
+        : `<button class="btn" id="intro-claude">✦ Créer l'intro avec Claude</button>`}</div>`;
     case "controle": return `<div class="actions">${A("preflight", "Lancer le contrôle complet", "primary")}
       ${A("valider", "Valider le contrôle", "", !EP.preflightOk || v, `data-confirm="Avez-vous regardé TOUTES les planches et relu les textes ? Le rendu complet sera autorisé."`)}
       ${v ? `<span class="badge ok">✓ Rendu autorisé</span>` : ""}</div>`;
@@ -312,6 +315,15 @@ function partsTable(col, label) {
     ${EP.parts.map((p) => `<tr><td>${p.id}</td><td>${esc(p.label)}</td><td>${p.words}</td>${col ? `<td class="${p[col] ? "y" : "x"}">${p[col] ? "✓" : "—"}</td>` : ""}</tr>`).join("")}</table>`;
 }
 
+function introBlock() {
+  const I = EP.intro;
+  if (!I.conf) return `<h3>Intro (~15 s)</h3><div class="meta" style="margin-bottom:16px">Pas encore d'intro : « Créer l'intro avec Claude » (œuvres de musées du domaine public animées, musique et bruitages, sans voix). Elle est placée automatiquement en tête à la livraison.</div>`;
+  return `<h3>Intro (~15 s)</h3>
+    ${I.video ? `<video controls preload="metadata" src="${media(EP.slug, "motion/build/intro.mp4")}?v=${Math.round(I.video)}" style="max-width:640px"></video>` : ""}
+    ${I.planche ? `<a href="${media(EP.slug, "motion/build/intro/planche.jpg")}" target="_blank"><img src="${media(EP.slug, "motion/build/intro/planche.jpg")}?v=${Math.round(I.planche)}" style="max-width:640px;display:block;margin-top:8px;border-radius:8px"></a>` : ""}
+    ${!I.video && !I.planche ? `<div class="meta">Intro définie (${I.images} images) : lancez la planche ou le rendu.</div>` : ""}<div style="height:16px"></div>`;
+}
+
 function stepContent(k) {
   const info = STEPS[k];
   if (info.doc) return `<div id="docbox"><div class="meta">Chargement…</div></div>${k === "script" ? `<h3 style="margin:18px 0 0">Parties</h3>${partsTable()}` : ""}`;
@@ -326,7 +338,7 @@ function stepContent(k) {
   if (k === "enregistrement") return `<h3>Parties à enregistrer</h3>${partsTable("rec", "Enregistré")}
     ${EP.recordings.length ? `<p class="meta">Fichiers : ${EP.recordings.map(esc).join(", ")}</p>` : ""}`;
   if (k === "voix") return `<h3>Voix par partie</h3>${partsTable("voice", "Importée")}`;
-  if (k === "motion") return `<h3>Scènes par partie</h3>${partsTable("scene", "Scène")}
+  if (k === "motion") return `${introBlock()}<h3>Scènes par partie</h3>${partsTable("scene", "Scène")}
     <h3 style="margin-top:18px">Shorts prévus</h3>${EP.shortsDef.length ? `<table class="parts">${EP.shortsDef.map((s) => `<tr><td>${esc(s.id)}</td><td>${esc(s.title)}</td><td>${s.native ? "vertical natif" : "recadré"}</td></tr>`).join("")}</table>` : `<div class="meta">Aucun.</div>`}`;
   if (k === "controle") return `<div class="doc-bar"><h3 style="flex:1">Planches (${EP.planches.length})</h3>
       ${EP.planches.length ? `<button class="btn small" id="textes">Textes à l'écran</button>` : ""}</div>
@@ -403,6 +415,7 @@ function bindEpisode() {
     $("#modele").addEventListener("change", (e) => { localStorage.setItem("modele", e.target.value); pageEpisode(EP.slug, "miniature"); });
     $("#mini-claude").addEventListener("click", () => openClaude(miniCmd()));
   }
+  $("#intro-claude")?.addEventListener("click", () => openClaude(`/intro episodes/${EP.slug}`));
   $("#textes")?.addEventListener("click", () => loadDoc("motion/build/preflight/textes.txt"));
   $("#pub")?.addEventListener("click", async () => {
     await api(`/api/episodes/${encodeURIComponent(EP.slug)}/studio`, { method: "PUT", body: { published: !EP.published, youtube: $("#yt").value } })

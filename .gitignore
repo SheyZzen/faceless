@@ -6,3 +6,5 @@ episodes/*/out/
 __pycache__/
 episodes/*/recordings/
 episodes/*/motion/build/
+episodes/*/intro/images/
+episodes/*/intro/candidats/

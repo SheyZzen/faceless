@@ -1,0 +1,179 @@
+{
+ "musique": "very fast aggressive fashion-runway trailer, 140 bpm driving drums, ticking clock, staccato strings, relentless build, massive hit at 12 seconds then ringing tail",
+ "musique_db": -4,
+ "grain": 0.18,
+ "vignette": 0.7,
+ "punch": 0.08,
+ "plans": [
+  {
+   "image": "dupre-mer",
+   "duree": 1.3,
+   "transition": "fondu",
+   "couleur": "sombre",
+   "cadre": [
+    0.45,
+    0.55,
+    1.0,
+    1.15
+   ],
+   "son": "riser"
+  },
+  {
+   "texte": "1975.",
+   "duree": 0.5,
+   "transition": "flash",
+   "texte_style": "grand"
+  },
+  {
+   "rafale": [
+    "machine-a-coudre",
+    "tissu-1",
+    "ciseaux",
+    "gravure-rouge",
+    "montre-4",
+    "tissu-9",
+    "robe",
+    "scene-7",
+    "tissu-4",
+    "gravure-duo",
+    "montre-1",
+    "tissu-12"
+   ],
+   "duree_plan": 0.24,
+   "acceleration": true,
+   "duree_fin": 0.16,
+   "flash": 4,
+   "transition": "encre",
+   "son": "whoosh",
+   "cadres": {
+    "machine-a-coudre": [
+     0.55,
+     0.2,
+     1.3,
+     1.5
+    ]
+   }
+  },
+  {
+   "texte": "Une boutique.",
+   "duree": 0.7,
+   "transition": "coupe",
+   "texte_style": "machine",
+   "taille": 72,
+   "son": "tic"
+  },
+  {
+   "rafale": [
+    "ville-2",
+    "piece-or",
+    "ville-7",
+    "scene-9",
+    "tissu-6",
+    "ville-12",
+    "montre-5",
+    "scene-12",
+    "combat-6",
+    "combat-3",
+    "ville-11",
+    "machine-a-coudre",
+    "robe",
+    "scene-2"
+   ],
+   "duree_plan": 0.2,
+   "acceleration": true,
+   "duree_fin": 0.12,
+   "glitch": 5,
+   "flash": 7,
+   "transition": "glitch",
+   "son": "impact",
+   "db": -4,
+   "cadres": {
+    "machine-a-coudre": [
+     0.55,
+     0.2,
+     1.3,
+     1.5
+    ]
+   }
+  },
+  {
+   "image": "combat-4",
+   "duree": 0.7,
+   "transition": "zoom",
+   "couleur": "sombre",
+   "cadre": [
+    0.45,
+    0.4,
+    1.1,
+    1.4
+   ],
+   "mouvement": "secousse"
+  },
+  {
+   "texte": "Toute une industrie",
+   "duree": 0.5,
+   "transition": "glitch",
+   "texte_style": "grand",
+   "taille": 140
+  },
+  {
+   "texte": "à genoux.",
+   "duree": 0.5,
+   "transition": "coupe",
+   "texte_style": "grand",
+   "taille": 170,
+   "son": "impact",
+   "db": -3
+  },
+  {
+   "rafale": [
+    "combat-2",
+    "tissu-9",
+    "combat-7",
+    "ciseaux",
+    "combat-5",
+    "gravure-rouge",
+    "combat-6",
+    "piece-or",
+    "turner-tempete",
+    "montre-4",
+    "scene-2",
+    "tissu-1",
+    "ville-2",
+    "combat-3",
+    "robe",
+    "scene-7"
+   ],
+   "duree_plan": 0.16,
+   "acceleration": true,
+   "duree_fin": 0.1,
+   "flash": 3,
+   "transition": "flash",
+   "son": "whoosh",
+   "zoom_max": 0.8
+  },
+  {
+   "image": "scene-10",
+   "duree": 0.8,
+   "transition": "flash",
+   "couleur": "nb",
+   "cadre": [
+    0.5,
+    0.45,
+    1.05,
+    1.3
+   ],
+   "mouvement": "secousse",
+   "son": "impact"
+  }
+ ],
+ "titre": {
+  "image": "turner-tempete",
+  "texte": "Comment Zara a détruit la concurrence",
+  "surtitre": "Histoires de marques",
+  "duree": 3.2,
+  "transition": "encre",
+  "couleur": "sombre",
+  "taille": 96
+ }
+}

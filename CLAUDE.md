@@ -18,7 +18,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
   (limite d'envoi dans la conversation) ; vérifier que chaque fichier envoyé est bien parti.
 - Respect absolu de la narration de l'utilisateur ; faits sourcés dans `notes/recherche.md` ;
   aucune fausse archive, aucun faux portrait, aucun logo reproduit (dans les vidéos : les miniatures en
-  sont exemptées, voir `.claude/skills/miniature/SKILL.md`).
+  sont exemptées, voir `.claude/skills/miniature/SKILL.md`). Seule exception visuelle des vidéos : l'intro
+  (~15 s, `/intro`) utilise de vraies œuvres de musées du domaine public, créditées dans la description.
 - Branche `episode-<slug>` par épisode, jamais de commit direct sur `main`.
 - Clé ElevenLabs : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ;
   ne jamais la demander dans le chat (outil de credential). En local : fichier `.env` (hors git).
@@ -35,6 +36,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 - `Installer.cmd` (→ `tools/setup.ps1`), `Studio.cmd`, `Lancer-Claude.cmd` : lanceurs Windows
 - `assets/miniatures/modeles.json` : modèles de miniature (prompts de l'utilisateur, édités dans le Studio) ;
   `/miniature` (`.claude/skills/miniature/`) les applique, rendu par `motion/miniature.mjs`
+- `/intro` (`.claude/skills/intro/`) : intro de ~15 s par épisode (`tools/intro_images.py`, `motion/intro.mjs`,
+  `motion/intro.js`, `motion/intro_audio.py`, bruitages communs dans `assets/sons/intro/`) ; placée en tête par `deliver.py`
 - `assets/fonts/inter/` : polices Inter / Inter Display (OFL) utilisées par tous les rendus
 - `assets/voix_reference.json` : profil de la voix de la chaîne (`import_voice.py --ref chaine`)
 - `episodes/<slug>/` : un dossier par épisode (références : `episodes/coca-cola/`, `episodes/zara/`)

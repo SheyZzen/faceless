@@ -110,7 +110,11 @@ dans l'Explorateur Windows).
      puis images fixes de la scène et **les regarder** ;
    - `motion/shorts.json` + scènes du Short natif dans `motion/shorts/<id>/`
      (`node motion/shorts.mjs <slug> --only <id> --stills <id>:3,10,20,30`) ;
-   - `notes/publication.md` (titres, miniature, description).
+   - **intro de ~15 s** (chaque épisode) : suivre `.claude/skills/intro/SKILL.md` (œuvres de musées du
+     domaine public animées, musique + bruitages, sans voix, titre de l'épisode à la fin). Montrer la
+     planche de l'intro et demander « Cette intro vous convient ? » ; `deliver.py` la place en tête ;
+   - `notes/publication.md` (titres, miniature, description, **crédits des images de l'intro** :
+     `python tools/intro_images.py credits <slug>`).
    - miniature : proposer à l'utilisateur de la créer avec `/miniature episodes/<slug> modele=<id>` (modèles
      enregistrés dans le Studio, page « Miniatures », `assets/miniatures/modeles.json`) ; suivre `.claude/skills/miniature/SKILL.md`.
 
@@ -118,7 +122,7 @@ dans l'Explorateur Windows).
 1. `python motion/preflight.py <slug>` : repères, dessin de toute la vidéo, fichiers audio, trous de
    musique, Shorts, textes à l'écran, **planches de toute la vidéo** (1 image / 2,5 s) et de
    **chaque transition**, estimation de la taille.
-2. Regarder **toutes** les planches (`build/preflight/planche_*.png`, outil Read) et lire `textes.txt`.
+2. Regarder **toutes** les planches (`build/preflight/planche_*.png` et `planche_intro.jpg`, outil Read) et lire `textes.txt`.
    Chercher : textes qui débordent ou se chevauchent (titres de chapitre en haut à gauche pendant 4 s,
    sous-titres en bas : rien sous y = 880), éléments vides trop longtemps, compteurs bloqués à 0,
    fautes d'orthographe, chiffres faux, transitions cassées, cartes illisibles.
