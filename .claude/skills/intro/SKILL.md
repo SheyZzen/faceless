@@ -88,7 +88,10 @@ mots-chocs et titre. Le moteur déplace ensuite chaque coupe sur l'attaque la pl
 défaut sur la grille des croches / doubles croches ; `"temps_fort": true` sur un plan (ou une rafale :
 son 1er plan) vise les attaques les plus fortes (±0,3 s). Le titre finit à `musique_duree`. Le rendu
 affiche `calage musique : N/N coupes…`. La musique est gardée dans `intro/musique/` (hors git) :
-si elle est régénérée (autre PC), relancer `--temps` et revérifier la planche. Exemple : `episodes/coca-cola/intro/`.
+si elle est régénérée (autre PC), relancer `--temps` et revérifier la planche.
+Pour une intensité tenue jusqu'au bout, préférer `"musique_plan"` (composition_plan ElevenLabs : sections
+de 3 s minimum, styles par section) à un prompt libre, qui retombe souvent avant la fin ; vérifier la courbe
+d'énergie. `"musique_decalage": 0.37` retire le silence de tête pour que le 1er coup tombe sur la 1re image. Exemple : `episodes/coca-cola/intro/`.
 
 ## 4. Contrôler puis rendre
 1. `node motion/intro.mjs <slug> --planche` → `motion/build/intro/planche.jpg` : **la regarder** (cadrages,
