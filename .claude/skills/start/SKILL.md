@@ -95,7 +95,8 @@ dans l'Explorateur Windows).
 
 ## Étape 5 — Plan visuel, ambiance sonore, Shorts (questions), puis production
 1. Présenter un tableau par partie : ambiance (intensité, bruitages), visuels principaux (cartes, chiffres,
-   objets), moments forts (bruitage, silence avant une révélation), refrain visuel. **Pas de musique de fond
+   objets), moments forts (bruitage, silence avant une révélation), refrain visuel ; proposer 1 à 3 **plans 3D**
+   (`motion/m3d.js`) là où un volume explique mieux (coupe, trajet, intérieur). **Pas de musique de fond
    dans l'épisode** (l'utilisateur l'ajoute au montage) : seule l'intro a une musique.
    Question : « Ce plan vous convient ? » (Oui, lancer la production / Changer l'ambiance de certaines
    parties / Autre).

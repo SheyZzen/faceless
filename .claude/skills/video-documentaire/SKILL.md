@@ -138,6 +138,16 @@ puis écrire une scène par fichier en imitant les fichiers Zara. Squelette :
 - Cartes : `M.cam(lon,lat,z)`, `M.camPath(t,[[t0,cam],…])`, `M.map(ctx,cam,{hl:{[M.ID.ES]:"#5a2222"}})`, `M.proj`,
   `M.route` (trajet animé), `M.graticule`, `M.CITY`, `M.ID` (codes ISO numériques).
 - Son : `M.sfx(nom, t, dB, {len, fo})`, `M.music(piste, t0, t1, dB, fi, fo)`. Sous-titres : `M.subOff(t0, t1)`.
+- **3D** (`motion/m3d.js`, Three.js dans `motion/vendor/`) pour les moments qui s'expliquent mieux en volume
+  (coupe d'un bâtiment, trajet d'un produit, intérieur d'une usine, propagation d'un son…) : 1 à 3 plans 3D de
+  6 à 14 s par épisode, pas plus. `const S = M3.scene({bg, bloom})` puis `S.update = (lt) => {…}` et dans le plan
+  `draw: (ctx, t, s) => { S.draw(ctx, s.lt); /* textes 2D par-dessus */ }`. Briques : `M3.cam(S, [{t,pos,look,fov}], lt)`,
+  `M3.street(S).isolate(p)` (rue → objet seul sur sol miroir), `M3.building({floors}).setXray(p)` (vue en
+  transparence), `M3.room()`, `M3.person().pose(p)/.tint(c)`, `M3.pipe().grow(p)/.flow(lt)`, `M3.waves().update(lt, on)`,
+  `M3.glow(couleur, k)` (lumineux), `M3.line`, `M3.glass`, plus tout Three.js (`M3.T`). Modèle complet à imiter :
+  `motion/exemples/immeuble_xray.js`. Mise au point sans épisode : `node motion/apercu3d.mjs <fichier.js> [--stills 1,5]`
+  (images fixes à regarder), puis vidéo d'aperçu. Pas de faux bâtiment réel reconnaissable ni de logo en 3D ;
+  objets génériques et stylisés. Coût : ~0,5 à 1 s par image (calcul sur le processeur).
 
 Direction artistique (à garder pour la cohérence de la chaîne) : noir `#101010`, blanc cassé `#F2F0EA`,
 anthracite `#292929`, **rouge `#A52A2A` avec parcimonie**, beige `#C8B99D` ; titres Inter Display 800-900 en

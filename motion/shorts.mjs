@@ -55,7 +55,7 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 ${def.native ? "" : '<canvas id="v" width="1080" height="1920"></canvas>'}
 <script>window.MOTION_SIZE=[${cw},${ch}];</script>
 ${js(path.join(build, "timeline.js"))}${js(path.join(here, "build", "static.js"))}
-${js(path.join(here, "engine.js"))}${js(path.join(here, "map.js"))}${js(path.join(here, "kit.js"))}
+${js(path.join(here, "engine.js"))}${js(path.join(here, "map.js"))}${js(path.join(here, "kit.js"))}${js(path.join(here, "vendor", "three.js"))}${js(path.join(here, "m3d.js"))}
 ${scenes.map(js).join("\n")}
 <script>M.finalize(); M.subOff(0, 1e9);</script>
 ${js(path.join(here, "shorts_compose.js"))}
@@ -155,7 +155,7 @@ async function renderShort(browser, def) {
   return final;
 }
 
-const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
+const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 try {
   for (const def of DEFS) {
     if (opt("only") && def.id !== opt("only")) continue;

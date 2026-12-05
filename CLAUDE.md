@@ -30,7 +30,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
 
 ## Carte du dépôt
 - `tools/` : `setup.sh` (préparer la session), `new_episode.py`, `import_voice.py` (voix), `common.py`
-- `motion/` : moteur (`engine.js`, `map.js`, `kit.js`), `render.mjs`, `preflight.py`, `deliver.py`,
+- `motion/` : moteur (`engine.js`, `map.js`, `kit.js`, `m3d.js` = scènes 3D Three.js, exemple dans `motion/exemples/`,
+  aperçu `apercu3d.mjs`), `render.mjs`, `preflight.py`, `deliver.py`,
   `mix.py`, `gen_audio.py`, `shorts.mjs`, `cuecheck.mjs`, `build_timeline.py`
 - `templates/` : modèles copiés dans chaque nouvel épisode
 - `studio/` : tableau de bord local (`server.mjs` + `public/`) : suivi des étapes, contrôle, rendu, livraison

@@ -40,6 +40,8 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <script src="${furl(path.join(here, "engine.js"))}"></script>
 <script src="${furl(path.join(here, "map.js"))}"></script>
 <script src="${furl(path.join(here, "kit.js"))}"></script>
+<script src="${furl(path.join(here, "vendor", "three.js"))}"></script>
+<script src="${furl(path.join(here, "m3d.js"))}"></script>
 ${fs.readdirSync(path.join(ep, "motion")).filter((f) => f.endsWith(".js")).sort()
     .map((f) => `<script src="${furl(path.join(ep, "motion", f))}"></script>`).join("\n")}
 <script>M.finalize();</script>
@@ -69,7 +71,7 @@ async function openPage(browser) {
 }
 
 const fps = TL.fps;
-const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
+const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const { page: p0, errors: e0 } = await openPage(browser);
 const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, tail: M.TAIL, end: M.END, shots: M.shots.length,
   cuts: M.shots.map((s) => ({ t0: s.t0, type: s.tin.type, dur: s.tin.dur })),
@@ -113,7 +115,7 @@ if (!opt("from") && !opt("to") && !flag("force")) {
   const { createHash } = await import("node:crypto");
   const m = path.join(ep, "motion");
   const files = [...fs.readdirSync(m).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(m, f)),
-    ...["engine.js", "map.js", "kit.js"].map((f) => path.join(here, f)),
+    ...["engine.js", "map.js", "kit.js", "m3d.js"].map((f) => path.join(here, f)),
     path.join(build, "timeline.json"), path.join(m, "audio.json"), path.join(ep, "config.json")];
   const h = createHash("sha256");
   for (const f of files) { h.update(path.basename(f) + "\0"); if (fs.existsSync(f)) h.update(fs.readFileSync(f)); }

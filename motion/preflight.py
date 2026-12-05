@@ -55,7 +55,7 @@ def inputs_hash(ep: Path) -> str:
     """Empreinte des fichiers qui déterminent le rendu (même calcul dans render.mjs)."""
     m = ep / "motion"
     files = sorted(p.name for p in m.glob("*.js"))
-    paths = [m / f for f in files] + [MOTION / "engine.js", MOTION / "map.js", MOTION / "kit.js",
+    paths = [m / f for f in files] + [MOTION / "engine.js", MOTION / "map.js", MOTION / "kit.js", MOTION / "m3d.js",
                                       m / "build" / "timeline.json", m / "audio.json", ep / "config.json"]
     h = hashlib.sha256()
     for p in paths:
