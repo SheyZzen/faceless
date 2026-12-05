@@ -1,4 +1,15 @@
 {
   "music": {},
-  "sfx": {}
+  "sfx": {
+    "server_hum": [6.0, "large data center server room ambience, steady fans humming, subtle electrical hum"],
+    "power_on": [2.0, "huge bank of servers powering up, electrical surge and rising hum, cinematic"],
+    "stamp_big": [0.9, "heavy rubber stamp hitting a document on a wooden desk"],
+    "folder_close": [1.2, "thick cardboard file folder closing firmly on a desk, papers inside"],
+    "thumbtack": [0.5, "push pin pressed into a cork board, short"],
+    "diner": [6.0, "quiet 1990s American diner at night, coffee cups, soft murmurs, distant kitchen"],
+    "market_crash": [2.5, "dramatic descending digital alarm tone, stock market crash, tense"],
+    "electric_zap": [0.8, "short electric spark zap"],
+    "clock_tick": [4.0, "loud slow clock ticking, tense"],
+    "chain_tension": [2.0, "heavy metal chain pulled tight and creaking under tension"]
+  }
 }
