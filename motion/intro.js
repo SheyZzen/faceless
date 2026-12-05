@@ -40,12 +40,12 @@
     imgs.forEach((im, k) => {
       const f = n > 1 ? k / (n - 1) : 0, z0 = 1.05 + R() * (r.zoom_max ?? 0.6), dz = (R() < 0.5 ? -1 : 1) * (0.1 + R() * 0.2);
       out.push({
-        image: im, duree: Math.round(lerp(d0, d1, f) * 25) / 25,
+        image: im, duree: Math.round(lerp(d0, d1, f) * (C.fps || 25)) / (C.fps || 25),
         couleur: r.couleur && r.couleur !== "mix" ? r.couleur : COUL[Math.floor(R() * COUL.length)],
         cadre: (r.cadres || {})[im] || [0.4 + R() * 0.2, 0.36 + R() * 0.24, Math.max(1, z0), Math.max(1, z0 + dz)],   // centre de l'œuvre, sauf cadrage imposé
         mouvement: MOUV[Math.floor(R() * MOUV.length)],
         transition: k === 0 ? (r.transition || "flash") : (r.flash && k % r.flash === 0 ? "flash" : r.glitch && k % r.glitch === 0 ? "glitch" : "coupe"),
-        son: k === 0 ? r.son : (r.son_plans ?? null), db: k === 0 ? r.db : (r.db_plans ?? -10), punch: true,
+        temps_fort: k === 0 && r.temps_fort, son: k === 0 ? r.son : (r.son_plans ?? null), db: k === 0 ? r.db : (r.db_plans ?? -10), punch: true,
       });
     });
     return out;
@@ -58,6 +58,50 @@
     p.transition = p.transition || (i === 0 ? "coupe" : "coupe");
     p.T = Math.min(TRANS[p.transition] ?? 0, p.duree * 0.8);
   });
+  // ---------- calage sur la musique ----------
+  // Chaque coupe (début de plan) est déplacée sur l'attaque musicale la plus proche (±0,16 s), à défaut sur
+  // la grille des croches ; un plan marqué "temps_fort": true (ou le 1er plan d'une rafale ainsi marquée) vise les attaques les plus fortes (±0,3 s).
+  // Le dernier plan (titre) finit à musique_duree. Les durées restent ≥ 2 images.
+  let calage = null;
+  if (C.temps && C.musique_duree) {
+    const F = C.fps || 25, q = (x) => Math.round(x * F) / F, minD = 2 / F;
+    const att = C.temps.attaques || [], per = C.temps.periode, ph = C.temps.phase;
+    const fmax = Math.max(...att.map((a) => a.force), 1e-6);
+    const grille = [];
+    for (let k = 0, x = ph; x < C.musique_duree + per; k++, x += per / 4) grille.push({ t: x, croche: k % 2 === 0 });
+    const stats = { coupes: 0, cales: 0, attaques: 0, ecart: 0 };
+    let prev = 0;
+    plans.forEach((p, i) => {
+      if (i === 0) return;
+      const t = p.t0, rest = plans.length - i;                       // garder de la place pour les plans restants
+      const lo = prev + minD, hi = C.musique_duree - rest * minD;
+      const fort = p.temps_fort || p.titre;
+      const tol = fort ? 0.3 : 0.16;
+      let best = null, bs = Infinity;
+      for (const a of att) {
+        if (a.t < lo || a.t > hi || Math.abs(a.t - t) > tol) continue;
+        const sc = Math.abs(a.t - t) - (fort ? 0.25 : 0.06) * (a.force / fmax);
+        if (sc < bs) { bs = sc; best = { t: a.t, att: true }; }
+      }
+      if (!best) for (const g of grille) {                            // croches d'abord, doubles croches pour les plans très courts
+        if (g.t < lo || g.t > hi || Math.abs(g.t - t) > tol) continue;
+        const sc = Math.abs(g.t - t) + (g.croche ? 0.02 : 0.06);
+        if (sc < bs) { bs = sc; best = { t: g.t, att: false }; }
+      }
+      stats.coupes++;
+      let nt = clamp(t, lo, hi);
+      if (best) { nt = best.t; stats.cales++; if (best.att) stats.attaques++; stats.ecart += Math.abs(best.t - t); }
+      p.t0 = Math.max(lo, q(nt));
+      prev = p.t0;
+    });
+    plans.forEach((p, i) => {
+      p.duree = (i + 1 < plans.length ? plans[i + 1].t0 : C.musique_duree) - p.t0;
+      p.T = Math.min(TRANS[p.transition] ?? 0, p.duree * 0.8);
+    });
+    t0 = C.musique_duree;
+    stats.ecart = +(stats.ecart / Math.max(1, stats.cales)).toFixed(3);
+    calage = stats;
+  }
   const DUREE = t0;
   const sons = [];
   plans.forEach((p) => {
@@ -254,7 +298,7 @@
   }
 
   window.INTRO = {
-    duree: DUREE, sons, plans: plans.map((p) => ({ t0: p.t0, duree: p.duree, image: p.image || null, texte: p.texte || null, transition: p.transition })),
+    duree: DUREE, sons, calage, plans: plans.map((p) => ({ t0: p.t0, duree: p.duree, image: p.image || null, texte: p.texte || null, transition: p.transition })),
     frame,
     ready: Promise.all(Object.entries(C.images).map(([k, url]) => new Promise((ok, ko) => {
       // image réduite à 2200 px max (mémoire : jusqu'à ~40 images par processus)

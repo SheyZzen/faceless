@@ -77,6 +77,19 @@ retélécharge sur un autre PC.
   titre → titre). `"son": "impact"` pour le remplacer (whoosh, impact, encre, glitch, flash, riser, titre,
   tic), `"son": null` pour aucun, `"db": -6` pour le baisser. Bruitages libres : `"sons": [{"t": 4.2, "son": "tic"}]`.
 
+### Coupes calées sur la musique (mode intense)
+Pour que chaque transition tombe sur un temps fort : ajouter `"musique_duree": 15` dans `intro.json`
+(prompt musical avec un tempo explicite, ex. « 128 bpm »), puis **avant d'écrire les plans** :
+```bash
+python motion/intro_audio.py <slug> --temps   # génère la musique seule → intro/temps.json (BPM, temps, attaques)
+```
+Lire les attaques les plus fortes et la courbe d'énergie (creux, gros impact) pour placer rafales,
+mots-chocs et titre. Le moteur déplace ensuite chaque coupe sur l'attaque la plus proche (±0,16 s), à
+défaut sur la grille des croches / doubles croches ; `"temps_fort": true` sur un plan (ou une rafale :
+son 1er plan) vise les attaques les plus fortes (±0,3 s). Le titre finit à `musique_duree`. Le rendu
+affiche `calage musique : N/N coupes…`. La musique est gardée dans `intro/musique/` (hors git) :
+si elle est régénérée (autre PC), relancer `--temps` et revérifier la planche. Exemple : `episodes/coca-cola/intro/`.
+
 ## 4. Contrôler puis rendre
 1. `node motion/intro.mjs <slug> --planche` → `motion/build/intro/planche.jpg` : **la regarder** (cadrages,
    lisibilité des textes, orthographe, rien de vide). `--stills 2.6,3.1` pour voir une transition en cours.

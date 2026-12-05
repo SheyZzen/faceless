@@ -2,6 +2,13 @@
 
     python motion/intro_audio.py <slug>          (appelé par motion/intro.mjs ; génère ce qui manque)
     python motion/intro_audio.py --sons          génère seulement les bruitages communs (assets/sons/intro/)
+    python motion/intro_audio.py <slug> --temps  génère la musique seule et repère ses temps forts
+                                                 → episodes/<slug>/intro/temps.json (calage des coupes)
+
+Calage : si intro.json donne « musique_duree » (s), la musique est générée à cette longueur, une fois,
+indépendamment du montage ; `--temps` en extrait tempo, temps et attaques, et intro.js cale chaque coupe
+sur l'attaque ou le temps le plus proche. La musique est gardée dans intro/musique/ (hors git) : la
+régénérer change les temps, il faut alors relancer `--temps`.
 
 Entrées : episodes/<slug>/intro/intro.json (« musique » : prompt ElevenLabs) et
           episodes/<slug>/motion/build/intro/evenements.json (exporté par intro.mjs : [{t, son, gain}], durée).
@@ -75,6 +82,59 @@ def gen_music(prompt: str, length: float, out: Path) -> None:
     print(f"✓ musique de l'intro ({length:.0f} s)")
 
 
+def music_file(ep: Path, conf: dict, dur: float) -> tuple[Path, float]:
+    """Fichier musique (nom = empreinte du prompt et de la longueur) et sa longueur."""
+    prompt = conf.get("musique", "")
+    if conf.get("musique_duree"):
+        length = float(conf["musique_duree"]) + 1.0
+        h = hashlib.sha1(f"{prompt}|{length:.2f}|cale".encode()).hexdigest()[:10]
+        return ep / "intro" / "musique" / f"musique_{h}.mp3", length
+    h = hashlib.sha1(f"{prompt}|{dur:.2f}".encode()).hexdigest()[:10]
+    return ep / "motion" / "build" / "intro" / f"musique_{h}.mp3", dur + 1.5
+
+
+def analyse(path: Path) -> dict:
+    """Tempo, grille de temps et attaques (onsets) de la musique, sans dépendance hors numpy."""
+    sr, hop, nfft = 22050, 256, 2048
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    win = np.hanning(nfft).astype(np.float32)
+    n = 1 + (len(x) - nfft) // hop
+    frames = np.lib.stride_tricks.as_strided(x, (n, nfft), (x.strides[0] * hop, x.strides[0]))
+    mag = np.log1p(100 * np.abs(np.fft.rfft(frames * win, axis=1)))
+    flux = np.maximum(0, np.diff(mag, axis=0)).sum(axis=1)
+    flux = np.concatenate([[0], flux])
+    env = flux - np.convolve(flux, np.ones(31) / 31, mode="same")     # retire la tendance lente
+    env = np.maximum(env, 0)
+    env /= env.max() or 1
+    fps = sr / hop
+    t = np.arange(len(env)) / fps
+    # tempo : autocorrélation de l'enveloppe, 70 à 180 BPM, légère préférence autour de 125
+    ac = np.correlate(env, env, mode="full")[len(env) - 1:]
+    lags = np.arange(len(ac)) / fps
+    ok = (lags > 60 / 180) & (lags < 60 / 70)
+    bpm_c = 60 / lags[ok]
+    score = ac[ok] * np.exp(-0.5 * (np.log2(bpm_c / 125) / 0.9) ** 2)
+    period = lags[ok][np.argmax(score)]
+    # phase : décalage qui place le plus d'énergie sur la grille
+    best, phase = -1, 0.0
+    for ph in np.arange(0, period, 1 / fps):
+        idx = np.round((np.arange(ph, t[-1], period)) * fps).astype(int)
+        v = env[idx[idx < len(env)]].sum()
+        if v > best:
+            best, phase = v, ph
+    beats = np.arange(phase, t[-1], period)
+    # attaques : maxima locaux (±60 ms) au-dessus d'un seuil adaptatif
+    w = int(0.06 * fps)
+    thr = np.convolve(env, np.ones(int(fps)) / int(fps), mode="same") * 1.25 + 0.06
+    onsets = [(round(float(t[i]), 3), round(float(env[i]), 3)) for i in range(w, len(env) - w)
+              if env[i] == env[i - w:i + w + 1].max() and env[i] > thr[i]]
+    return {"bpm": round(60 / period, 2), "periode": round(float(period), 4), "phase": round(float(phase), 4),
+            "temps": [round(float(b), 3) for b in beats],
+            "attaques": [{"t": a, "force": f} for a, f in onsets]}
+
+
 def load(path: Path) -> np.ndarray:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
@@ -89,6 +149,19 @@ def main() -> None:
     slug = sys.argv[1]
     ep = ROOT / "episodes" / slug
     conf = json.loads((ep / "intro" / "intro.json").read_text(encoding="utf-8"))
+    if "--temps" in sys.argv:
+        if not conf.get("musique") or not conf.get("musique_duree"):
+            sys.exit("✗ --temps demande « musique » et « musique_duree » dans intro.json")
+        mfile, length = music_file(ep, conf, 0)
+        mfile.parent.mkdir(parents=True, exist_ok=True)
+        gen_music(conf["musique"], length, mfile)
+        a = analyse(mfile)
+        a["musique"] = mfile.name
+        (ep / "intro" / "temps.json").write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
+        fortes = sorted(a["attaques"], key=lambda o: -o["force"])[:8]
+        print(f"✓ temps : {a['bpm']} BPM, {len(a['temps'])} temps, {len(a['attaques'])} attaques ; "
+              f"plus fortes : {', '.join(f'{o['t']:.2f}' for o in sorted(fortes, key=lambda o: o['t']))} s")
+        return
     b = ep / "motion" / "build" / "intro"
     ev = json.loads((b / "evenements.json").read_text(encoding="utf-8"))
     dur = ev["duree"]
@@ -100,9 +173,9 @@ def main() -> None:
     mix = np.zeros((int(dur * SR), 2), dtype=np.float32)
     prompt = conf.get("musique", "")
     if prompt:
-        h = hashlib.sha1(f"{prompt}|{dur:.2f}".encode()).hexdigest()[:10]
-        mfile = b / f"musique_{h}.mp3"
-        gen_music(prompt, dur + 1.5, mfile)
+        mfile, length = music_file(ep, conf, dur)
+        mfile.parent.mkdir(parents=True, exist_ok=True)
+        gen_music(prompt, length, mfile)
         m = load(mfile)[: len(mix)]
         m *= 10 ** (conf.get("musique_db", -4) / 20)
         mix[: len(m)] += m
@@ -121,7 +194,8 @@ def main() -> None:
                    input=mix.tobytes(), check=True)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
                         "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
-    meas = json.loads(r.stderr[r.stderr.rindex("{"):])
+    i0 = r.stderr.rindex("{")
+    meas = json.loads(r.stderr[i0:r.stderr.index("}", i0) + 1])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
                     f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}"
                     f":measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:linear=true",
