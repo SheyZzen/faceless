@@ -102,6 +102,9 @@ def main() -> None:
     slug = sys.argv[1]
     b = ROOT / "episodes" / slug / "motion" / "build"
     ev = json.loads((b / "audio_events.json").read_text(encoding="utf-8"))
+    cfg = json.loads((ROOT / "episodes" / slug / "config.json").read_text(encoding="utf-8"))
+    if cfg.get("music") is False:              # musique de fond ajoutée par l'auteur au montage
+        ev["music"] = []
     total = ev["end"] + ev["tail"]
     N = int(total * SR) + SR
 
@@ -164,14 +167,18 @@ def main() -> None:
     bb = np.sqrt((bed[: k * hop] ** 2).mean(axis=1).reshape(k, hop).mean(axis=1)) + 1e-9
     spk = env[: k * hop, 0].reshape(k, hop).mean(axis=1) > 0.6
     over = float(((20 * np.log10(vb / bb) < 10) & spk).sum() / max(spk.sum(), 1))
-    mgap = 20 * np.log10(rms(voice[speak]) / rms(music[speak]))
-    pause = (env[:, 0] < 0.05) & (np.arange(N) < int(ev["end"] * SR))
-    mpause = 20 * np.log10(rms(voice[speak]) / rms(music[pause]))
-    print(f"musique : {mgap:+.1f} dB sous la voix pendant la parole, {mpause:+.1f} dB sous le niveau de la voix entre les phrases")
+    if ev["music"]:
+        mgap = 20 * np.log10(rms(voice[speak]) / rms(music[speak]))
+        pause = (env[:, 0] < 0.05) & (np.arange(N) < int(ev["end"] * SR))
+        mpause = 20 * np.log10(rms(voice[speak]) / rms(music[pause]))
+        print(f"musique : {mgap:+.1f} dB sous la voix pendant la parole, {mpause:+.1f} dB sous le niveau de la voix entre les phrases")
+    else:
+        print("musique : aucune (désactivée pour cet épisode) — voix + bruitages seulement")
     print(f"voix {gap:+.1f} dB au-dessus de la musique+bruitages pendant la parole"
           f" ({'OK' if gap >= 14 else 'TROP FORT'}) ; moments où le fond s'approche à moins de 10 dB de la voix : {over:.1%}")
 
-    mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1).astype(np.float32)
+    scale = 1 / max(1.0, np.abs(mix).max() / 0.95)
+    mix = np.clip(mix * scale, -1, 1).astype(np.float32)
     raw = b / "mix_raw.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
                     "-t", f"{total:.3f}", str(raw)], input=mix.tobytes(), check=True)
@@ -186,6 +193,16 @@ def main() -> None:
                     f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
                     ":linear=true", "-ar", str(SR), str(out)], check=True)
     raw.unlink()
+    # pistes séparées (voix / bruitages / musique), même gain que le mix : leur somme redonne le mix
+    gain_db = min(-14 - float(m["input_i"]), -1.5 - float(m["input_tp"]))
+    stems = {"voix": voice, "bruitages": sfx}
+    if ev["music"]:
+        stems["musique"] = music
+    for name, st in stems.items():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                        "-t", f"{total:.3f}", "-af", f"volume={gain_db:.3f}dB", "-c:a", "pcm_f32le",
+                        str(b / f"piste_{name}.wav")], input=(st * scale).astype(np.float32).tobytes(), check=True)
+    print(f"pistes séparées : {', '.join('piste_' + n + '.wav' for n in stems)} (gain {gain_db:+.2f} dB, alignées sur le mix)")
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(out), "-af", "ebur128=peak=true",
                         "-f", "null", "-"], capture_output=True, text=True)
     i_lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1]
