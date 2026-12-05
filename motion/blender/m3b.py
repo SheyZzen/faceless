@@ -152,11 +152,21 @@ def setup(duree: float, fps: int = 30, moteur: str = "CYCLES", echantillons: int
 
 
 def _gpu():
-    """carte graphique si disponible : NVIDIA (OptiX/CUDA), AMD (HIP), Intel (oneAPI), Mac (Metal) ; sinon processeur"""
+    """carte graphique si disponible : NVIDIA (OptiX/CUDA), AMD (HIP), Intel (oneAPI), Mac (Metal) ; sinon processeur.
+    La puce graphique intégrée au processeur (« AMD Radeon(TM) Graphics », Intel UHD/Iris) est écartée quand une vraie
+    carte est présente : avec HIP elle fait planter le rendu. FACELESS_GPU=<morceau du nom> impose une carte ;
+    FACELESS_GPU=cpu impose le processeur."""
+    import re
+    choix = os.environ.get("FACELESS_GPU", "").strip()
+    if choix.lower() in ("cpu", "processeur"):
+        SC.cycles.device = "CPU"
+        print("rendu sur le processeur (FACELESS_GPU=cpu)", flush=True)
+        return
     try:
         prefs = bpy.context.preferences.addons["cycles"].preferences
     except KeyError:
         return
+    integre = re.compile(r"Radeon\(TM\) Graphics$|Radeon Graphics$|Intel.*(UHD|Iris|Graphics)|Vega \d+ Graphics", re.I)
     for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
         try:
             prefs.compute_device_type = kind
@@ -164,9 +174,13 @@ def _gpu():
         except TypeError:
             continue
         devs = [d for d in prefs.devices if d.type == kind]
+        if choix:
+            devs = [d for d in devs if choix.lower() in d.name.lower()]
+        elif len(devs) > 1:
+            devs = [d for d in devs if not integre.search(d.name.strip())] or devs[:1]
         if devs:
             for d in prefs.devices:
-                d.use = d.type == kind
+                d.use = d in devs
             SC.cycles.device = "GPU"
             print(f"rendu sur la carte graphique ({kind}) : {', '.join(d.name for d in devs)}", flush=True)
             return
