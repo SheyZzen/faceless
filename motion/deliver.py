@@ -5,9 +5,10 @@
 
 Étapes :
   1. vérifie build/video.mp4 : nombre d'images = durée × 25 (sinon : rendu incomplet → on s'arrête)
-  2. mix.py --mux (refuse si les durées image/son diffèrent) ; si intro/intro.json existe : intro (re)rendue
+  2. mix.py (refuse si les durées image/son diffèrent) ; si intro/intro.json existe : intro (re)rendue
      si besoin (intro.mjs --si-besoin) et placée en tête, sous-titres et chapitres décalés d'autant
-  3. compression H.264 : qualité CRF choisie selon la durée, PRÉDITE sur 3 extraits de 20 s ;
+  3. compression H.264 en UNE passe (intro + rendu + mix WAV) : CRF choisi selon la durée, taille PRÉDITE sur
+     3 extraits de 20 s + l'intro ;
      si la prédiction dépasse la limite, débit calculé pour tomber sous 380 Mio ; taille vérifiée à la fin
   4. sous-titres.srt, chapitres.txt (minutages réels), pistes séparées voix / bruitages / musique (WAV 24 bits,
      alignées sur la vidéo finale ; avec une intro : décalées d'autant + piste « intro »)
@@ -48,9 +49,25 @@ def mib(n: float) -> str:
     return f"{n / 1024 / 1024:.0f} Mio"
 
 
-def encode(src: Path, dst: Path, vargs: list[str], extra: list[str] | None = None) -> None:
-    sh(["ffmpeg", "-y", "-v", "error", *(extra or []), "-i", str(src), "-c:v", "libx264", "-preset", "medium",
-        "-tune", "animation", *vargs, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dst)])
+AUDIO_K = 320                      # AAC 320 kb/s : le son n'est compressé qu'une fois, depuis le mix WAV
+
+
+def sources(build: Path, intro: Path | None, fps: int) -> list[str]:
+    """Entrées ffmpeg + graphe : [intro +] rendu + mix.wav → [v][a]. Une seule passe d'encodage pour tout
+    (avant : rendu → collage de l'intro réencodé en CRF 12 → compression finale, soit 2 passes de trop)."""
+    v, wav = build / "video.mp4", build / "mix.wav"
+    norm_a = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
+    if intro is None:
+        return ["-i", str(v), "-i", str(wav), "-filter_complex", f"[0:v]setsar=1[v];[1:a]{norm_a}[a]"]
+    return ["-i", str(intro), "-i", str(v), "-i", str(wav), "-filter_complex",
+            f"[0:v]fps={fps},setsar=1[v0];[1:v]fps={fps},setsar=1[v1];[0:a]{norm_a}[a0];[2:a]{norm_a}[a1];"
+            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"]
+
+
+def encode(src: list[str], dst: Path, vargs: list[str], audio: bool = True) -> None:
+    sh(["ffmpeg", "-y", "-v", "error", *src, "-map", "[v]", *(["-map", "[a]", "-c:a", "aac", "-b:a", f"{AUDIO_K}k"] if audio else []),
+        "-c:v", "libx264", "-preset", "medium", "-tune", "animation", *vargs, "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart", str(dst)])
 
 
 def srt_shift(text: str, off: float) -> str:
@@ -61,24 +78,17 @@ def srt_shift(text: str, off: float) -> str:
     return re.sub(r"(\d\d):(\d\d):(\d\d),(\d\d\d)", f, text)
 
 
-def add_intro(slug: str, ep: Path, build: Path, final: Path, fps: int) -> tuple[Path, float]:
-    """Rend l'intro si nécessaire et la place devant la vidéo (même cadence, raccord image et son)."""
+def prepare_intro(slug: str, ep: Path, build: Path) -> tuple[Path | None, float]:
+    """Rend l'intro si nécessaire ; elle sera placée en tête pendant la compression finale."""
     if not (ep / "intro" / "intro.json").exists():
-        return final, 0.0
+        return None, 0.0
     r = subprocess.run(["node", "motion/intro.mjs", slug, "--si-besoin"], cwd=ROOT, text=True)
     if r.returncode:
         sys.exit("✗ rendu de l'intro impossible (voir ci-dessus)")
     intro = build / "intro.mp4"
     d = float(probe(intro, "format=duration"))
-    both = build / f"{slug}_avec_intro.mp4"
     print(f"… intro ({d:.1f} s) placée en tête")
-    sh(["ffmpeg", "-y", "-v", "error", "-i", str(intro), "-i", str(final), "-filter_complex",
-        f"[0:v]fps={fps},setsar=1[v0];[1:v]fps={fps},setsar=1[v1];"
-        "[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
-        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
-        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", str(both)])
-    return both, d
+    return intro, d
 
 
 def main() -> None:
@@ -102,35 +112,45 @@ def main() -> None:
         sys.exit(f"✗ rendu incomplet : {n} images au lieu de {want} — relancer le rendu")
     print(f"✓ vidéo : {n} images = {total:.2f} s × {fps}")
 
-    # 2. mixage + assemblage
-    print(sh([sys.executable, "motion/mix.py", slug, "--mux"]).strip())
-    final, intro_d = add_intro(slug, ep, build, build / f"{slug}_final.mp4", fps)
+    # 2. mixage (voix + bruitages → mix.wav, pistes séparées) ; intro rendue si besoin
+    print(sh([sys.executable, "motion/mix.py", slug]).strip())
+    vdur = float(probe(video, "format=duration"))
+    if abs(vdur - total) > 0.05:
+        sys.exit(f"✗ la vidéo dure {vdur:.2f} s mais le son {total:.2f} s — rendu incomplet ou périmé")
+    intro, intro_d = prepare_intro(slug, ep, build)
+    main_d = total
     total += intro_d
+    src = sources(build, intro, fps)
 
-    # 3. compression avec taille garantie
+    # 3. compression avec taille garantie (intro + vidéo + son en une seule passe)
     crf = 18 if total <= 600 else 20 if total <= 900 else 21
     sample = build / "echantillon.mp4"
     per_s = 0.0
-    for k in range(3):                                   # 3 extraits de 20 s répartis dans la vidéo
-        t = total * (k + 1) / 4 - 10
-        encode(final, sample, ["-crf", str(crf), "-t", "20"], ["-ss", f"{max(0, t):.2f}"])
+    for k in range(3):                                   # 3 extraits de 20 s de la vidéo (image seule)
+        t = main_d * (k + 1) / 4 - 10
+        sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0, t):.2f}", "-t", "20", "-i", str(video), "-an",
+            "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", str(crf), "-pix_fmt", "yuv420p", str(sample)])
         per_s += sample.stat().st_size / 20 / 3
+    intro_size = 0
+    if intro is not None:                                # l'intro, très dense, est mesurée à part
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(intro), "-an", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
+            "-crf", str(crf), "-pix_fmt", "yuv420p", str(sample)])
+        intro_size = sample.stat().st_size
     sample.unlink()
-    predicted = per_s * total * 1.05
+    predicted = (per_s * main_d + intro_size) * 1.05 + AUDIO_K * 1000 / 8 * total
     dst = out / f"{slug}_1080p_youtube.mp4"
     if predicted <= TARGET:
         print(f"… compression CRF {crf} (taille prévue ~{mib(predicted)})")
-        encode(final, dst, ["-crf", str(crf)])
+        encode(src, dst, ["-crf", str(crf)])
     else:
-        audio_kbps = int(probe(final, "stream=bit_rate", ["-select_streams", "a"]) or 320000) / 1000
-        vk = int(TARGET * 8 / total / 1000 - audio_kbps)
+        vk = int(TARGET * 8 / total / 1000 - AUDIO_K)
         print(f"… CRF {crf} donnerait ~{mib(predicted)} > 380 Mio : débit fixé à {vk} kb/s")
-        encode(final, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.5)}k", "-bufsize", f"{vk * 2}k"])
+        encode(src, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.5)}k", "-bufsize", f"{vk * 2}k"])
     size = dst.stat().st_size
     if size > LIMIT:                                     # filet de sécurité (ne devrait pas arriver)
-        vk = int(TARGET * 8 / total / 1000 * 0.9 - 320)
+        vk = int(TARGET * 8 / total / 1000 * 0.9 - AUDIO_K)
         print(f"⚠ {mib(size)} > 400 Mio : réencodage à {vk} kb/s")
-        encode(final, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.3)}k", "-bufsize", f"{vk * 2}k"])
+        encode(src, dst, ["-b:v", f"{vk}k", "-maxrate", f"{int(vk * 1.3)}k", "-bufsize", f"{vk * 2}k"])
         size = dst.stat().st_size
     d = float(probe(dst, "format=duration"))
     if abs(d - total) > 0.2:

@@ -32,7 +32,9 @@ const build = path.join(ep, "motion", "build");
 const bi = path.join(build, "intro");
 fs.mkdirSync(bi, { recursive: true });
 const out = path.join(build, "intro.mp4");
-const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ep, "config.json"), "utf8")).fps || 25; } catch { return 25; } })();   // même cadence que l'épisode (raccord sans saut)
+// même cadence que le rendu de l'épisode (timeline.json, 25 i/s) : sans conversion à la livraison, les coupes
+// calées sur la musique restent à l'image près (le « fps » de config.json n'est pas celui du rendu)
+const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ep, "motion", "build", "timeline.json"), "utf8")).fps || 25; } catch { return 25; } })();
 
 // images utilisées → chemins ; erreur claire si l'une manque
 const names = [...new Set([...(conf.plans || []), conf.titre || {}].flatMap((p) => p.rafale || [p.image]).filter(Boolean))];
@@ -50,6 +52,7 @@ const temps = conf.musique_duree && fs.existsSync(tempsPath) ? JSON.parse(fs.rea
 if (conf.musique_duree && !temps) console.log(`⚠ coupes non calées : lancez d'abord python motion/intro_audio.py ${slug} --temps`);
 for (const f of [confPath, ...(temps ? [tempsPath] : []), path.join(here, "intro.js"), path.join(here, "intro_audio.py"),
   ...names.map((n) => path.join(dir, "images", `${n}.jpg`))]) { h.update(path.basename(f) + "\0"); h.update(fs.readFileSync(f)); }
+h.update(`fps=${FPS}`);
 const hash = h.digest("hex");
 const stamp = path.join(bi, "rendu.json");
 if (flag("si-besoin") && fs.existsSync(out) && fs.existsSync(stamp) && JSON.parse(fs.readFileSync(stamp, "utf8")).hash === hash) {

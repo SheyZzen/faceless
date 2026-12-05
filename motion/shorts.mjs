@@ -84,7 +84,7 @@ async function openPage(browser, html, def) {
   return { page, errors, ...res };
 }
 
-const grab = (page) => page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, 0);
+const grab = (page) => page.evaluate(async (f) => (await M.imagesJPEG(SH.renderFrame, SH.v, f))[0], 0);
 
 async function renderShort(browser, def) {
   const html = pageHtml(def);
@@ -102,7 +102,7 @@ async function renderShort(browser, def) {
     for (const tok of stillsArg.split(",")) {
       const [id, tt] = tok.includes(":") ? tok.split(":") : [def.id, tok];
       if (id !== def.id) continue;
-      const url = await first.page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/png"); }, Math.round(+tt * fps));
+      const url = await first.page.evaluate(async (f) => (await M.imagesJPEG(SH.renderFrame, SH.v, f, 1, "image/png"))[0], Math.round(+tt * fps));
       const out = path.join(dir, `short_${def.id}_${(+tt).toFixed(2)}.png`);
       fs.writeFileSync(out, Buffer.from(url.slice(url.indexOf(",") + 1), "base64"));
       console.log(out);
@@ -110,27 +110,31 @@ async function renderShort(browser, def) {
     return null;
   }
 
+  // un navigateur par processus (processus graphique propre), images par lots, intermédiaire rapide et quasi
+  // sans perte ; la compression finale (medium, CRF 18, multi-thread) est faite une seule fois à l'assemblage
   const workers = +opt("workers", defaultWorkers());
-  const pages = [first];
-  for (let w = 1; w < workers; w++) pages.push(await openPage(browser, html, def));
-  const chunk = Math.ceil(total / workers);
+  while (browsers.length < workers) browsers.push(chromium.launch({ args: LAUNCH }));   // gardés d'un Short à l'autre
+  const extra = await Promise.all(browsers.slice(1, workers).map(async (b) => openPage(await b, html, def)));
+  const pages = [first, ...extra];
+  const chunk = Math.ceil(total / workers), LOT = 8;
   const t0 = Date.now();
   const segFiles = await Promise.all(pages.map(async ({ page, errors }, w) => {
     const a = w * chunk, b = Math.min(total, a + chunk);
     if (a >= b) return null;
     const out = path.join(build, `short_${def.id}_${w}.mp4`);
     const ffm = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
-      "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", out], { stdio: ["pipe", "inherit", "inherit"] });
-    for (let f = a; f < b; f++) {
-      const url = await page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, f);
+      "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", out], { stdio: ["pipe", "inherit", "inherit"] });
+    for (let f = a; f < b; f += LOT) {
+      const urls = await page.evaluate(([f, n]) => M.imagesJPEG(SH.renderFrame, SH.v, f, n), [f, Math.min(LOT, b - f)]);
       if (errors.length) throw new Error(errors.join("\n"));
-      if (!ffm.stdin.write(Buffer.from(url.slice(url.indexOf(",") + 1), "base64"))) await new Promise((r) => ffm.stdin.once("drain", r));
+      for (const url of urls)
+        if (!ffm.stdin.write(Buffer.from(url.slice(url.indexOf(",") + 1), "base64"))) await new Promise((r) => ffm.stdin.once("drain", r));
     }
     ffm.stdin.end();
     await new Promise((r, j) => ffm.on("close", (c) => (c ? j(new Error("ffmpeg")) : r())));
     return out;
   }));
-  for (const p of pages.slice(1)) await p.page.close();
+  for (const p of extra) await p.page.close();
   await first.page.close();
   const list = path.join(build, `short_${def.id}.txt`);
   fs.writeFileSync(list, segFiles.filter(Boolean).map((s) => `file '${s.replace(/\\/g, "/")}'`).join("\n"));
@@ -148,19 +152,22 @@ async function renderShort(browser, def) {
   const audio = path.join(build, `short_${def.id}.wav`);
   spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mix, "-filter_complex", graph, "-map", "[out]", "-ar", "48000", audio], { stdio: "inherit" });
   const final = path.join(outDir, `${slug}_short_${def.id}.mp4`);
-  spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+  spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a",
+    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "192k", "-t", dur.toFixed(3), "-movflags", "+faststart", final], { stdio: "inherit" });
   fs.unlinkSync(video); fs.unlinkSync(audio);
   console.log(`[${def.id}] terminé : ${final} (${dur.toFixed(1)} s, ${((Date.now() - t0) / 60000).toFixed(1)} min)`);
   return final;
 }
 
-const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
+const LAUNCH = ["--disable-web-security", "--allow-file-access-from-files"];
+const browser = await chromium.launch({ args: LAUNCH });
+const browsers = [browser];
 try {
   for (const def of DEFS) {
     if (opt("only") && def.id !== opt("only")) continue;
     await renderShort(browser, def);
   }
 } finally {
-  await browser.close();
+  await Promise.all(browsers.map(async (b) => (await b).close()));
 }

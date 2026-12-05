@@ -82,11 +82,18 @@ Différences avec la session cloud :
 ## 5. Le rendu sur votre processeur
 
 Le rendu dessine chaque image dans Chromium puis l'encode avec x264, uniquement sur le processeur. Il est
-découpé en morceaux rendus en parallèle : **un processus par paire de threads**, soit 16 processus sur un
-Ryzen 9 9950X3D (32 threads), contre 4 dans la session cloud.
+découpé en petits morceaux distribués à **un processus par paire de threads** (chacun avec son propre
+navigateur), soit 16 processus sur un Ryzen 9 9950X3D (32 threads), contre 4 dans la session cloud.
+Mesuré sur ce PC (décembre 2026) : **~180 images/s, un épisode de 23 min rendu en ~2 min 40 s** (avant : ~82
+images/s, ~7 min 30 s). 16 processus est l'optimum mesuré ; au-delà, le débit baisse.
 
-Pour trouver le meilleur réglage : dans le Studio, étape **Rendu**, rendez un extrait de 60 s avec
-12, puis 16, 20 et 24 processus (case « Processus ») et comparez les « img/s » dans la console. Pour garder la
+Le fichier `build/video.mp4` est un intermédiaire (x264 `veryfast`, CRF 14 : même qualité que l'ancien réglage,
+~3 à 4 Go pour 23 min) ; `deliver.py` le compresse en une seule passe pour la livraison (intro + vidéo + son).
+Réglages avancés : `--preset` / `--crf` ou `FACELESS_PRESET` ; dessin par la carte graphique (~10 % de plus,
+rendu très légèrement différent, non activé) : `FACELESS_CHROME_ARGS="--enable-gpu --use-angle=d3d11 --ignore-gpu-blocklist"`.
+
+Pour revérifier le meilleur réglage : dans le Studio, étape **Rendu**, rendez un extrait de 60 s avec
+12, puis 16 et 20 processus (case « Processus ») et comparez les « img/s » dans la console. Pour garder la
 valeur la plus rapide partout, dans PowerShell (remplacez 20 par votre valeur) :
 
 ```powershell

@@ -162,7 +162,7 @@ Les bruitages génériques (whoosh, impact, pop, tick_roll, notification…) exi
 python motion/gen_audio.py <slug>          # en arrière-plan, ~10 min ; 2 requêtes simultanées max
 ```
 
-### Étape 9 — Contrôle avant rendu, puis rendu UNIQUE (≈ 1,5 min de rendu par minute de vidéo)
+### Étape 9 — Contrôle avant rendu, puis rendu UNIQUE (≈ 7 s de rendu par minute de vidéo sur le PC Windows)
 ```bash
 python motion/preflight.py <slug>            # repères, dessin complet, audio, Shorts, textes, planches
 # → regarder TOUTES les planches build/preflight/planche_*.png et lire textes.txt, corriger, relancer
@@ -179,15 +179,16 @@ python motion/deliver.py <slug>   # nb d'images, mix, compression ≤ 400 Mio ga
 ```
 Détail de ce que fait `deliver.py` (à ne lancer à la main qu'en cas de besoin) :
 ```bash
-python motion/mix.py <slug> --mux        # mix + vidéo ; refuse si durées vidéo/son différentes
+python motion/mix.py <slug>              # mix.wav + pistes séparées (deliver vérifie que vidéo et son ont la même durée)
 ```
 Réglages validés (par défaut dans `mix.py`) : musique `--music-db=-17.5 --duck=0.55` (≈ 17 dB sous la voix pendant
 la parole, atténuation **par phrase**), bruitages -13 dB atténués sous la voix + plafond anti-pointes (bruitages
 uniquement), fond d'ambiance à -62 dB sous la voix, écran de fin +6 dB, loudness -14 LUFS / -1,5 dBTP.
 Objectifs affichés par le script : voix ≥ 14 dB au-dessus du fond ; 0 % de variation brusque de la musique.
+Compression (une seule passe : [intro +] build/video.mp4 + build/mix.wav → x264 medium, AAC 320k) : CRF selon la
+durée (18 ≤ 10 min, 20 ≤ 15 min, 21 au-delà), taille prédite sur 3 extraits + l'intro ; débit fixe si > 380 Mio.
+`build/video.mp4` n'est qu'un intermédiaire (veryfast CRF 14) : ne jamais le livrer tel quel.
 ```bash
-# CRF selon la durée (18 ≤ 10 min, 20 ≤ 15 min, 21 au-delà), taille prédite sur 3 extraits ; débit fixe si > 380 Mio
-ffmpeg -i build/<slug>_final.mp4 -c:v libx264 -preset medium -crf 21 -tune animation -c:a copy -movflags +faststart out/<slug>_1080p_youtube.mp4
 ffmpeg -i build/mix.wav -c:a pcm_s24le out/<slug>_audio.wav   # + version M4A AAC 320k
 ```
 Copier `motion/build/sous-titres.srt` dans `out/`. Calculer les **chapitres** depuis `timeline.json`.
@@ -242,7 +243,7 @@ un Short tous les 2-3 jours après la sortie de la vidéo longue. Écrire les te
 | Reprises restées dans l'audio | Scribe « lisse » les phrases redites sur un long fichier | transcription par morceaux + retranscription des trous (déjà dans l'outil) |
 | Blancs de 3 s | respirations au-dessus du seuil après égalisation | `--silence-db -44` |
 | Rendu planté à mi-chemin | un mot du repère transcrit autrement (« Flores ») | `subtitle_fixes` + `--check` (rend 1 image / 0,4 s) avant tout rendu |
-| Vidéo désynchronisée | assemblage avec l'ancienne `video.mp4` | `mix.py --mux` vérifie les durées ; supprimer l'ancienne vidéo avant de relancer |
+| Vidéo désynchronisée | assemblage avec l'ancienne `video.mp4` | `deliver.py` vérifie les durées ; supprimer l'ancienne vidéo avant de relancer |
 | Bruitages trop forts | niveaux bruts + somme de 187 sons | niveaux validés dans `mix.py` (`TRIM`, bus -13 dB) |
 | Vidéo « trop silencieuse » / musique qui se coupe | plafond anti-pointes appliqué à la musique, atténuation au mot près | plafond sur les bruitages seulement, atténuation par phrase |
 | Coupure à chaque mot | réduction de bruit du téléphone (silence absolu) | fond d'ambiance -62 dB + conseiller de la désactiver |

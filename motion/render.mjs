@@ -69,7 +69,8 @@ async function openPage(browser) {
 }
 
 const fps = TL.fps;
-const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
+const LAUNCH = ["--disable-web-security", "--allow-file-access-from-files", ...(process.env.FACELESS_CHROME_ARGS || "").split(" ").filter(Boolean)];
+const browser = await chromium.launch({ args: LAUNCH });
 const { page: p0, errors: e0 } = await openPage(browser);
 const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, tail: M.TAIL, end: M.END, shots: M.shots.length,
   cuts: M.shots.map((s) => ({ t0: s.t0, type: s.tin.type, dur: s.tin.dur })),
@@ -83,33 +84,22 @@ const meta = await p0.evaluate(() => ({ sfx: M.SFX, music: M.MUSIC, tail: M.TAIL
 fs.writeFileSync(path.join(build, "audio_events.json"), JSON.stringify(meta, null, 1));
 const total = Math.round((meta.end + meta.tail) * fps);
 console.log(`${meta.shots} plans, ${meta.sfx.length} effets sonores, ${meta.music.length} musiques, ${(total / fps).toFixed(1)} s`);
-// contrôle : une image toutes les 0,4 s (les repères évalués pendant le dessin échouent ici, pas en plein rendu)
-{
-  const bad = await p0.evaluate((n) => {
-    const errs = [];
-    for (let f = 0; f < n; f += 10) { try { M.renderFrame(f); } catch (e) { errs.push(`image ${f} (${(f / M.fps).toFixed(1)} s) : ${e.message}`); } }
-    return [...new Set(errs.map((e) => e.replace(/^image \d+ \([\d.]+ s\) : /, "")))].map((m) => errs.find((e) => e.endsWith(m)));
-  }, total);
-  if (bad.length) { console.error("ERREURS de rendu :\n  " + bad.join("\n  ")); await browser.close(); process.exit(1); }
-  console.log(`contrôle : ${Math.ceil(total / 10)} images testées sans erreur`);
-}
-if (flag("check")) { await browser.close(); process.exit(0); }
-
-if (opt("stills")) {
+if (opt("stills")) {                                  // aperçus : pas de contrôle complet (les erreurs sortent ici aussi)
   const dir = path.join(build, "stills"); fs.mkdirSync(dir, { recursive: true });
   for (const s of opt("stills").split(",")) {
     const f = Math.round(+s * fps);
-    await p0.evaluate((f) => M.renderFrame(f), f);
+    const [url] = await p0.evaluate((f) => M.imagesJPEG(M.renderFrame, M.canvas, f, 1, "image/png"), f);
     if (e0.length) throw new Error(e0.join("\n"));
     const out = path.join(dir, `t${(+s).toFixed(2).padStart(7, "0")}.png`);
-    await p0.locator("#c").screenshot({ path: out });
+    fs.writeFileSync(out, Buffer.from(url.slice(url.indexOf(",") + 1), "base64"));   // plus rapide qu'une capture d'écran
     console.log(out);
   }
   await browser.close(); process.exit(0);
 }
 
 // rendu complet : seulement après « python motion/preflight.py <slug> » puis « --valider » sur ces fichiers exacts
-if (!opt("from") && !opt("to") && !flag("force")) {
+// (vérifié avant d'ouvrir les navigateurs : refus immédiat)
+if (!flag("check") && !opt("from") && !opt("to") && !flag("force")) {
   const { createHash } = await import("node:crypto");
   const m = path.join(ep, "motion");
   const files = [...fs.readdirSync(m).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(m, f)),
@@ -126,42 +116,75 @@ if (!opt("from") && !opt("to") && !flag("force")) {
     await browser.close(); process.exit(1);
   }
 }
-const from = Math.round(+opt("from", 0) * fps), to = Math.min(total, Math.round(+opt("to", 1e9) * fps));
-const workers = +opt("workers", defaultWorkers());
-const out = opt("out", path.join(build, from === 0 && to === total ? "video.mp4" : `extrait_${from / fps}-${to / fps}.mp4`));
-const crf = opt("crf", "16");
-const chunk = Math.ceil((to - from) / workers);
-const t0 = Date.now();
-console.log(`rendu : ${workers} processus en parallèle (${os.availableParallelism()} threads disponibles)`);
-let done = 0;
 
-async function work(w, page, errors) {
-  const a = from + w * chunk, b = Math.min(to, a + chunk);
-  if (a >= b) return null;
-  const seg = path.join(build, `seg_${w}.mp4`);
+// un navigateur par processus de rendu : chacun a son propre processus graphique (un seul navigateur
+// partagé plafonnait le débit, quel que soit le nombre de pages)
+const workers = +opt("workers", defaultWorkers());
+const PER = process.env.FACELESS_UN_NAVIGATEUR !== "1";
+const browsers = [browser];
+const pages = [{ page: p0, errors: e0 }];
+pages.push(...await Promise.all(Array.from({ length: workers - 1 }, async () => {
+  if (!PER) return openPage(browser);
+  const b = await chromium.launch({ args: LAUNCH }); browsers.push(b); return openPage(b);
+})));
+const closeAll = () => Promise.all(browsers.map((b) => b.close()));
+
+// contrôle : une image toutes les 0,4 s, réparti sur tous les processus (les repères évalués pendant le
+// dessin échouent ici, pas en plein rendu)
+{
+  const t = Date.now();
+  const errs = (await Promise.all(pages.map(({ page }, i) => page.evaluate(([n, i, N]) => {
+    const errs = [];
+    for (let f = 10 * i; f < n; f += 10 * N) { try { M.renderFrame(f); } catch (e) { errs.push(`image ${f} (${(f / M.fps).toFixed(1)} s) : ${e.message}`); } }
+    return errs;
+  }, [total, i, pages.length])))).flat();
+  const bad = [...new Set(errs.map((e) => e.replace(/^image \d+ \([\d.]+ s\) : /, "")))].map((m) => errs.find((e) => e.endsWith(m)));
+  if (bad.length) { console.error("ERREURS de rendu :\n  " + bad.join("\n  ")); await closeAll(); process.exit(1); }
+  console.log(`contrôle : ${Math.ceil(total / 10)} images testées sans erreur (${((Date.now() - t) / 1000).toFixed(1)} s)`);
+}
+if (flag("check")) { await closeAll(); process.exit(0); }
+
+const from = Math.round(+opt("from", 0) * fps), to = Math.min(total, Math.round(+opt("to", 1e9) * fps));
+const out = opt("out", path.join(build, from === 0 && to === total ? "video.mp4" : `extrait_${from / fps}-${to / fps}.mp4`));
+// fichier intermédiaire : deliver.py le ré-encode pour la livraison → encodage rapide et quasi sans perte
+// veryfast CRF 14 : même qualité que l'ancien medium CRF 16, ~2,5× plus rapide à encoder (fichier ~2× plus gros)
+const preset = opt("preset", process.env.FACELESS_PRESET || "veryfast"), crf = opt("crf", "14");
+// morceaux courts distribués à la demande : un processus libre prend le suivant (pas de fin à un seul processus)
+const chunk = Math.max(50, Math.ceil((to - from) / (workers * 6)));
+const queue = [];
+for (let a = from; a < to; a += chunk) queue.push([queue.length, a, Math.min(to, a + chunk)]);
+const segs = [];
+const t0 = Date.now();
+console.log(`rendu : ${workers} processus en parallèle (${os.availableParallelism()} threads disponibles), ${queue.length} morceaux`);
+let done = 0;
+const LOT = +opt("lot", 8);
+
+async function renderSeg(page, errors, [k, a, b]) {
+  const seg = path.join(build, `seg_${String(k).padStart(4, "0")}.mp4`);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", crf, "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", seg],
+    "-c:v", "libx264", "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", seg],
   { stdio: ["pipe", "inherit", "inherit"] });
-  for (let f = a; f < b; f++) {
-    const url = await page.evaluate((f) => { M.renderFrame(f); return M.canvas.toDataURL("image/jpeg", 0.95); }, f);
+  for (let f = a; f < b; f += LOT) {                   // par lots : moins d'allers-retours avec le navigateur
+    const urls = await page.evaluate(([f, n]) => M.imagesJPEG(M.renderFrame, M.canvas, f, n), [f, Math.min(LOT, b - f)]);
     if (errors.length) throw new Error(`image ${f} : ${errors.join("\n")}`);
-    const buf = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-    done++;
-    if (done % 250 === 0) {
-      const el = (Date.now() - t0) / 1000;
-      console.log(`  ${done}/${to - from} images (${(done / el).toFixed(1)} img/s, reste ~${((to - from - done) / (done / el) / 60).toFixed(1)} min)`);
+    for (const url of urls) {
+      const buf = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
+      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+      if (++done % 250 === 0) {
+        const el = (Date.now() - t0) / 1000;
+        console.log(`  ${done}/${to - from} images (${(done / el).toFixed(1)} img/s, reste ~${((to - from - done) / (done / el) / 60).toFixed(1)} min)`);
+      }
     }
   }
   ff.stdin.end();
   await new Promise((r, j) => ff.on("close", (c) => (c ? j(new Error("ffmpeg " + c)) : r())));
-  return seg;
+  segs[k] = seg;
 }
-
-const pages = [{ page: p0, errors: e0 }];
-for (let w = 1; w < workers; w++) pages.push(await openPage(browser));
-const segs = (await Promise.all(pages.map((p, w) => work(w, p.page, p.errors)))).filter(Boolean);
-await browser.close();
+async function work(page, errors) {
+  for (let job; (job = queue.shift());) await renderSeg(page, errors, job);
+}
+await Promise.all(pages.map((p) => work(p.page, p.errors)));
+await closeAll();
 const lst = path.join(build, "segs.txt");
 fs.writeFileSync(lst, segs.map((s) => `file '${s.replace(/\\/g, "/")}'`).join("\n"));
 await new Promise((r, j) => spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], { stdio: "inherit" })

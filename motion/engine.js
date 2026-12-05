@@ -221,6 +221,23 @@ M.iconPre = (name, col, sw = 1.5) => {
   const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
   M._icons[k] = img; return img;
 };
+M.iconsPrets = () => Object.values(M._icons).every((i) => i.complete && i.naturalWidth > 0);
+M.iconsCharger = () => Promise.all(Object.values(M._icons).map((i) => i.decode().catch(() => null)));
+/** Rend les images f … f+n-1 et les renvoie en data-URL. Un pictogramme créé pendant le dessin (couleur non
+ *  préchargée) n'est pas encore décodé : on l'attend et on redessine l'image, sinon il sortirait vide. */
+M.imagesJPEG = async (render, canvas, f, n = 1, type = "image/jpeg", q = 0.95) => {
+  const out = [];
+  for (let k = f; k < f + n; k++) {
+    render(k);
+    if (!M.iconsPrets()) {
+      await M.iconsCharger();
+      if (!M.iconsPrets()) throw new Error(`pictogramme non chargé (image ${k})`);
+      render(k);
+    }
+    out.push(canvas.toDataURL(type, q));
+  }
+  return out;
+};
 M.icon = (ctx, name, x, y, size, o = {}) => {
   const img = M.iconPre(name, o.col || M.C.white, o.sw || 1.5);
   ctx.save(); ctx.globalAlpha *= o.a ?? 1;
