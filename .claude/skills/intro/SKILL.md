@@ -1,6 +1,6 @@
 ---
 name: intro
-description: Crée l'intro d'environ 15 s d'un épisode (montage nerveux d'œuvres et d'objets de musées du domaine public, effets encre / filé / glitch / flash, musique et bruitages sans voix, titre de l'épisode à la fin). Usage : /intro episodes/<slug>.
+description: Crée l'intro d'environ 15 s d'un épisode en mode intense (accroche dès la 1re image, coupes calées sur une musique intense ; montage nerveux d'œuvres et d'objets de musées du domaine public, effets encre / filé / glitch / flash, musique et bruitages sans voix, titre de l'épisode à la fin). Usage : /intro episodes/<slug>.
 argument-hint: episodes/<slug>
 ---
 
@@ -10,16 +10,26 @@ Arguments : `$ARGUMENTS` (`episodes/<slug>`). Français, vouvoiement, messages c
 
 Choix de l'utilisateur (fixés) : une intro **différente à chaque épisode**, même style ; images = **œuvres et
 objets de musées du domaine public** animés en code ; son = **musique et bruitages seuls**, la voix commence
-après l'intro. Rythme inspiré d'un montage « trailer » : plans de 0,3 à 0,6 s, quelques respirations plus
-longues, mots-chocs plein écran, titre final. **Densité voulue par l'utilisateur : ~50 plans en 15 s**
-(plans de 0,12 à 0,3 s en rafales), donc 30 à 40 images différentes. Ne jamais reprendre une séquence ou une image précise d'un
-montage existant : on s'inspire du rythme et des effets, pas du contenu.
+après l'intro. Ne jamais reprendre une séquence ou une image précise d'un montage existant.
+
+**Standard validé par l'utilisateur (« C'est PARFAIT », intro Coca-Cola, décembre 2026) : toujours le mode
+intense, sans qu'il ait à le redemander.** Référence à reproduire : `episodes/coca-cola/intro/intro.json`.
+- **Accroche immédiate** : flash blanc + `impact` sur la toute 1re image, rafale dès 0 s. Jamais d'ouverture
+  calme, de fondu d'entrée ni de montée lente.
+- **Musique intense de bout en bout** (~140 BPM), composée par sections (`musique_plan`), silence de tête
+  retiré (`musique_decalage`) ; **chaque coupe calée sur la musique** (`musique_duree` + `--temps`).
+- **~55 plans en 15 s** : rafales à la croche (~0,215 s) qui accélèrent jusqu'à la double croche (~0,11 s)
+  avant le titre ; 30 à 35 images différentes, réutilisées dans les dernières rafales.
+- **3 mots-chocs courts** (une date, un chiffre, une somme vérifiés), plein écran, très gros (taille 150 à
+  240), 0,4 à 0,9 s, posés chacun sur un des plus gros coups (`temps_fort`) avec `impact`.
+- Pas de vraie respiration : au plus un plan-choc d'image (0,4 s, `secousse`) sur le plus gros coup avant
+  la dernière rafale. `punch` 0,14, `grain` 0,2, `vignette` 0,72.
+- Titre de l'épisode sur ~3,8 s à la fin, transition `encre`.
 
 ## 1. Idée
 Lire `config.json` (titre), `script.md` (accroche), `notes/recherche.md` (dates, lieux, chiffres vérifiés).
-Écrire 3 temps : **mystère** (1 à 2 s calmes) → **montée** (rafale de plans + 2 ou 3 mots-chocs tirés du
-sujet : une date, un lieu, un chiffre vérifié) → **titre** (titre de l'épisode, 3 à 3,5 s). Les textes ne
-révèlent pas la réponse de la vidéo ; tout chiffre ou date vient de `recherche.md`.
+Choisir les 3 mots-chocs et 8 à 10 thèmes visuels. Les textes ne révèlent pas la réponse de la vidéo ; tout
+chiffre ou date vient de `recherche.md`.
 
 ## 2. Images (30 à 40 différentes)
 Thèmes visuels liés au sujet (métier, matière, époque, lieu, argent, pouvoir, mer, foule…), en anglais :
@@ -39,20 +49,35 @@ Seules des licences domaine public / CC0 sont proposées par l'outil ; les créd
 `intro/credits.json` (versionné). Images hors git : `python tools/intro_images.py restaurer <slug>` les
 retélécharge sur un autre PC.
 
-## 3. `episodes/<slug>/intro/intro.json`
-```json
-{
- "musique": "prompt ElevenLabs propre au sujet (ambiance, instruments, un gros impact vers 12-13 s)",
- "musique_db": -5, "grain": 0.16, "vignette": 0.65, "bandes": false, "punch": 0.07,
- "plans": [
-  {"image": "mer", "duree": 1.8, "transition": "fondu", "couleur": "sombre", "cadre": [0.45, 0.55, 1.0, 1.12], "son": "riser"},
-  {"texte": "1975.", "duree": 0.7, "transition": "flash", "texte_style": "grand"},
-  {"rafale": ["tissu-1", "ciseaux", "robe", "piece-or", "gravure-2"], "duree_plan": 0.26, "acceleration": true, "flash": 4, "son": "whoosh"},
-  {"image": "piece-or", "duree": 0.8, "transition": "encre", "couleur": "chaud", "cadre": [0.5, 0.5, 1.0, 1.35], "mouvement": "secousse"}
- ],
- "titre": {"image": "tempete", "texte": "Titre de l'épisode", "surtitre": "Histoires de marques", "duree": 3.5, "transition": "encre", "couleur": "sombre", "taille": 96}
-}
+## 3. Musique d'abord, puis `episodes/<slug>/intro/intro.json`
+**a. Musique.** Écrire d'abord `musique`, `musique_duree` (15), `musique_db` (-2) et `musique_plan` (copier
+celui de Coca-Cola et adapter les styles au sujet ; sections de 3 s minimum, 4 sections : coup d'ouverture
+3 s, assaut 4,5 s, escalade 4 s, impact final + traîne 4,5 s ; total 16 s) puis :
+```bash
+python motion/intro_audio.py <slug> --temps
 ```
+→ BPM, attaques les plus fortes et courbe d'énergie. **Contrôler** : énergie forte de 0 s jusqu'à ~12 s
+(sinon changer les styles et relancer : nouvelle musique). S'il y a un silence de tête, mettre sa durée
+(= 1re attaque forte) dans `musique_decalage` et relancer `--temps` : le 1er coup doit être à 0,00 s.
+ElevenLabs renvoie parfois 429 (surcharge) : réessayer après 30 s.
+
+**b. Plans**, construits sur les 8 plus gros coups (gabarit Coca-Cola, à 140 BPM ; sinon croche = 30 / BPM) :
+```
+0 s       rafale 8 plans × 0,215, transition flash, son impact          (accroche)
+coup 2    mot-choc 1 (0,43 s, temps_fort, impact)
+          rafale 6 plans × 0,215
+coup 4    mot-choc 2 (0,86 s, temps_fort, impact)
+          rafale 6 plans × 0,215
+coup 5    mot-choc 3 (0,42 s, temps_fort, impact)
+coup 6    rafale ~19 plans, 0,215 → 0,125 en accélération, temps_fort
+coup 7    plan-choc image 0,43 s (flash, nb, secousse, temps_fort, impact)
+          rafale 11 plans × 0,11
+~11 s     titre (temps_fort) jusqu'à 15 s
+```
+Ajuster les durées pour que chaque mot-choc tombe sur son coup (vérifier sur la planche : temps de chaque
+plan affiché) ; retirer ou ajouter une image dans une rafale pour rattraper un écart.
+
+Champs disponibles :
 - **`rafale`** (l'outil principal pour la densité) : une liste d'images devient autant de plans très courts,
   avec cadrages, zooms, couleurs et mouvements tirés au hasard (reproductibles) et un à-coup à chaque coupe :
   `{"rafale": ["tissu-1", "ciseaux", "robe"], "duree_plan": 0.24, "acceleration": true, "duree_fin": 0.12,
@@ -62,7 +87,7 @@ retélécharge sur un autre PC.
   `son` = bruitage d'entrée de rafale (les plans suivants sont muets : la musique porte le rythme ;
   `son_plans` / `db_plans` pour un bruitage à chaque coupe). Alterner rafales (3 à 4 s, 12 à 20 plans) et
   respirations (mot-choc, plan de 0,8 à 1,5 s).
-- `duree` (s) : total visé **14 à 16 s** (affiché par le script). Rafales : 0,3 à 0,5 s ; respirations : 1 à 2 s.
+- `duree` (s) : total = `musique_duree` (15 s) ; le titre absorbe le reste.
 - `transition` (entrée du plan) : `coupe`, `encre` (tache d'encre qui envahit), `file` (filé latéral flou,
   `"sens": "droite"`), `glitch`, `flash`, `zoom` (entrée zoomée floue), `fondu`. Varier ; enchaîner 3-4
   `coupe` rapides pour la montée.
@@ -77,14 +102,8 @@ retélécharge sur un autre PC.
   titre → titre). `"son": "impact"` pour le remplacer (whoosh, impact, encre, glitch, flash, riser, titre,
   tic), `"son": null` pour aucun, `"db": -6` pour le baisser. Bruitages libres : `"sons": [{"t": 4.2, "son": "tic"}]`.
 
-### Coupes calées sur la musique (mode intense)
-Pour que chaque transition tombe sur un temps fort : ajouter `"musique_duree": 15` dans `intro.json`
-(prompt musical avec un tempo explicite, ex. « 128 bpm »), puis **avant d'écrire les plans** :
-```bash
-python motion/intro_audio.py <slug> --temps   # génère la musique seule → intro/temps.json (BPM, temps, attaques)
-```
-Lire les attaques les plus fortes et la courbe d'énergie (creux, gros impact) pour placer rafales,
-mots-chocs et titre. Le moteur déplace ensuite chaque coupe sur l'attaque la plus proche (±0,16 s), à
+### Détails du calage sur la musique
+`--temps` écrit `intro/temps.json` (BPM, temps, attaques ; versionné). Le moteur déplace ensuite chaque coupe sur l'attaque la plus proche (±0,16 s), à
 défaut sur la grille des croches / doubles croches ; `"temps_fort": true` sur un plan (ou une rafale :
 son 1er plan) vise les attaques les plus fortes (±0,3 s). Le titre finit à `musique_duree`. Le rendu
 affiche `calage musique : N/N coupes…`. La musique est gardée dans `intro/musique/` (hors git) :
@@ -95,13 +114,16 @@ d'énergie. `"musique_decalage": 0.37` retire le silence de tête pour que le 1e
 
 ## 4. Contrôler puis rendre
 1. `node motion/intro.mjs <slug> --planche` → `motion/build/intro/planche.jpg` : **la regarder** (cadrages,
-   lisibilité des textes, orthographe, rien de vide). `--stills 2.6,3.1` pour voir une transition en cours.
+   lisibilité des textes, orthographe, rien de vide, mots-chocs sur leurs coups). `--stills 0,0.07` pour
+   vérifier l'accroche (flash puis image dès la 1re image).
 2. `node motion/intro.mjs <slug>` → `motion/build/intro.mp4` (image + musique + bruitages, -14 LUFS),
-   ~1 à 2 min. Écouter n'est pas possible : vérifier que le script affiche musique + bruitages.
+   ~1 à 2 min. Écouter n'est pas possible : vérifier que le script affiche musique + bruitages et
+   `calage musique : N/N coupes`, puis mesurer les coupes réelles (détection de plans ffmpeg `scene>0.25`)
+   contre `temps.json` : écart moyen visé ≤ 0,05 s, chaque gros coup avec une coupe à ±1 image.
 3. Montrer la planche (session cloud : SendUserFile ; en local : Studio, étape Motion, qui lit aussi la vidéo)
    et demander « Cette intro vous convient ? ». Itérer.
 4. Crédits dans `notes/publication.md` (description YouTube) : `python tools/intro_images.py credits <slug>`.
-5. Commit de `intro/intro.json` et `intro/credits.json` sur `episode-<slug>`.
+5. Commit de `intro/intro.json`, `intro/temps.json` et `intro/credits.json` sur `episode-<slug>`.
 
 `deliver.py` rend l'intro si elle a changé et la place automatiquement en tête de la vidéo longue
 (sous-titres et chapitres décalés, chapitre « 00:00 Introduction »). Les Shorts ne la contiennent pas.

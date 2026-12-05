@@ -168,6 +168,14 @@ def main() -> None:
         a["musique"] = mfile.name
         a["decalage"] = off
         (ep / "intro" / "temps.json").write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
+        # courbe d'énergie (pas de 0,25 s, après décalage) : repérer les creux et vérifier que ça tient jusqu'au bout
+        m = load(mfile)[int(off * SR):].mean(axis=1)
+        w = int(0.25 * SR)
+        rms = [float(np.sqrt((m[i:i + w] ** 2).mean())) for i in range(0, len(m) - w, w)]
+        top = max(rms) or 1
+        print("énergie :")
+        for k, r in enumerate(rms):
+            print(f"  {k * 0.25:5.2f} s {'#' * int(40 * r / top)}")
         fortes = sorted(a["attaques"], key=lambda o: -o["force"])[:8]
         print(f"✓ temps : {a['bpm']} BPM, {len(a['temps'])} temps, {len(a['attaques'])} attaques ; "
               f"plus fortes : {', '.join(f'{o['t']:.2f}' for o in sorted(fortes, key=lambda o: o['t']))} s")
