@@ -111,6 +111,10 @@ def main():
             MUSIC.clear()
             MUSIC.update({k: tuple(v) for k, v in conf["music"].items()})
         SFX.update({k: tuple(v) for k, v in conf.get("sfx", {}).items()})
+    cfg_f = ep_motion.parent / "config.json"
+    if cfg_f.exists() and json.loads(cfg_f.read_text(encoding="utf-8")).get("music") is False:
+        MUSIC.clear()                            # pas de musique de fond (seule l'intro en a, cf. intro_audio.py)
+        print("musique de fond désactivée (config.json) : bruitages seulement")
     d = ep_motion / "build" / "audio"
     (d / "music").mkdir(parents=True, exist_ok=True)
     (d / "sfx").mkdir(parents=True, exist_ok=True)

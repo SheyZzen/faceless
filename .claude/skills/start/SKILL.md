@@ -94,15 +94,16 @@ dans l'Explorateur Windows).
 6. `python motion/build_timeline.py <slug>`.
 
 ## Étape 5 — Plan visuel, ambiance sonore, Shorts (questions), puis production
-1. Présenter un tableau par partie : ambiance (musique, intensité), visuels principaux (cartes, chiffres,
-   objets), moments forts (coupure de musique avant une révélation, bruitage), refrain visuel.
+1. Présenter un tableau par partie : ambiance (intensité, bruitages), visuels principaux (cartes, chiffres,
+   objets), moments forts (bruitage, silence avant une révélation), refrain visuel. **Pas de musique de fond
+   dans l'épisode** (l'utilisateur l'ajoute au montage) : seule l'intro a une musique.
    Question : « Ce plan vous convient ? » (Oui, lancer la production / Changer l'ambiance de certaines
-   parties / Autre). L'utilisateur aime une **ambiance sonore marquée par partie** (stressante, épique…).
+   parties / Autre).
 2. Proposer 4 à 5 passages de 30-55 s pour les Shorts (fait choc, mythe démonté, chiffre spectaculaire)
    et demander d'en choisir 3 (multiSelect), puis lequel sera le Short **vertical natif** (les 2 autres
    sont recadrés depuis la vidéo).
 3. Production, sans question :
-   - `motion/audio.json` (1 musique par partie, durée = partie + 4 s) puis
+   - `config.json` : `"music": false` ; `motion/audio.json` (bruitages propres à l'épisode, `"music": {}`) puis
      `python motion/gen_audio.py <slug>` en arrière-plan (2 requêtes simultanées max) ;
    - `motion/00_lib.js` + une scène par partie (`NN_nom.js`), en imitant `episodes/coca-cola/motion/` ;
      modèles communs dans `motion/kit.js` ;

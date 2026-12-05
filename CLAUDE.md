@@ -16,6 +16,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
   `--valider` (render.mjs le refuse sinon). Ne jamais passer `--force` sans l'accord de l'utilisateur.
 - Livraison par `python motion/deliver.py <slug>` : taille garantie ≤ 400 Mio par fichier
   (limite d'envoi dans la conversation) ; vérifier que chaque fichier envoyé est bien parti.
+- **Pas de musique de fond dans les épisodes** (`"music": false` dans `config.json`) : l'utilisateur l'ajoute au
+  montage avec les pistes séparées livrées. Seule l'intro (~15 s, `/intro`) a une musique.
 - Respect absolu de la narration de l'utilisateur ; faits sourcés dans `notes/recherche.md` ;
   aucune fausse archive, aucun faux portrait, aucun logo reproduit (dans les vidéos : les miniatures en
   sont exemptées, voir `.claude/skills/miniature/SKILL.md`). Seule exception visuelle des vidéos : l'intro

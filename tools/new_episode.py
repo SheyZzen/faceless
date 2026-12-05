@@ -29,7 +29,7 @@ def main() -> None:
     for d in ("recordings", "notes", "motion", "out"):
         (ep / d).mkdir(parents=True)
 
-    cfg = {"title": title, "subtitle_fixes": {}, "keep_repeats": []}
+    cfg = {"title": title, "music": False, "subtitle_fixes": {}, "keep_repeats": []}   # pas de musique de fond : seule l'intro en a
     (ep / "config.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
 
     def tpl(src: str, dst: Path) -> None:

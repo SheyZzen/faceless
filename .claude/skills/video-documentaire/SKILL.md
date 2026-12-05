@@ -16,9 +16,10 @@ Parle **français** à l'utilisateur, vouvoie-le, sois concret.
   « documentaire économique premium » : beaucoup de **cartes animées, chiffres, infographies, typographie animée**.
   Rien d'inventé : pas de fausse archive, pas de faux portrait (silhouette neutre si besoin).
 - **Respect absolu du script** : ne jamais réécrire la narration ; faits et chiffres sourcés.
-- **Son** : la voix est prioritaire et doit sonner **pareil du début à la fin** ; bruitages discrets qui
-  enrichissent sans couvrir ; une **musique de fond audible** (sinon « la vidéo est trop silencieuse »),
-  stable, qui ne « pompe » pas et ne se coupe jamais.
+- **Son** : la voix est prioritaire et doit sonner **pareil du début à la fin** ; bruitages qui
+  enrichissent sans couvrir. **Pas de musique de fond dans l'épisode** (choix de l'utilisateur, il l'ajoute
+  lui-même au montage) : `"music": false` dans `config.json` ; seule l'intro (`/intro`) a sa musique.
+  Ne pas appeler `M.music(...)` dans les scènes.
 - Livrables : MP4 1080p ≤ 400 Mio (limite réelle d'envoi dans la conversation), **piste audio séparée** (WAV + M4A)
   s'il la demande, `sous-titres.srt`, chapitres YouTube.
 - Commits/push sur une branche d'épisode (jamais directement sur `main`).
@@ -153,9 +154,9 @@ node motion/render.mjs <slug> --stills 12.5,30,47.2         # PNG dans motion/bu
 Assembler les stills en planche (PIL) et **les regarder** : débordements, chevauchements (cartes/titres,
 textes/sous-titres), plans vides trop longs, éléments qui n'ont pas le temps d'être lus.
 
-### Étape 8 — Musiques et bruitages
-Créer `episodes/<slug>/motion/audio.json` : `{"music": {"intro": [46, "prompt anglais…"], …}}` (une piste par
-partie, durée = durée de la partie + 4 s ; prompts : instrumental, sans voix, adapté à un fond de voix off).
+### Étape 8 — Bruitages (pas de musique de fond)
+`episodes/<slug>/motion/audio.json` : `{"music": {}, "sfx": {…}}` — aucune musique de fond (`"music": false` dans
+`config.json`, l'utilisateur l'ajoute au montage avec les pistes séparées livrées). La seule musique est celle de l'intro.
 Les bruitages génériques (whoosh, impact, pop, tick_roll, notification…) existent déjà ; en ajouter dans `"sfx"`.
 ```bash
 python motion/gen_audio.py <slug>          # en arrière-plan, ~10 min ; 2 requêtes simultanées max

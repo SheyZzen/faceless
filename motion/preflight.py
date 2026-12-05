@@ -130,14 +130,19 @@ def main() -> None:
     ev = json.loads((build / "audio_events.json").read_text(encoding="utf-8"))
     total = ev["end"] + ev["tail"]
 
-    # 4. musiques et bruitages présents
+    # 4. musiques et bruitages présents ("music": false dans config.json = pas de musique de fond)
+    if json.loads((ep / "config.json").read_text(encoding="utf-8")).get("music") is False:
+        if ev["music"]:
+            warn(f"config.json : \"music\": false, mais {len(ev['music'])} appels M.music() dans les scènes (ignorés au mixage)")
+        ok("pas de musique de fond (choix de l'auteur) : voix + bruitages seulement")
+        ev["music"] = []
     miss = sorted({f"music/{m['track']}.mp3" for m in ev["music"] if not (build / "audio" / "music" / f"{m['track']}.mp3").exists()}
                   | {f"sfx/{s['name']}.mp3" for s in ev["sfx"] if not (build / "audio" / "sfx" / f"{s['name']}.mp3").exists()})
     if miss:
         fail("fichiers audio manquants (python motion/gen_audio.py " + slug + ") : " + ", ".join(miss))
     ok(f"{len({m['track'] for m in ev['music']})} musiques et {len({s['name'] for s in ev['sfx']})} bruitages présents")
 
-    # 5. trous de musique
+    # 5. trous de musique (sauf si l'épisode est livré sans musique de fond : "music": false dans config.json)
     iv = sorted((m["t0"], m["t1"]) for m in ev["music"])
     gaps, cur = [], 0.0
     for a, b in iv:
@@ -146,9 +151,9 @@ def main() -> None:
         cur = max(cur, b)
     if total - cur > 2.0:
         gaps.append((cur, total))
-    for a, b in gaps:
+    for a, b in gaps if ev["music"] else []:
         warn(f"pas de musique de {a:.1f} s à {b:.1f} s ({b - a:.1f} s) — voulu ?")
-    if not gaps:
+    if ev["music"] and not gaps:
         ok("musique continue (aucun trou > 2 s)")
 
     # 6. Shorts
