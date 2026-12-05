@@ -1,25 +1,389 @@
 {
- "musique": "very intense relentless hybrid trailer at 128 bpm, pounding taiko and heavy drums hitting hard on every beat, distorted sub bass pulses, aggressive staccato strings, fizzing glitch textures, constant acceleration, brief silence at 11.5 seconds then a massive braam hit at exactly 12 seconds, ringing dark tail until the end",
+ "musique": "plan par sections (voir musique_plan)",
  "musique_duree": 15,
  "musique_db": -2,
- "grain": 0.18,
- "vignette": 0.7,
- "punch": 0.1,
+ "grain": 0.2,
+ "vignette": 0.72,
+ "punch": 0.14,
  "plans": [
-  {"image": "pharma-12", "duree": 0.91, "transition": "zoom", "couleur": "sombre", "cadre": [0.5, 0.5, 1.6, 1.9], "mouvement": "secousse", "son": "riser", "db": -6},
-  {"texte": "1886.", "duree": 0.46, "transition": "flash", "texte_style": "grand", "taille": 200, "temps_fort": true},
-  {"rafale": ["coca", "pharma-3", "verre-2", "gravure-docteur", "pharma-8", "cabosse", "guerre-1", "sucrier", "verre-8", "progres", "tropiques", "guerre-9", "verre-9", "train"],
-   "duree_plan": 0.232, "flash": 4, "glitch": 7, "transition": "glitch", "son": "whoosh", "zoom_max": 0.7,
-   "cadres": {"pharma-3": [0.5, 0.45, 1.5, 1.8], "verre-2": [0.5, 0.6, 1.4, 1.6], "verre-8": [0.5, 0.55, 1.5, 1.7], "verre-9": [0.5, 0.55, 1.5, 1.7], "sucrier": [0.5, 0.5, 1.5, 1.8], "cabosse": [0.5, 0.55, 1.05, 1.2], "pharma-8": [0.5, 0.45, 1.4, 1.6]}},
-  {"texte": "Neuf verres par jour.", "duree": 0.94, "transition": "coupe", "texte_style": "grand", "taille": 130, "son": "tic", "temps_fort": true},
-  {"rafale": ["usine-4", "foule", "piece-1", "port", "horloge-8", "usine-2", "noel-1", "piece-2", "guerre-6", "noel-4"],
-   "duree_plan": 0.232, "acceleration": true, "duree_fin": 0.116, "flash": 3, "transition": "flash", "son": "impact", "db": -6, "zoom_max": 0.8,
-   "cadres": {"piece-1": [0.5, 0.5, 3.0, 3.4], "piece-2": [0.5, 0.5, 3.0, 3.4], "horloge-8": [0.5, 0.42, 2.0, 2.4]}},
-  {"image": "coffre", "duree": 0.95, "transition": "fondu", "couleur": "sombre", "cadre": [0.5, 0.55, 1.2, 1.5], "son": "tic"},
-  {"texte": "Un dollar.", "duree": 0.94, "transition": "glitch", "texte_style": "grand", "taille": 190, "temps_fort": true},
-  {"rafale": ["bataille-argent", "gloutons", "verre-2", "noel-3", "usine-4", "piece-1", "foule", "guerre-1", "horloge-10", "coca", "progres", "pharma-12"],
-   "duree_plan": 0.18, "acceleration": true, "duree_fin": 0.116, "flash": 3, "glitch": 4, "transition": "flash", "son": "impact", "zoom_max": 0.9, "temps_fort": true,
-   "cadres": {"piece-1": [0.5, 0.5, 3.0, 3.5], "noel-3": [0.5, 0.42, 2.2, 2.6], "horloge-10": [0.5, 0.4, 2.2, 2.6]}}
+  {
+   "rafale": [
+    "coca",
+    "pharma-12",
+    "verre-8",
+    "gravure-docteur",
+    "piece-2",
+    "pharma-3",
+    "guerre-1",
+    "sucrier"
+   ],
+   "cadres": {
+    "verre-8": [
+     0.5,
+     0.55,
+     1.5,
+     1.7
+    ],
+    "piece-2": [
+     0.5,
+     0.5,
+     3.0,
+     3.5
+    ],
+    "pharma-3": [
+     0.5,
+     0.45,
+     1.5,
+     1.8
+    ],
+    "sucrier": [
+     0.5,
+     0.5,
+     1.5,
+     1.8
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "flash",
+   "son": "impact",
+   "db": -2,
+   "zoom_max": 0.8,
+   "graine": 3
+  },
+  {
+   "texte": "1886.",
+   "duree": 0.43,
+   "transition": "glitch",
+   "texte_style": "grand",
+   "taille": 240,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "pharma-8",
+    "verre-2",
+    "tropiques",
+    "cabosse",
+    "progres",
+    "noel-1"
+   ],
+   "cadres": {
+    "pharma-8": [
+     0.5,
+     0.45,
+     1.4,
+     1.6
+    ],
+    "verre-2": [
+     0.5,
+     0.6,
+     1.4,
+     1.6
+    ],
+    "cabosse": [
+     0.5,
+     0.55,
+     1.05,
+     1.2
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 2,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 5
+  },
+  {
+   "texte": "Neuf verres par jour.",
+   "duree": 0.86,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 150,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "usine-4",
+    "verre-9",
+    "foule",
+    "piece-1",
+    "train",
+    "horloge-8"
+   ],
+   "cadres": {
+    "verre-9": [
+     0.5,
+     0.55,
+     1.5,
+     1.7
+    ],
+    "piece-1": [
+     0.5,
+     0.5,
+     3.0,
+     3.5
+    ],
+    "horloge-8": [
+     0.5,
+     0.42,
+     2.0,
+     2.4
+    ]
+   },
+   "duree_plan": 0.215,
+   "glitch": 2,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 7
+  },
+  {
+   "texte": "Un dollar.",
+   "duree": 0.42,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 230,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -4
+  },
+  {
+   "rafale": [
+    "bataille-argent",
+    "port",
+    "guerre-9",
+    "gloutons",
+    "usine-2",
+    "noel-4",
+    "coffre",
+    "sucrier",
+    "guerre-6",
+    "piece-2",
+    "foule",
+    "pharma-12",
+    "horloge-10",
+    "coca",
+    "progres",
+    "verre-2",
+    "noel-3",
+    "usine-4",
+    "tropiques"
+   ],
+   "cadres": {
+    "coffre": [
+     0.5,
+     0.55,
+     1.2,
+     1.5
+    ],
+    "sucrier": [
+     0.5,
+     0.5,
+     1.5,
+     1.8
+    ],
+    "piece-2": [
+     0.5,
+     0.5,
+     3.0,
+     3.5
+    ],
+    "horloge-10": [
+     0.5,
+     0.4,
+     2.2,
+     2.6
+    ],
+    "verre-2": [
+     0.5,
+     0.6,
+     1.4,
+     1.6
+    ],
+    "noel-3": [
+     0.5,
+     0.42,
+     2.2,
+     2.6
+    ]
+   },
+   "duree_plan": 0.215,
+   "acceleration": true,
+   "duree_fin": 0.125,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.9,
+   "temps_fort": true,
+   "graine": 11
+  },
+  {
+   "image": "bataille-argent",
+   "duree": 0.43,
+   "transition": "flash",
+   "couleur": "nb",
+   "cadre": [
+    0.5,
+    0.5,
+    1.3,
+    1.7
+   ],
+   "mouvement": "secousse",
+   "temps_fort": true,
+   "son": "impact",
+   "db": -2
+  },
+  {
+   "rafale": [
+    "gloutons",
+    "piece-1",
+    "guerre-1",
+    "verre-8",
+    "noel-1",
+    "usine-2",
+    "coca",
+    "horloge-8",
+    "foule",
+    "pharma-8",
+    "train"
+   ],
+   "cadres": {
+    "piece-1": [
+     0.5,
+     0.5,
+     3.0,
+     3.5
+    ],
+    "verre-8": [
+     0.5,
+     0.55,
+     1.5,
+     1.7
+    ],
+    "horloge-8": [
+     0.5,
+     0.42,
+     2.0,
+     2.4
+    ],
+    "pharma-8": [
+     0.5,
+     0.45,
+     1.4,
+     1.6
+    ]
+   },
+   "duree_plan": 0.11,
+   "flash": 2,
+   "glitch": 3,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 1.0,
+   "graine": 13
+  }
  ],
- "titre": {"image": "ciel", "texte": "Comment Coca-Cola a réussi à vendre de l’eau sucrée au monde entier", "surtitre": "Histoires de marques", "duree": 3.4, "transition": "encre", "couleur": "sombre", "taille": 84, "temps_fort": true}
+ "titre": {
+  "image": "ciel",
+  "texte": "Comment Coca-Cola a réussi à vendre de l’eau sucrée au monde entier",
+  "surtitre": "Histoires de marques",
+  "duree": 3.9,
+  "transition": "encre",
+  "couleur": "sombre",
+  "taille": 88,
+  "temps_fort": true
+ },
+ "musique_plan": {
+  "positive_global_styles": [
+   "instrumental",
+   "hybrid epic trailer",
+   "140 bpm",
+   "relentless pounding war drums",
+   "huge taiko",
+   "distorted sub bass",
+   "aggressive staccato strings",
+   "maximum intensity",
+   "dark",
+   "cinematic"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "soft",
+   "calm intro",
+   "fade in",
+   "ambient",
+   "silence",
+   "lo-fi"
+  ],
+  "sections": [
+   {
+    "section_name": "Cold open hit",
+    "positive_local_styles": [
+     "massive braam impact on the very first beat",
+     "drums start instantly at full power",
+     "no intro"
+    ],
+    "negative_local_styles": [
+     "fade in",
+     "quiet"
+    ],
+    "duration_ms": 3000,
+    "lines": []
+   },
+   {
+    "section_name": "Assault",
+    "positive_local_styles": [
+     "driving 140 bpm war drums on every beat",
+     "frantic staccato strings",
+     "glitch stutters",
+     "constant tension"
+    ],
+    "negative_local_styles": [
+     "breakdown",
+     "quiet"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   },
+   {
+    "section_name": "Escalation",
+    "positive_local_styles": [
+     "second massive impact at the start",
+     "even faster drum rolls",
+     "rising brass stabs",
+     "accelerating"
+    ],
+    "negative_local_styles": [
+     "quiet",
+     "breakdown"
+    ],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Final hit",
+    "positive_local_styles": [
+     "one enormous final boom impact at the start",
+     "long ringing dark drone tail with low pulse",
+     "sustained until the end"
+    ],
+    "negative_local_styles": [
+     "silence",
+     "abrupt stop"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   }
+  ]
+ },
+ "musique_decalage": 0.37,
+ "bandes": false
 }

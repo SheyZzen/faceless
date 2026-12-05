@@ -8,7 +8,8 @@
 Calage : si intro.json donne « musique_duree » (s), la musique est générée à cette longueur, une fois,
 indépendamment du montage ; `--temps` en extrait tempo, temps et attaques, et intro.js cale chaque coupe
 sur l'attaque ou le temps le plus proche. La musique est gardée dans intro/musique/ (hors git) : la
-régénérer change les temps, il faut alors relancer `--temps`.
+régénérer change les temps, il faut alors relancer `--temps`. « musique_decalage » (s) retire le silence de
+tête de la musique (temps et attaques décalés d'autant).
 
 Entrées : episodes/<slug>/intro/intro.json (« musique » : prompt ElevenLabs) et
           episodes/<slug>/motion/build/intro/evenements.json (exporté par intro.mjs : [{t, son, gain}], durée).
@@ -71,11 +72,12 @@ def gen_sfx(name: str) -> None:
     print(f"✓ bruitage {name}")
 
 
-def gen_music(prompt: str, length: float, out: Path) -> None:
+def gen_music(prompt: str, length: float, out: Path, plan: dict | None = None) -> None:
+    """plan : composition_plan ElevenLabs (sections à durée et styles imposés), sinon prompt libre."""
     if out.exists():
         return
-    r = requests.post(f"{API}/music", headers=headers(), timeout=900,
-                      json={"prompt": MUSIC_BASE + prompt, "music_length_ms": int(length * 1000)})
+    body = {"composition_plan": plan} if plan else {"prompt": MUSIC_BASE + prompt, "music_length_ms": int(length * 1000)}
+    r = requests.post(f"{API}/music", headers=headers(), timeout=900, json=body)
     if r.status_code != 200:
         sys.exit(f"✗ musique de l'intro : {r.status_code} {r.text[:200]}")
     out.write_bytes(r.content)
@@ -87,7 +89,8 @@ def music_file(ep: Path, conf: dict, dur: float) -> tuple[Path, float]:
     prompt = conf.get("musique", "")
     if conf.get("musique_duree"):
         length = float(conf["musique_duree"]) + 1.0
-        h = hashlib.sha1(f"{prompt}|{length:.2f}|cale".encode()).hexdigest()[:10]
+        plan = json.dumps(conf.get("musique_plan"), sort_keys=True) if conf.get("musique_plan") else ""
+        h = hashlib.sha1(f"{prompt}|{length:.2f}|cale{plan}".encode()).hexdigest()[:10]
         return ep / "intro" / "musique" / f"musique_{h}.mp3", length
     h = hashlib.sha1(f"{prompt}|{dur:.2f}".encode()).hexdigest()[:10]
     return ep / "motion" / "build" / "intro" / f"musique_{h}.mp3", dur + 1.5
@@ -154,9 +157,16 @@ def main() -> None:
             sys.exit("✗ --temps demande « musique » et « musique_duree » dans intro.json")
         mfile, length = music_file(ep, conf, 0)
         mfile.parent.mkdir(parents=True, exist_ok=True)
-        gen_music(conf["musique"], length, mfile)
+        gen_music(conf["musique"], length, mfile, conf.get("musique_plan"))
         a = analyse(mfile)
+        off = float(conf.get("musique_decalage", 0))          # silence de tête retiré : 1er coup sur la 1re image
+        if off:
+            a["phase"] = round((a["phase"] - off) % a["periode"], 4)
+            a["temps"] = [round(t - off, 3) for t in a["temps"] if t >= off]
+            a["attaques"] = [{**o, "t": round(o["t"] - off, 3)} for o in a["attaques"] if o["t"] >= off - 0.02]
+            a["attaques"] = [{**o, "t": max(0.0, o["t"])} for o in a["attaques"]]
         a["musique"] = mfile.name
+        a["decalage"] = off
         (ep / "intro" / "temps.json").write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
         fortes = sorted(a["attaques"], key=lambda o: -o["force"])[:8]
         print(f"✓ temps : {a['bpm']} BPM, {len(a['temps'])} temps, {len(a['attaques'])} attaques ; "
@@ -175,8 +185,8 @@ def main() -> None:
     if prompt:
         mfile, length = music_file(ep, conf, dur)
         mfile.parent.mkdir(parents=True, exist_ok=True)
-        gen_music(prompt, length, mfile)
-        m = load(mfile)[: len(mix)]
+        gen_music(prompt, length, mfile, conf.get("musique_plan"))
+        m = load(mfile)[int(float(conf.get("musique_decalage", 0)) * SR):][: len(mix)]
         m *= 10 ** (conf.get("musique_db", -4) / 20)
         mix[: len(m)] += m
     for e in ev["sons"]:

@@ -40,7 +40,7 @@
     imgs.forEach((im, k) => {
       const f = n > 1 ? k / (n - 1) : 0, z0 = 1.05 + R() * (r.zoom_max ?? 0.6), dz = (R() < 0.5 ? -1 : 1) * (0.1 + R() * 0.2);
       out.push({
-        image: im, duree: Math.round(lerp(d0, d1, f) * (C.fps || 25)) / (C.fps || 25),
+        image: im, duree: lerp(d0, d1, f),   // pas d'arrondi par plan : il s'accumulerait sur une rafale
         couleur: r.couleur && r.couleur !== "mix" ? r.couleur : COUL[Math.floor(R() * COUL.length)],
         cadre: (r.cadres || {})[im] || [0.4 + R() * 0.2, 0.36 + R() * 0.24, Math.max(1, z0), Math.max(1, z0 + dz)],   // centre de l'œuvre, sauf cadrage imposé
         mouvement: MOUV[Math.floor(R() * MOUV.length)],
