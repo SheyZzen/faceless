@@ -70,5 +70,221 @@
   "licence": "CC0 (Open Access)",
   "page": "https://www.metmuseum.org/art/collection/search/856555",
   "image": "https://images.metmuseum.org/CRDImages/is/original/LC-TR_278_2021overall.jpg"
+ },
+ "tissu-1": {
+  "titre": "Textile fragment",
+  "auteur": "",
+  "date": "second half 15th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/227752",
+  "image": "https://images.metmuseum.org/CRDImages/es/original/cdi54-7-16.jpg"
+ },
+ "tissu-4": {
+  "titre": "Textile Fragment",
+  "auteur": "",
+  "date": "late 15th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/449100",
+  "image": "https://images.metmuseum.org/CRDImages/is/original/DP18306.jpg"
+ },
+ "tissu-6": {
+  "titre": "Textile",
+  "auteur": "",
+  "date": "13th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/463022",
+  "image": "https://images.metmuseum.org/CRDImages/md/original/sf07-243-3oa.jpg"
+ },
+ "tissu-9": {
+  "titre": "Textile Fragment",
+  "auteur": "",
+  "date": "early 17th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/446871",
+  "image": "https://images.metmuseum.org/CRDImages/is/original/sf17-22-9a.jpg"
+ },
+ "tissu-12": {
+  "titre": "Textile Fragment",
+  "auteur": "",
+  "date": "14th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/446832",
+  "image": "https://images.metmuseum.org/CRDImages/is/original/DP17776.jpg"
+ },
+ "scene-2": {
+  "titre": "The Merchant, from \"Dance of Death\"",
+  "auteur": "Wenceslaus Hollar",
+  "date": "[1651] late 18th century printing",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/361666",
+  "image": "https://images.metmuseum.org/CRDImages/dp/original/DP822858.jpg"
+ },
+ "scene-7": {
+  "titre": "Marchand abat-jours",
+  "auteur": "Jean-Eugène-Auguste Atget",
+  "date": "1899/1900",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/70742",
+  "image": "https://www.artic.edu/iiif/2/f218d011-5c7d-91e7-f7a3-dabb0b5ccfff/full/1686,/0/default.jpg"
+ },
+ "scene-9": {
+  "titre": "Portrait of a Young Woman",
+  "auteur": "Joachim Beuckelaer",
+  "date": "1562",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/109487",
+  "image": "https://www.artic.edu/iiif/2/11d1c6e6-f051-0a5e-5c7b-57f935b6d181/full/1686,/0/default.jpg"
+ },
+ "scene-10": {
+  "titre": "Counted Out",
+  "auteur": "George Wesley Bellows",
+  "date": "1912",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/150788",
+  "image": "https://www.artic.edu/iiif/2/a8ce0e11-1b34-60ac-133e-8a3fad6649e5/full/1686,/0/default.jpg"
+ },
+ "scene-12": {
+  "titre": "The Tribute Money",
+  "auteur": "Rembrandt van Rijn",
+  "date": "c. 1634",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/29277",
+  "image": "https://www.artic.edu/iiif/2/7a7607d8-3a07-8e9f-12f9-ba5344f1f3dc/full/1686,/0/default.jpg"
+ },
+ "combat-2": {
+  "titre": "Two Beggars Fighting",
+  "auteur": "Jacques Bellange",
+  "date": "1612–16",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/6072",
+  "image": "https://www.artic.edu/iiif/2/4455aef8-b29f-8bac-231a-bddd4edc8c9a/full/1686,/0/default.jpg"
+ },
+ "combat-3": {
+  "titre": "Sewing Box",
+  "auteur": "",
+  "date": "19th century",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/3679",
+  "image": "https://www.artic.edu/iiif/2/21f68b2b-6faa-8fcd-0810-4b40565033f6/full/1686,/0/default.jpg"
+ },
+ "combat-4": {
+  "titre": "Lion Fighting a Serpent",
+  "auteur": "Antoine Louis Barye",
+  "date": "1847–55",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/15287",
+  "image": "https://www.artic.edu/iiif/2/ead91d95-99af-5226-f4bd-7fac7a3a8485/full/1686,/0/default.jpg"
+ },
+ "combat-5": {
+  "titre": "The Cock Fight",
+  "auteur": "Winslow Homer",
+  "date": "1885",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/99603",
+  "image": "https://www.artic.edu/iiif/2/02512586-e9ae-5300-eb9d-82350fd358a4/full/1686,/0/default.jpg"
+ },
+ "combat-6": {
+  "titre": "Wild Horses Fighting",
+  "auteur": "Carle Vernet",
+  "date": "c. 1820",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/35554",
+  "image": "https://www.artic.edu/iiif/2/a561271a-50c1-411b-8859-4b61a4112324/full/1686,/0/default.jpg"
+ },
+ "combat-7": {
+  "titre": "Two Bulls Fighting",
+  "auteur": "Paulus Potter",
+  "date": "n.d.",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/48232",
+  "image": "https://www.artic.edu/iiif/2/f31eba63-dc36-d50c-ab9e-202d27e09fbc/full/1686,/0/default.jpg"
+ },
+ "ville-2": {
+  "titre": "Paris Street; Rainy Day",
+  "auteur": "Gustave Caillebotte",
+  "date": "1877",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/20684",
+  "image": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/1686,/0/default.jpg"
+ },
+ "ville-6": {
+  "titre": "Houses of Parliament, London",
+  "auteur": "Claude Monet",
+  "date": "1900–1",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/16584",
+  "image": "https://www.artic.edu/iiif/2/03930df3-1e6c-eeca-8660-c0b22ca477ff/full/1686,/0/default.jpg"
+ },
+ "ville-7": {
+  "titre": "The Place du Havre, Paris",
+  "auteur": "Camille Pissarro",
+  "date": "1893",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/81551",
+  "image": "https://www.artic.edu/iiif/2/0ff20364-c795-c2ca-c1e8-e5a848f09554/full/1686,/0/default.jpg"
+ },
+ "ville-11": {
+  "titre": "New York Street",
+  "auteur": "Childe Hassam",
+  "date": "1902",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/60294",
+  "image": "https://www.artic.edu/iiif/2/8ed7e389-dbe7-ed35-ade2-fe7743943479/full/1686,/0/default.jpg"
+ },
+ "ville-12": {
+  "titre": "Notre Dame de Paris",
+  "auteur": "Jean-François Rafaëlli",
+  "date": "c. 1890",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/81568",
+  "image": "https://www.artic.edu/iiif/2/e5a07fc5-650c-065a-a3e5-8e9ef516137a/full/1686,/0/default.jpg"
+ },
+ "montre-1": {
+  "titre": "Pocket watch",
+  "auteur": "Robert Roskell",
+  "date": "1820–21",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/199408",
+  "image": "https://images.metmuseum.org/CRDImages/es/original/DP336529.jpg"
+ },
+ "montre-4": {
+  "titre": "Pocket watch",
+  "auteur": "Firm of Breguet et Fils",
+  "date": "ca. 1900",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/206812",
+  "image": "https://images.metmuseum.org/CRDImages/es/original/SF1979_498_1_img1.jpg"
+ },
+ "montre-5": {
+  "titre": "Repeater pocket watch",
+  "auteur": "",
+  "date": "early 19th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/187191",
+  "image": "https://images.metmuseum.org/CRDImages/es/original/17372.jpg"
  }
 }

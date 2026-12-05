@@ -7,6 +7,7 @@ Wikimedia Commons (seulement « Public domain » ou CC0).
         → episodes/<slug>/intro/candidats/01.jpg… + planche.jpg (toutes les vignettes numérotées) + candidats.json
     python tools/intro_images.py garder <slug> <numéro> <nom>
         → episodes/<slug>/intro/images/<nom>.jpg + ligne dans intro/credits.json
+    python tools/intro_images.py garder <slug> 1,3,4,7 <nom>      plusieurs d'un coup → <nom>-1, <nom>-3…
     python tools/intro_images.py restaurer <slug>      retélécharge les images de credits.json (autre PC, session neuve)
     python tools/intro_images.py credits <slug>        lignes de crédits pour la description YouTube
 
@@ -93,7 +94,7 @@ def search_aic(q: str, n: int) -> list[dict]:
 def search_wiki(q: str, n: int) -> list[dict]:
     d = get("https://commons.wikimedia.org/w/api.php", params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{q} filetype:bitmap",
-        "gsrnamespace": 6, "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": MAX_W}).json()
+        "gsrnamespace": 6, "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920}).json()
     pages = sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     res = []
     for p in pages:
@@ -106,6 +107,8 @@ def search_wiki(q: str, n: int) -> list[dict]:
             continue                                         # seulement domaine public / CC0
         if ii.get("width", 0) < 1200:
             continue
+        if not ii.get("thumburl"):
+            continue                                         # tailles standard seulement (sinon Wikimedia refuse : 429)
         res.append({"source": "Wikimedia Commons", "licence": lic, "titre": strip_html((meta.get("ObjectName") or {}).get("value", ""))
                     or p["title"].removeprefix("File:").rsplit(".", 1)[0], "auteur": strip_html((meta.get("Artist") or {}).get("value", ""))[:120],
                     "date": strip_html((meta.get("DateTimeOriginal") or {}).get("value", ""))[:40],
@@ -171,6 +174,10 @@ def cmd_chercher(slug: str, q: str, source: str, n: int) -> None:
 
 
 def cmd_garder(slug: str, num: str, nom: str) -> None:
+    if "," in num:
+        for n in num.split(","):
+            cmd_garder(slug, n, f"{nom}-{int(n)}")
+        return
     base = ROOT / "episodes" / slug / "intro"
     items = json.loads((base / "candidats" / "candidats.json").read_text(encoding="utf-8"))
     c = next((x for x in items if x["fichier"] == f"{int(num):02d}.jpg"), None)

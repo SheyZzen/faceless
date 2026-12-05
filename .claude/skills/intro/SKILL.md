@@ -11,7 +11,8 @@ Arguments : `$ARGUMENTS` (`episodes/<slug>`). Français, vouvoiement, messages c
 Choix de l'utilisateur (fixés) : une intro **différente à chaque épisode**, même style ; images = **œuvres et
 objets de musées du domaine public** animés en code ; son = **musique et bruitages seuls**, la voix commence
 après l'intro. Rythme inspiré d'un montage « trailer » : plans de 0,3 à 0,6 s, quelques respirations plus
-longues, mots-chocs plein écran, titre final. Ne jamais reprendre une séquence ou une image précise d'un
+longues, mots-chocs plein écran, titre final. **Densité voulue par l'utilisateur : ~50 plans en 15 s**
+(plans de 0,12 à 0,3 s en rafales), donc 30 à 40 images différentes. Ne jamais reprendre une séquence ou une image précise d'un
 montage existant : on s'inspire du rythme et des effets, pas du contenu.
 
 ## 1. Idée
@@ -20,7 +21,7 @@ Lire `config.json` (titre), `script.md` (accroche), `notes/recherche.md` (dates,
 sujet : une date, un lieu, un chiffre vérifié) → **titre** (titre de l'épisode, 3 à 3,5 s). Les textes ne
 révèlent pas la réponse de la vidéo ; tout chiffre ou date vient de `recherche.md`.
 
-## 2. Images (8 à 12 différentes)
+## 2. Images (30 à 40 différentes)
 Thèmes visuels liés au sujet (métier, matière, époque, lieu, argent, pouvoir, mer, foule…), en anglais :
 
 ```bash
@@ -30,7 +31,8 @@ python tools/intro_images.py chercher <slug> "gold coin" --source met --max 8   
 ```bash
 python tools/intro_images.py garder <slug> 5 piece-or
 ```
-(chaque `chercher` efface les candidats précédents : garder avant de relancer). Préférer : objets détourés
+ou plusieurs d'un coup : `garder <slug> 1,4,6,9 tissu` → `tissu-1`, `tissu-4`… (chaque `chercher` efface les
+candidats précédents : garder avant de relancer ; `--source met` ou `aic` est plus rapide que `tout`). Préférer : objets détourés
 sur fond neutre, gravures, peintures contrastées, grandes images (≥ 1600 px). Éviter : photos de
 personnes réelles identifiables récentes, logos et marques (règle des vidéos), images floues.
 Seules des licences domaine public / CC0 sont proposées par l'outil ; les crédits vont dans
@@ -41,21 +43,32 @@ retélécharge sur un autre PC.
 ```json
 {
  "musique": "prompt ElevenLabs propre au sujet (ambiance, instruments, un gros impact vers 12-13 s)",
- "musique_db": -5, "grain": 0.16, "vignette": 0.65, "bandes": false,
+ "musique_db": -5, "grain": 0.16, "vignette": 0.65, "bandes": false, "punch": 0.07,
  "plans": [
   {"image": "mer", "duree": 1.8, "transition": "fondu", "couleur": "sombre", "cadre": [0.45, 0.55, 1.0, 1.12], "son": "riser"},
   {"texte": "1975.", "duree": 0.7, "transition": "flash", "texte_style": "grand"},
-  {"image": "piece-or", "duree": 0.45, "transition": "encre", "couleur": "chaud", "cadre": [0.5, 0.5, 1.0, 1.35], "mouvement": "secousse"}
+  {"rafale": ["tissu-1", "ciseaux", "robe", "piece-or", "gravure-2"], "duree_plan": 0.26, "acceleration": true, "flash": 4, "son": "whoosh"},
+  {"image": "piece-or", "duree": 0.8, "transition": "encre", "couleur": "chaud", "cadre": [0.5, 0.5, 1.0, 1.35], "mouvement": "secousse"}
  ],
  "titre": {"image": "tempete", "texte": "Titre de l'épisode", "surtitre": "Histoires de marques", "duree": 3.5, "transition": "encre", "couleur": "sombre", "taille": 96}
 }
 ```
+- **`rafale`** (l'outil principal pour la densité) : une liste d'images devient autant de plans très courts,
+  avec cadrages, zooms, couleurs et mouvements tirés au hasard (reproductibles) et un à-coup à chaque coupe :
+  `{"rafale": ["tissu-1", "ciseaux", "robe"], "duree_plan": 0.24, "acceleration": true, "duree_fin": 0.12,
+  "flash": 4, "glitch": 7, "couleur": "mix", "transition": "flash", "son": "whoosh"}` — `flash` / `glitch` : un
+  plan sur N entre par cette transition ; `couleur` `mix` (défaut) ou une seule ; `zoom_max` (0,6) ; `graine` (entier) pour retirer d'autres cadrages au
+  hasard ; `"cadres": {"robe": [0.5, 0.3, 1.4, 1.6]}` pour imposer le cadrage d'une image vide au centre ;
+  `son` = bruitage d'entrée de rafale (les plans suivants sont muets : la musique porte le rythme ;
+  `son_plans` / `db_plans` pour un bruitage à chaque coupe). Alterner rafales (3 à 4 s, 12 à 20 plans) et
+  respirations (mot-choc, plan de 0,8 à 1,5 s).
 - `duree` (s) : total visé **14 à 16 s** (affiché par le script). Rafales : 0,3 à 0,5 s ; respirations : 1 à 2 s.
 - `transition` (entrée du plan) : `coupe`, `encre` (tache d'encre qui envahit), `file` (filé latéral flou,
   `"sens": "droite"`), `glitch`, `flash`, `zoom` (entrée zoomée floue), `fondu`. Varier ; enchaîner 3-4
   `coupe` rapides pour la montée.
 - `cadre` : `[x, y, zoom début, zoom fin]` ; x, y = point de l'image (0-1) placé au centre. Zoom ≥ 1
   (1 = l'image couvre l'écran). Viser les détails (un œil, une main, une pièce) avec un zoom 1,5 à 2.
+- `punch` (global) : force de l'à-coup de zoom à chaque coupe des plans courts (0 = aucun).
 - `mouvement` : (rien) zoom seul, `fixe`, `derive-g`, `derive-d`, `monte`, `secousse`.
 - `couleur` : `nb`, `sepia`, `couleur`, `froid`, `chaud`, `sombre`.
 - Texte : `texte` + `texte_style` `grand` (mot-choc), `machine` (frappe), `petit` (bas d'écran) ; `taille`

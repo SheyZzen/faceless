@@ -236,7 +236,7 @@ def main() -> None:
         plans = conf.get("plans", []) + ([conf["titre"]] if conf.get("titre") else [])
         cred_f = ep / "intro" / "credits.json"
         cred = json.loads(cred_f.read_text(encoding="utf-8")) if cred_f.exists() else {}
-        sans = sorted({p["image"] for p in plans if p.get("image") and p["image"] not in cred})
+        sans = sorted({i for p in plans for i in (p.get("rafale") or [p.get("image")]) if i and i not in cred})
         if sans:
             fail(f"intro : images sans crédit (à prendre avec tools/intro_images.py garder) : {', '.join(sans)}")
         r = run(["node", "motion/intro.mjs", slug, "--planche"], timeout=600)

@@ -35,7 +35,7 @@ const out = path.join(build, "intro.mp4");
 const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ep, "config.json"), "utf8")).fps || 25; } catch { return 25; } })();   // même cadence que l'épisode (raccord sans saut)
 
 // images utilisées → chemins ; erreur claire si l'une manque
-const names = [...new Set([...(conf.plans || []), conf.titre || {}].map((p) => p.image).filter(Boolean))];
+const names = [...new Set([...(conf.plans || []), conf.titre || {}].flatMap((p) => p.rafale || [p.image]).filter(Boolean))];
 const missing = names.filter((n) => !fs.existsSync(path.join(dir, "images", `${n}.jpg`)));
 if (missing.length) {
   console.error(`images manquantes dans intro/images/ : ${missing.join(", ")}
@@ -93,7 +93,7 @@ if (meta.duree < 8 || meta.duree > 25) console.log(`⚠ durée inhabituelle (${m
 if (flag("planche")) {
   // une image au milieu de chaque plan (après la transition), 4 colonnes, avec temps et transition
   const url = await p0.evaluate(() => {
-    const cols = 4, w = 480, h = 270, P = INTRO.plans, rows = Math.ceil(P.length / cols);
+    const P = INTRO.plans, cols = P.length > 20 ? 6 : 4, w = cols === 6 ? 320 : 480, h = cols === 6 ? 180 : 270, rows = Math.ceil(P.length / cols);
     const sheet = document.createElement("canvas"); sheet.width = cols * w; sheet.height = rows * (h + 28);
     const s = sheet.getContext("2d"); s.fillStyle = "#111"; s.fillRect(0, 0, sheet.width, sheet.height);
     const cv = document.getElementById("c");
@@ -128,7 +128,7 @@ if (opt("stills")) {
 
 // rendu : quelques processus en parallèle (375 images, c'est court)
 const t0 = Date.now();
-const workers = Math.min(+process.env.FACELESS_WORKERS || Math.max(2, Math.floor(os.availableParallelism() / 2)), 8);
+const workers = Math.min(+process.env.FACELESS_WORKERS || Math.max(2, Math.floor(os.availableParallelism() / 2)), 6);   // chaque processus garde toutes les images en mémoire
 const chunk = Math.ceil(total / workers);
 let done = 0;
 async function work(w, page, errors) {

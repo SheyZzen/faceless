@@ -21,16 +21,36 @@
   const TRANS = { coupe: 0, encre: 0.42, file: 0.24, glitch: 0.22, flash: 0.2, zoom: 0.26, fondu: 0.32 };
   const SON = { encre: "encre", file: "whoosh", zoom: "whoosh", flash: "flash", glitch: "glitch" };
   const FILTRE = {
-    nb: "grayscale(1) contrast(1.25) brightness(0.92)",
+    nb: "grayscale(1) contrast(1.35) brightness(1.0)",
     sepia: "sepia(0.75) contrast(1.15) brightness(0.9) saturate(0.9)",
-    couleur: "contrast(1.12) saturate(1.08)",
+    couleur: "contrast(1.2) saturate(1.15)",
     froid: "contrast(1.15) saturate(0.85) hue-rotate(-12deg) brightness(0.95)",
     chaud: "contrast(1.12) saturate(1.15) sepia(0.2)",
     sombre: "grayscale(0.4) contrast(1.35) brightness(0.7)",
   };
 
   // ---------- plans ----------
-  const plans = [...(C.plans || [])];
+  // « rafale » : une liste d'images → autant de plans très courts (cadrages, couleurs, mouvements variés,
+  // flash blanc régulier, accélération possible). Permet ~50 plans en 15 s sans tout écrire à la main.
+  const COUL = ["nb", "couleur", "sepia", "nb", "chaud", "froid", "couleur"];
+  const MOUV = ["", "", "derive-g", "derive-d", "monte", "secousse"];
+  const expand = (r, ri) => {
+    const R = rng(1000 + ri * 77 + (r.graine || 0)), imgs = r.rafale, n = imgs.length, out = [];
+    const d0 = r.duree_plan ?? r.duree ?? 0.24, d1 = r.acceleration ? (r.duree_fin ?? 0.12) : d0;
+    imgs.forEach((im, k) => {
+      const f = n > 1 ? k / (n - 1) : 0, z0 = 1.05 + R() * (r.zoom_max ?? 0.6), dz = (R() < 0.5 ? -1 : 1) * (0.1 + R() * 0.2);
+      out.push({
+        image: im, duree: Math.round(lerp(d0, d1, f) * 25) / 25,
+        couleur: r.couleur && r.couleur !== "mix" ? r.couleur : COUL[Math.floor(R() * COUL.length)],
+        cadre: (r.cadres || {})[im] || [0.4 + R() * 0.2, 0.36 + R() * 0.24, Math.max(1, z0), Math.max(1, z0 + dz)],   // centre de l'œuvre, sauf cadrage imposé
+        mouvement: MOUV[Math.floor(R() * MOUV.length)],
+        transition: k === 0 ? (r.transition || "flash") : (r.flash && k % r.flash === 0 ? "flash" : r.glitch && k % r.glitch === 0 ? "glitch" : "coupe"),
+        son: k === 0 ? r.son : (r.son_plans ?? null), db: k === 0 ? r.db : (r.db_plans ?? -10), punch: true,
+      });
+    });
+    return out;
+  };
+  const plans = (C.plans || []).flatMap((p, i) => (p.rafale ? expand(p, i) : [p]));
   if (C.titre) plans.push({ ...C.titre, titre: true, transition: C.titre.transition || "encre", duree: C.titre.duree || 2.6 });
   let t0 = 0;
   plans.forEach((p, i) => {
@@ -59,13 +79,14 @@
     const pr = clamp(u / p.duree);
     const [cx, cy, z0, z1] = p.cadre || [0.5, 0.5, 1.0, 1.15];
     let z = lerp(z0, z1, p.mouvement === "fixe" ? 0 : easeIO(pr));
+    if (p.punch ?? p.duree < 0.5) z *= 1 + (C.punch ?? 0.07) * (1 - easeOut(clamp(u / 0.16)));   // à-coup à chaque coupe
     const base = Math.max(W / im.width, H / im.height);
     const s = base * z, dw = im.width * s, dh = im.height * s;
     let x = W / 2 - cx * dw, y = H / 2 - cy * dh;
     if (p.mouvement === "derive-g") x -= lerp(0, 0.06 * W, pr);
     if (p.mouvement === "derive-d") x += lerp(0, 0.06 * W, pr);
     if (p.mouvement === "monte") y -= lerp(0, 0.05 * H, pr);
-    if (p.mouvement === "secousse") { const f = Math.floor(u * 25); x += (hash(f + p.i * 99) - 0.5) * 18; y += (hash(f * 7 + p.i) - 0.5) * 12; }
+    if (p.mouvement === "secousse") { const f = Math.floor(u * 25); x += (hash(f + p.i * 99) - 0.5) * 30; y += (hash(f * 7 + p.i) - 0.5) * 20; }
     x = Math.min(0, Math.max(W - dw, x)); y = Math.min(0, Math.max(H - dh, y));     // jamais de bord vide
     c.save();
     c.filter = FILTRE[p.couleur || "nb"] || FILTRE.nb;
@@ -236,7 +257,14 @@
     duree: DUREE, sons, plans: plans.map((p) => ({ t0: p.t0, duree: p.duree, image: p.image || null, texte: p.texte || null, transition: p.transition })),
     frame,
     ready: Promise.all(Object.entries(C.images).map(([k, url]) => new Promise((ok, ko) => {
-      const im = new Image(); im.onload = () => im.decode().then(() => { IMG[k] = im; ok(); }); im.onerror = () => ko(new Error("image introuvable : " + k)); im.src = url;
+      // image réduite à 2200 px max (mémoire : jusqu'à ~40 images par processus)
+      const im = new Image();
+      im.onload = async () => {
+        const sc = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight));
+        IMG[k] = await createImageBitmap(im, { resizeWidth: Math.round(im.naturalWidth * sc), resizeHeight: Math.round(im.naturalHeight * sc), resizeQuality: "high" });
+        im.src = ""; ok();
+      };
+      im.onerror = () => ko(new Error("image introuvable : " + k)); im.src = url;
     }))),
   };
 })();
