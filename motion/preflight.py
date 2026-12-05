@@ -129,6 +129,9 @@ def main() -> None:
     ok(r.stdout.strip().splitlines()[-1])
     ev = json.loads((build / "audio_events.json").read_text(encoding="utf-8"))
     total = ev["end"] + ev["tail"]
+    sans_musique = json.loads((ep / "config.json").read_text(encoding="utf-8")).get("music") is False
+    if sans_musique:
+        ev["music"] = []                         # musique de fond désactivée : seule l'intro en a
 
     # 4. musiques et bruitages présents
     miss = sorted({f"music/{m['track']}.mp3" for m in ev["music"] if not (build / "audio" / "music" / f"{m['track']}.mp3").exists()}
@@ -146,7 +149,7 @@ def main() -> None:
         cur = max(cur, b)
     if total - cur > 2.0:
         gaps.append((cur, total))
-    for a, b in gaps:
+    for a, b in ([] if sans_musique else gaps):
         warn(f"pas de musique de {a:.1f} s à {b:.1f} s ({b - a:.1f} s) — voulu ?")
     if not gaps:
         ok("musique continue (aucun trou > 2 s)")
