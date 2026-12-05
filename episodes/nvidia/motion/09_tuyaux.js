@@ -122,11 +122,11 @@
       M.stampTxt(ctx, t, tAba + 0.3, "ABANDONNÉ · 2022", 1480, 560, { size: 48 });
       const ap = M.p(t, tPor - 0.2, 0.4);
       if (ap > 0) {
-        M.icon(ctx, "door-closed", 600, 760, 90, { col: C.grey, a: ap });
-        M.txt(ctx, "UNE PORTE FERMÉE…", 660, 780, { size: 40, w: 900, ls: 2, col: C.grey, a: ap });
+        M.icon(ctx, "door-closed", 420, 760, 90, { col: C.grey, a: ap });
+        M.txt(ctx, "UNE PORTE FERMÉE…", 480, 780, { size: 40, w: 900, ls: 2, col: C.grey, a: ap });
         const aa = M.p(t, tArg - 0.2, 0.4);
-        M.icon(ctx, "door-open", 1160, 760, 90, { col: G, a: aa });
-        M.txt(ctx, "UNE AUTRE : L'ARGENT", 1220, 780, { size: 40, w: 900, ls: 2, col: G, a: aa });
+        M.icon(ctx, "door-open", 1100, 760, 90, { col: G, a: aa });
+        M.txt(ctx, "UNE AUTRE : L'ARGENT", 1160, 780, { size: 40, w: 900, ls: 2, col: G, a: aa });
       }
     },
   });

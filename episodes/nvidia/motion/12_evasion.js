@@ -76,7 +76,8 @@
       M.txt(ctx, "27 JANVIER 2025", 150, 230, { size: 70, w: 900, ls: 4, a: M.p(t, t27, 0.4) });
       M.txt(ctx, "DEEPSEEK (CHINE) : UN MODÈLE D'IA PERFORMANT…", 152, 300, { size: 32, w: 800, ls: 2, col: C.beige, a: M.p(t, tDS - 0.1, 0.4) });
       M.txt(ctx, "… ENTRAÎNÉ AVEC BEAUCOUP MOINS DE PUCES QUE PRÉVU", 152, 350, { size: 32, w: 800, ls: 2, col: C.beige, a: M.p(t, tMoi - 0.2, 0.4) });
-      const pc = M.p(t, tPan - 0.2, 1.4, M.e.inCubic);
+      // courbe : d'abord le plateau (dès DeepSeek), puis la chute à la panique
+      const pc = 0.45 * M.p(t, t27 + 0.3, 1.5) + 0.55 * M.p(t, tPan - 0.2, 1.4, M.e.inCubic);
       if (pc > 0) {
         const pts = [[0, 0.85], [0.15, 0.88], [0.3, 0.84], [0.45, 0.86], [0.55, 0.7], [0.65, 0.45], [0.8, 0.3], [1, 0.25]];
         const [hx, hy] = M.chartLine(ctx, pts, 150, 420, 900, 380, pc, { col: R, w: 6, fill: "rgba(194,65,58,0.1)" });

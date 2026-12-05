@@ -16,7 +16,7 @@
     t0: S.start - 0.1, tin: { type: "black", dur: 0.6 },
     draw(ctx, t) {
       M.desk(ctx, t, { glow: "rgba(165,42,42,0.10)" });
-      M.txt(ctx, "CINQUIÈME COUCHE ?", M.W / 2, 330, { size: 70, w: 900, ls: 4, al: "center", col: C.grey, a: M.env(t, S.start, tFai + 0.6, 0.3, 0.3) });
+      M.txt(ctx, "CINQUIÈME COUCHE ?", M.W / 2, 330, { size: 70, w: 900, ls: 4, al: "center", col: C.grey, a: M.env(t, S.start, tFai + 0.15, 0.3, 0.15) });
       const af = M.p(t, tFai + 0.3, 0.4);
       if (af > 0) {
         const j = Math.sin(t * 80) * 8 * M.env(t, tFai + 0.3, tFai + 0.9, 0.05, 0.3);
@@ -106,12 +106,12 @@
       tag(ctx, t);
       M.kicker(ctx, "LE PARADOXE DU DOSSIER", 150, 220, M.p(t, tPar, 0.4));
       // trousseau de clés : certaines manquent
-      const ak = M.p(t, tMai - 0.2, 0.5);
+      const ak = M.p(t, tPar + 0.2, 0.6);
       M.circle(ctx, M.W / 2, 330, 60, { stroke: C.beige, w: 6, a: ak });
       for (let k = 0; k < 6; k++) {
-        const miss = k === 1 || k === 4, x = M.W / 2 + (k - 2.5) * 70;
+        const miss = k === 1 || k === 4, x = M.W / 2 + (k - 2.5) * 140;
         const am = miss ? ak * (1 - M.p(t, tTou, 0.5)) : ak;
-        M.line(ctx, M.W / 2 + (k - 2.5) * 16, 385, x, 440, 1, { col: C.beige, w: 3, a: am });
+        M.line(ctx, M.W / 2 + (k - 2.5) * 16, 388, x, 445, 1, { col: C.beige, w: 3, a: am });
         ctx.save(); ctx.translate(x, 500); ctx.rotate(Math.PI / 2 + Math.sin(t * 1.5 + k) * 0.06); ctx.globalAlpha *= am;
         M.icon(ctx, "key", 0, 0, 110, { col: miss ? R : G });
         ctx.restore();

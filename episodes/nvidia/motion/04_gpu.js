@@ -39,6 +39,8 @@
       tag(ctx, t);
       // carte graphique stylisée
       const ac = M.p(t, tGF - 0.2, 0.6, M.e.outBack);
+      const aq = M.env(t, tOct - 0.3, tGF - 0.1, 0.4, 0.3);
+      M.txt(ctx, "QUELQUES MOIS PLUS TARD…", M.W / 2, 520, { size: 64, w: 900, ls: 4, al: "center", col: C.beige, a: aq });
       ctx.save(); ctx.globalAlpha *= ac; ctx.translate(560, 500);
       M.rrect(ctx, -330, -170, 660, 340, 14, { fill: "#16241a", stroke: "#2f4a2f", w: 3 });
       for (let k = 0; k < 18; k++) M.rrect(ctx, -280 + k * 30, 170, 18, 34, 3, { fill: "#b59b4c" });

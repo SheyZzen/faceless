@@ -62,7 +62,7 @@
   });
 
   // 6.3 — L'idée : deux cartes NVIDIA GTX 580 (pour joueurs) ; la chambre chez ses parents (récit) ; 5 à 6 jours ; grâce à CUDA ----
-  const tIdee = c("a une idée"), t580 = c("GTX 580"), tJou = c("des cartes pour joueurs"), tCha = c("dans sa chambre"), tJrs = c("Cinq à six jours"), tGra = c("grâce à CUDA");
+  const tIdee = c("a une idée"), tUt = c("utiliser des cartes graphiques"), t580 = c("GTX 580"), tJou = c("des cartes pour joueurs"), tCha = c("dans sa chambre"), tJrs = c("Cinq à six jours"), tGra = c("grâce à CUDA");
   M.sfx("whoosh_soft", tIdee - 0.3, -10);
   M.sfx("electric_zap", t580, -9);
   M.sfx("server_hum", tJrs - 0.2, -18, { len: 4, fo: 1 });
@@ -74,14 +74,14 @@
       M.desk(ctx, t, { glow: "rgba(200,150,90,0.10)" });
       tag(ctx, t);
       // deux cartes graphiques
-      const ac = M.p(t, t580 - 0.3, 0.6, M.e.outBack);
+      const ac = M.p(t, tUt - 0.2, 0.6, M.e.outBack);
       [0, 1].forEach((k) => {
         const x = 330 + k * 470, y = 470;
-        ctx.save(); ctx.globalAlpha *= M.p(t, t580 - 0.3 + k * 0.25, 0.5);
+        ctx.save(); ctx.globalAlpha *= M.p(t, tUt - 0.2 + k * 0.25, 0.5);
         M.rrect(ctx, x - 200, y - 110, 400, 220, 12, { fill: "#16241a", stroke: "#2f4a2f", w: 3 });
         for (let q = 0; q < 12; q++) M.rrect(ctx, x - 170 + q * 28, y + 110, 16, 26, 3, { fill: "#b59b4c" });
         ctx.restore();
-        M.chip(ctx, x, y - 6, 0.5, { p: M.p(t, t580 - 0.3 + k * 0.25, 0.5), glow: M.p(t, tGra, 0.6) * 0.8 });
+        M.chip(ctx, x, y - 6, 0.5, { p: M.p(t, tUt - 0.2 + k * 0.25, 0.5), glow: M.p(t, tGra, 0.6) * 0.8 });
       });
       M.txt(ctx, "2 × NVIDIA GTX 580", 565, 700, { size: 50, w: 900, ls: 3, al: "center", a: ac });
       M.txt(ctx, "des cartes pour joueurs", 565, 750, { size: 32, w: 500, fam: "t", al: "center", col: C.beige, a: M.p(t, tJou - 0.1, 0.5) });

@@ -47,8 +47,8 @@
       M.desk(ctx, t, { glow: "rgba(165,42,42,0.10)" });
       tag(ctx, t);
       M.kicker(ctx, "LA GÉOPOLITIQUE", 150, 220, M.p(t, tGeo, 0.4));
-      M.txt(ctx, "POUR WASHINGTON : UNE ARME STRATÉGIQUE", 150, 310, { size: 50, w: 900, ls: 2, a: M.p(t, tArm - 0.4, 0.4) });
-      M.chip(ctx, 480, 560, 1.0, { p: M.p(t, tArm - 0.2, 0.5), glow: 0.3 });
+      M.txt(ctx, "POUR WASHINGTON : UNE ARME STRATÉGIQUE", 150, 310, { size: 50, w: 900, ls: 2, a: M.p(t, Math.min(tArm - 0.4, tGeo + 1.0), 0.4) });
+      M.chip(ctx, 480, 560, 1.0, { p: M.p(t, Math.min(tArm - 0.2, tGeo + 1.2), 0.5), glow: 0.3 });
       // frontière : flèche bloquée vers la Chine
       const ae = M.p(t, tExp - 0.3, 0.8);
       if (ae > 0) {
