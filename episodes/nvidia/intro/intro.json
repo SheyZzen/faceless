@@ -1,0 +1,389 @@
+{
+ "musique": "plan par sections (voir musique_plan)",
+ "musique_duree": 15,
+ "musique_db": -2,
+ "grain": 0.2,
+ "vignette": 0.72,
+ "punch": 0.14,
+ "plans": [
+  {
+   "rafale": [
+    "envie",
+    "foudre-5",
+    "labyrinthe-2",
+    "horloge-1",
+    "serrure-6",
+    "oeil-8",
+    "machine-2",
+    "cristal-3"
+   ],
+   "cadres": {
+    "envie": [
+     0.5,
+     0.45,
+     1.3,
+     1.6
+    ],
+    "horloge-1": [
+     0.55,
+     0.5,
+     1.4,
+     1.7
+    ],
+    "oeil-8": [
+     0.5,
+     0.25,
+     1.6,
+     1.9
+    ],
+    "machine-2": [
+     0.5,
+     0.5,
+     1.6,
+     1.9
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "flash",
+   "son": "impact",
+   "db": -2,
+   "zoom_max": 0.8,
+   "graine": 3
+  },
+  {
+   "texte": "1993.",
+   "duree": 0.43,
+   "transition": "glitch",
+   "texte_style": "grand",
+   "taille": 240,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "eclair-2",
+    "echecs-2",
+    "or-3",
+    "nuit-2",
+    "labyrinthe-3",
+    "foudre-3"
+   ],
+   "cadres": {
+    "or-3": [
+     0.5,
+     0.5,
+     1.5,
+     1.8
+    ],
+    "labyrinthe-3": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 2,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 5
+  },
+  {
+   "texte": "À 30 jours de la faillite.",
+   "duree": 0.86,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 130,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "machine-4",
+    "horloge-5",
+    "armure-6",
+    "oeil-9",
+    "foudre-6",
+    "serrure-4"
+   ],
+   "cadres": {
+    "horloge-5": [
+     0.5,
+     0.4,
+     1.8,
+     2.2
+    ],
+    "armure-6": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ],
+    "oeil-9": [
+     0.5,
+     0.25,
+     1.6,
+     1.9
+    ]
+   },
+   "duree_plan": 0.215,
+   "glitch": 2,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 7
+  },
+  {
+   "texte": "5 000 milliards.",
+   "duree": 0.42,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 190,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -4
+  },
+  {
+   "rafale": [
+    "foudre-7",
+    "eclair-3",
+    "or-9",
+    "echecs-3",
+    "armure-5",
+    "nuit-7",
+    "serrure-5",
+    "envie",
+    "horloge-10",
+    "labyrinthe-2",
+    "or-8",
+    "machine-2",
+    "foudre-5",
+    "armure-7",
+    "oeil-8",
+    "nuit-3",
+    "cristal-3",
+    "echecs-2",
+    "foudre-3"
+   ],
+   "cadres": {
+    "or-9": [
+     0.5,
+     0.5,
+     1.4,
+     1.7
+    ],
+    "or-8": [
+     0.5,
+     0.5,
+     1.3,
+     1.6
+    ],
+    "armure-5": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ],
+    "armure-7": [
+     0.5,
+     0.25,
+     2.0,
+     2.4
+    ],
+    "oeil-8": [
+     0.5,
+     0.25,
+     1.6,
+     1.9
+    ],
+    "machine-2": [
+     0.5,
+     0.5,
+     1.6,
+     1.9
+    ]
+   },
+   "duree_plan": 0.215,
+   "acceleration": true,
+   "duree_fin": 0.125,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.9,
+   "temps_fort": true,
+   "graine": 11
+  },
+  {
+   "image": "envie",
+   "duree": 0.43,
+   "transition": "flash",
+   "couleur": "nb",
+   "cadre": [
+    0.5,
+    0.45,
+    1.4,
+    1.8
+   ],
+   "mouvement": "secousse",
+   "temps_fort": true,
+   "son": "impact",
+   "db": -2
+  },
+  {
+   "rafale": [
+    "serrure-6",
+    "foudre-5",
+    "or-3",
+    "horloge-1",
+    "armure-6",
+    "labyrinthe-3",
+    "eclair-2",
+    "oeil-9",
+    "machine-4",
+    "echecs-3",
+    "nuit-2"
+   ],
+   "cadres": {
+    "or-3": [
+     0.5,
+     0.5,
+     1.5,
+     1.8
+    ],
+    "horloge-1": [
+     0.55,
+     0.5,
+     1.4,
+     1.7
+    ],
+    "oeil-9": [
+     0.5,
+     0.25,
+     1.6,
+     1.9
+    ],
+    "labyrinthe-3": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ]
+   },
+   "duree_plan": 0.11,
+   "flash": 2,
+   "glitch": 3,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 1.0,
+   "graine": 13
+  }
+ ],
+ "titre": {
+  "image": "nuit-7",
+  "texte": "NVIDIA : l'entreprise qui contrôle secrètement l'avenir de l'IA",
+  "surtitre": "Histoires de marques",
+  "duree": 3.9,
+  "transition": "encre",
+  "couleur": "sombre",
+  "taille": 80,
+  "temps_fort": true,
+  "cadre": [
+   0.5,
+   0.5,
+   1.3,
+   1.42
+  ]
+ },
+ "musique_plan": {
+  "positive_global_styles": [
+   "instrumental",
+   "dark hybrid trailer",
+   "140 bpm",
+   "pounding cinematic drums",
+   "pulsing distorted synth bass",
+   "electric glitch textures",
+   "aggressive staccato strings",
+   "maximum intensity",
+   "tense",
+   "cinematic"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "soft",
+   "calm intro",
+   "fade in",
+   "ambient",
+   "silence",
+   "lo-fi"
+  ],
+  "sections": [
+   {
+    "section_name": "Cold open hit",
+    "positive_local_styles": [
+     "massive braam impact on the very first beat",
+     "drums start instantly at full power",
+     "no intro"
+    ],
+    "negative_local_styles": [
+     "fade in",
+     "quiet"
+    ],
+    "duration_ms": 3000,
+    "lines": []
+   },
+   {
+    "section_name": "Assault",
+    "positive_local_styles": [
+     "driving 140 bpm drums on every beat",
+     "arpeggiated digital synth pulses",
+     "glitch stutters",
+     "constant tension"
+    ],
+    "negative_local_styles": [
+     "breakdown",
+     "quiet"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   },
+   {
+    "section_name": "Escalation",
+    "positive_local_styles": [
+     "second massive impact at the start",
+     "even faster drum rolls",
+     "rising brass stabs",
+     "accelerating"
+    ],
+    "negative_local_styles": [
+     "quiet",
+     "breakdown"
+    ],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Final hit",
+    "positive_local_styles": [
+     "one enormous final boom impact at the start",
+     "long ringing dark drone tail with low pulse",
+     "sustained until the end"
+    ],
+    "negative_local_styles": [
+     "silence",
+     "abrupt stop"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   }
+  ]
+ },
+ "bandes": false,
+ "musique_decalage": 0.09
+}

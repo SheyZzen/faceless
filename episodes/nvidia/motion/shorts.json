@@ -1,8 +1,11 @@
 [
-  { "id": "a", "kicker": "MARQUE · ANNÉE", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": false,
-    "ranges": [{ "from": ["01", "premiers mots"], "to": ["01", "derniers mots"], "post": 0.7 }] },
-  { "id": "b", "kicker": "MARQUE · THÈME", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": false,
-    "ranges": [{ "from": ["03", "premiers mots"], "to": ["03", "derniers mots"], "post": 0.7 }] },
-  { "id": "c", "kicker": "MARQUE · ANNÉE", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": true,
-    "ranges": [{ "from": ["05", "premiers mots"], "to": ["05", "derniers mots"], "post": 0.8 }] }
+  { "id": "sega", "kicker": "NVIDIA · ANNÉES 90", "title": ["Le jour où NVIDIA", "a *failli mourir*"], "native": false,
+    "ranges": [{ "from": ["03", "Le premier produit de NVIDIA"], "to": ["03", "NVIDIA est sauvée"], "post": 0.8 }] },
+  { "id": "circulaire", "kicker": "NVIDIA · L'ARGENT", "title": ["NVIDIA paie ses clients", "pour *acheter ses puces* ?"], "native": false,
+    "ranges": [
+      { "from": ["10", "NVIDIA gagne tellement d'argent"], "to": ["10", "Le financement circulaire"], "post": 0.6 },
+      { "from": ["10", "Rien de tout ça n'est illégal"], "to": ["10", "l'actionnaire de ses clients"], "post": 0.8 }
+    ] },
+  { "id": "deepseek", "kicker": "NVIDIA · 27 JANVIER 2025", "title": ["*-589 milliards*", "en une seule journée"], "native": true,
+    "ranges": [{ "from": ["12", "le 27 janvier 2025"], "to": ["12", "ont toujours besoin de NVIDIA"], "post": 0.8 }] }
 ]
