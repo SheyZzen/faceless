@@ -578,7 +578,7 @@ def immeuble(etages: int = 6, largeur: float = 16.0, profondeur: float = 11.0, h
         box(cb, cx - 0.5, cy - 0.35, H + 1, cx + 0.5, cy + 0.35, H + rh + 1.3)
     mesh_obj("cheminees", cb, stone, coll)
     I.top = H + rh + 1.3
-    for o in coll.objects:
+    for o in list(coll.objects):
         o.location.x += x
         o.location.y += y
         o.visible_shadow = True
@@ -640,7 +640,7 @@ def _xray_prep(I):
     w2 = orc.modifiers.new("fil", "WIREFRAME")
     w2.thickness, w2.use_replace = 0.05, True
     xc.objects.link(orc)
-    for o2 in xc.objects:
+    for o2 in list(xc.objects):
         o2.location.x += I.x
         o2.location.y += I.y
         o2.visible_shadow = False
@@ -932,7 +932,7 @@ def salle_de_bains(x, y, z, w=3.4, d=3.0, h=2.8):
     e = mesh_obj("aretes_sdb", bm, lumineux("aretes_sdb", (0.9, 0.95, 1.0), 4.0), c)
     wf = e.modifiers.new("fil", "WIREFRAME")
     wf.thickness, wf.use_replace = 0.03, True
-    for o in c.objects:
+    for o in list(c.objects):
         o.location.x += x
         o.location.y += y
         o.location.z += z
@@ -941,13 +941,12 @@ def salle_de_bains(x, y, z, w=3.4, d=3.0, h=2.8):
 
 def apparaitre(coll, t, invisible_avant=True):
     """rend une collection visible au rendu à partir de t"""
-    apparaitre_objets(coll.all_objects, t, invisible_avant)
+    apparaitre_objets(list(coll.all_objects), t, invisible_avant)   # liste figée : la collection change pendant la boucle
 
 
 def apparaitre_objets(objs, t, invisible_avant=True):
-    for o in objs:
+    for o in list(objs):
         key(o, "hide_render", [(0, invisible_avant), (t, False)], interp="CONSTANT")
-        key(o, "hide_viewport", [(0, invisible_avant), (t, False)], interp="CONSTANT")
 
 
 # ───────────────────────── caméra ─────────────────────────
