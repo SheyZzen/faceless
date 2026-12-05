@@ -9,7 +9,8 @@
      si besoin (intro.mjs --si-besoin) et placée en tête, sous-titres et chapitres décalés d'autant
   3. compression H.264 : qualité CRF choisie selon la durée, PRÉDITE sur 3 extraits de 20 s ;
      si la prédiction dépasse la limite, débit calculé pour tomber sous 380 Mio ; taille vérifiée à la fin
-  4. sous-titres.srt, chapitres.txt (minutages réels), piste audio WAV + M4A
+  4. sous-titres.srt, chapitres.txt (minutages réels), pistes séparées voix / bruitages / musique (WAV 24 bits,
+     alignées sur la vidéo finale ; avec une intro : décalées d'autant + piste « intro »)
   5. Shorts (shorts.mjs) + taille de chaque fichier
 Tout est écrit dans episodes/<slug>/out/.
 """
@@ -144,11 +145,17 @@ def main() -> None:
         t = 0 if i == 0 and not intro_d else int(s["start"] + intro_d)
         lines.append(f"{t // 60:02d}:{t % 60:02d} {s['label']}")
     (out / "chapitres.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    if intro_d:                                          # piste audio = intro + épisode
-        sh(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vn", "-c:a", "copy", str(out / f"{slug}_audio.m4a")])
-    else:
-        sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "mix.wav"), "-c:a", "aac", "-b:a", "320k", str(out / f"{slug}_audio.m4a")])
-    print("✓ sous-titres.srt, chapitres.txt, piste audio M4A\n" + "\n".join("   " + l for l in lines))
+    # pistes séparées (voix, bruitages, musique) en WAV 24 bits, alignées sur la vidéo finale
+    ms = round(intro_d * 1000)
+    for st in sorted(build.glob("piste_*.wav")):
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(st), *(["-af", f"adelay={ms}:all=1"] if ms else []),
+            "-c:a", "pcm_s24le", str(out / f"{slug}_{st.stem}.wav")])
+        print(f"✓ {slug}_{st.stem}.wav")
+    if intro_d:                                          # son de l'intro (musique + bruitages), puis silence
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "intro.mp4"), "-vn", "-af", f"apad=whole_dur={total:.3f}",
+            "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(out / f"{slug}_piste_intro.wav")])
+        print(f"✓ {slug}_piste_intro.wav")
+    print("✓ sous-titres.srt, chapitres.txt\n" + "\n".join("   " + l for l in lines))
 
     # 5. Shorts
     if "--sans-shorts" not in sys.argv:

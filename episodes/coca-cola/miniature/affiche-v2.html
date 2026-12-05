@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#d9d7d3}svg{position:absolute;left:0;top:0}</style>
+<script src="../../../motion/build/static.js"></script>
+</head><body>
+<!-- Affiche v2 : canette rouge géante inclinée qui déverse le soda sur la Terre, minuscule -->
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <radialGradient id="bg" cx="0.42" cy="0.55" r="0.9">
+    <stop offset="0" stop-color="#f4f2ed"/><stop offset="0.5" stop-color="#d9d6d0"/><stop offset="1" stop-color="#8e8b86"/>
+  </radialGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3d0005"/><stop offset="0.1" stop-color="#8a000c"/>
+    <stop offset="0.26" stop-color="#d90a1a"/><stop offset="0.33" stop-color="#ff5a5f"/>
+    <stop offset="0.36" stop-color="#ffd0d0"/><stop offset="0.39" stop-color="#ff4c52"/>
+    <stop offset="0.52" stop-color="#e00d1c"/><stop offset="0.78" stop-color="#a3000f"/>
+    <stop offset="0.9" stop-color="#5e0008"/><stop offset="0.965" stop-color="#9b1a22"/><stop offset="1" stop-color="#3a0004"/>
+  </linearGradient>
+  <linearGradient id="alu" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4b4e52"/><stop offset="0.2" stop-color="#9ea3a8"/><stop offset="0.34" stop-color="#ffffff"/>
+    <stop offset="0.45" stop-color="#b9bdc2"/><stop offset="0.7" stop-color="#7d8186"/><stop offset="0.88" stop-color="#d4d7da"/><stop offset="1" stop-color="#3c3f42"/>
+  </linearGradient>
+  <radialGradient id="lid" cx="0.4" cy="0.35" r="0.7">
+    <stop offset="0" stop-color="#f4f5f6"/><stop offset="0.6" stop-color="#a9adb2"/><stop offset="1" stop-color="#5b5f63"/>
+  </radialGradient>
+  <linearGradient id="cola" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1e0b04"/><stop offset="0.35" stop-color="#5a2a10"/><stop offset="0.5" stop-color="#a5622c"/>
+    <stop offset="0.62" stop-color="#4a200b"/><stop offset="1" stop-color="#160702"/>
+  </linearGradient>
+  <radialGradient id="globe" cx="0.38" cy="0.32" r="0.75">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#d7d6d3"/><stop offset="1" stop-color="#8d8b88"/>
+  </radialGradient>
+  <radialGradient id="shade" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+  </radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+  <clipPath id="gclip"><circle cx="400" cy="590" r="140"/></clipPath>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<ellipse cx="430" cy="716" rx="300" ry="34" fill="#1d1b19" opacity="0.35" filter="url(#blur18)"/>
+<!-- globe -->
+<circle cx="400" cy="590" r="140" fill="url(#globe)"/>
+<g id="land" clip-path="url(#gclip)"></g>
+<g clip-path="url(#gclip)"><path id="coat" fill="#2a1007"/><circle cx="400" cy="590" r="140" fill="url(#shade)"/></g>
+<g id="drips"></g>
+<!-- ombre de la canette -->
+<g transform="translate(905,290) rotate(238) scale(1.12)" opacity="0.3" filter="url(#blur18)">
+  <rect x="-150" y="-250" width="300" height="560" rx="40" fill="#1d1b19"/>
+</g>
+<!-- canette : repère local, ouverture vers y négatif -->
+<g transform="translate(935,240) rotate(238) scale(1.12)">
+  <path d="M-150,-250 L-150,290 Q0,330 150,290 L150,-250 Z" fill="url(#red)"/>
+  <path d="M-150,280 Q0,322 150,280 L140,300 Q0,340 -140,300 Z" fill="url(#alu)"/>
+  <path d="M-150,-250 L-128,-292 L128,-292 L150,-250 Z" fill="url(#alu)"/>
+  <ellipse cx="0" cy="-292" rx="128" ry="34" fill="url(#lid)"/>
+  <ellipse cx="0" cy="-292" rx="118" ry="29" fill="none" stroke="#e9ebee" stroke-width="5"/>
+  <ellipse cx="-30" cy="-288" rx="34" ry="12" fill="#1a0a04"/>
+  <g id="drops"></g>
+  <rect x="96" y="-250" width="10" height="530" fill="#ff9090" opacity="0.3" filter="url(#blur8)"/>
+</g>
+<path id="stream" fill="url(#cola)" opacity="0.97"/>
+<g id="bubbles"></g>
+<g id="splash"></g>
+<rect width="1280" height="720" fill="url(#vig)"/>
+</svg>
+<script>
+const NS="http://www.w3.org/2000/svg";
+let seed=11;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+// point du repère de la canette -> écran
+const th=238*Math.PI/180, C=[935,240], K=1.12;
+const W=(x,y)=>[C[0]+K*(x*Math.cos(th)-y*Math.sin(th)), C[1]+K*(x*Math.sin(th)+y*Math.cos(th))];
+// globe : projection orthographique des continents (GEO en Web Mercator normalisé)
+const G={x:400,y:590,r:140}, lon0=10*Math.PI/180, lat0=28*Math.PI/180;
+function proj(u,v){
+  const lon=u*2*Math.PI-Math.PI, lat=Math.atan(Math.sinh(Math.PI*(1-2*v)));
+  const dl=lon-lon0, cosc=Math.sin(lat0)*Math.sin(lat)+Math.cos(lat0)*Math.cos(lat)*Math.cos(dl);
+  let x=Math.cos(lat)*Math.sin(dl), y=Math.cos(lat0)*Math.sin(lat)-Math.sin(lat0)*Math.cos(lat)*Math.cos(dl);
+  if(cosc<0){const n=Math.hypot(x,y)||1;x/=n;y/=n;}
+  return [G.x+x*G.r, G.y-y*G.r, cosc>=0];
+}
+let land="";
+for(const c of GEO.lo)for(const r of c.r){
+  const p=r.p;let d="",vis=false;
+  for(let i=0;i<p.length;i+=2){const [x,y,v]=proj(p[i],p[i+1]);vis=vis||v;d+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);}
+  if(vis)land+=d+"Z";
+}
+el($("land"),"path",{d:land,fill:"#b3b0ab",stroke:"#97948f","stroke-width":0.6});
+// nappe de soda sur le haut du globe, bord ondulé
+let coat="M240,440 L570,440";
+for(let x=570;x>=230;x-=10){const y=548-Math.pow(Math.abs(x-420)/150,2)*14+Math.sin(x*0.09)*7+R()*6;coat+=` L${x},${y.toFixed(1)}`;}
+$("coat").setAttribute("d",coat+" Z");
+// coulures
+const drips=$("drips");
+for(const [x,len,w] of [[296,64,9],[334,104,11],[370,56,8],[414,126,12],[452,82,10],[490,60,8],[518,38,7]]){
+  const y0=548-Math.pow(Math.abs(x-420)/150,2)*14;
+  el(drips,"path",{d:`M${x-w/2},${y0-6} L${x-w/2},${y0+len} a${w/2},${w/2} 0 0 0 ${w},0 L${x+w/2},${y0-6}Z`,fill:"#2a1007"});
+  el(drips,"rect",{x:x-w/2+2,y:y0,width:2,height:len*0.8,fill:"#c98a50",opacity:0.5,rx:1});
+}
+el(drips,"path",{d:"M300,498 Q360,468 440,466",fill:"none",stroke:"#d69a5c","stroke-width":4,opacity:0.5,"stroke-linecap":"round"});
+// jet : de la lèvre de la canette au sommet du globe
+const lip=W(-58,-290), lip2=W(-2,-286);
+const e1=[372,456], e2=[452,456];
+$("stream").setAttribute("d",`M${lip[0]},${lip[1]} C${lip[0]-110},${lip[1]-70} ${e1[0]+20},${e1[1]-150} ${e1[0]},${e1[1]} L${e2[0]},${e2[1]} C${e2[0]-10},${e2[1]-80} ${lip2[0]-80},${lip2[1]-30} ${lip2[0]},${lip2[1]} Z`);
+const bub=$("bubbles");
+for(let i=0;i<40;i++){const t=R();const x=lip[0]+(410-lip[0])*t+R()*30-15, y=lip[1]-60*Math.sin(Math.PI*t)+(456-lip[1])*t*t+R()*20-10;
+  el(bub,"circle",{cx:x,cy:y,r:0.8+R()*2.4,fill:"#f2c99a",opacity:0.6});}
+const sp=$("splash");
+el(sp,"ellipse",{cx:414,cy:458,rx:60,ry:14,fill:"#2a1007"});
+for(let i=0;i<34;i++){const a=Math.PI*(1.05+R()*0.9),d=20+R()*90,s=2+R()*6;
+  const x=414+Math.cos(a)*d*1.3,y=455+Math.sin(a)*d*0.7;
+  el(sp,"ellipse",{cx:x,cy:y,rx:s,ry:s*0.85,fill:"#2a1007"});
+  el(sp,"circle",{cx:x-s*0.3,cy:y-s*0.3,r:s*0.3,fill:"#d69a5c",opacity:0.7});}
+// condensation
+const drops=$("drops");
+for(let i=0;i<150;i++){const x=-140+R()*280,y=-240+R()*510,r=1.2+Math.pow(R(),3)*6;
+  el(drops,"ellipse",{cx:x,cy:y,rx:r,ry:r*1.25,fill:"#5a0008",opacity:0.35});
+  el(drops,"ellipse",{cx:x-r*0.3,cy:y-r*0.4,rx:r*0.35,ry:r*0.35,fill:"#fff",opacity:0.8});}
+</script>
+</body></html>

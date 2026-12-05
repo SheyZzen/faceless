@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#d9d7d3}svg{position:absolute;left:0;top:0}</style>
+</head><body>
+<!-- Affiche v1 : canette rouge géante plantée au milieu d'une ville minuscule, sol fissuré, contre-plongée -->
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <radialGradient id="bg" cx="0.48" cy="0.42" r="0.85">
+    <stop offset="0" stop-color="#f3f1ec"/><stop offset="0.55" stop-color="#d8d5cf"/><stop offset="1" stop-color="#8f8c87"/>
+  </radialGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#cfccc6"/><stop offset="1" stop-color="#9a9792"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3d0005"/><stop offset="0.1" stop-color="#8a000c"/>
+    <stop offset="0.26" stop-color="#d90a1a"/><stop offset="0.33" stop-color="#ff5a5f"/>
+    <stop offset="0.36" stop-color="#ffd0d0"/><stop offset="0.39" stop-color="#ff4c52"/>
+    <stop offset="0.52" stop-color="#e00d1c"/><stop offset="0.78" stop-color="#a3000f"/>
+    <stop offset="0.9" stop-color="#5e0008"/><stop offset="0.965" stop-color="#9b1a22"/><stop offset="1" stop-color="#3a0004"/>
+  </linearGradient>
+  <linearGradient id="redV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.25" stop-color="#000" stop-opacity="0"/>
+    <stop offset="0.8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/>
+  </linearGradient>
+  <linearGradient id="alu" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4b4e52"/><stop offset="0.2" stop-color="#9ea3a8"/><stop offset="0.34" stop-color="#ffffff"/>
+    <stop offset="0.45" stop-color="#b9bdc2"/><stop offset="0.7" stop-color="#7d8186"/><stop offset="0.88" stop-color="#d4d7da"/><stop offset="1" stop-color="#3c3f42"/>
+  </linearGradient>
+  <radialGradient id="dust"><stop offset="0" stop-color="#f4f1ea" stop-opacity="0.9"/><stop offset="1" stop-color="#f4f1ea" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+  <radialGradient id="crater" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a3532" stop-opacity="0.7"/><stop offset="0.6" stop-color="#5d5853" stop-opacity="0.35"/><stop offset="1" stop-color="#5d5853" stop-opacity="0"/></radialGradient>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <clipPath id="canClip"><path id="canPath" d="M432,612 L442,112 Q600,84 758,112 L768,612 Q600,648 432,612 Z"/></clipPath>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<!-- sol -->
+<path d="M0,548 L1280,548 L1280,720 L0,720 Z" fill="url(#ground)"/>
+<rect y="540" width="1280" height="16" fill="#e9e6e0" filter="url(#blur8)" opacity="0.8"/>
+<g id="far"></g>
+<!-- ombre portée -->
+<ellipse cx="830" cy="636" rx="420" ry="44" fill="#1d1b19" opacity="0.42" filter="url(#blur18)"/>
+<ellipse cx="610" cy="626" rx="215" ry="26" fill="#120f0d" opacity="0.55" filter="url(#blur8)"/>
+<ellipse cx="600" cy="628" rx="300" ry="50" fill="url(#crater)"/>
+<g id="cracks"></g>
+<g id="near"></g>
+<!-- canette -->
+<g>
+  <!-- col aluminium -->
+  <path d="M442,114 L478,44 Q600,24 722,44 L758,114 Q600,86 442,114 Z" fill="url(#alu)"/>
+  <path d="M474,48 L478,30 Q600,10 722,30 L726,48 Q600,28 474,48 Z" fill="url(#alu)"/>
+  <path d="M478,30 Q600,10 722,30" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M442,114 Q600,86 758,114" fill="none" stroke="#2a2c2e" stroke-width="3" opacity="0.6"/>
+  <use href="#canPath" fill="url(#red)"/>
+  <use href="#canPath" fill="url(#redV)"/>
+  <g clip-path="url(#canClip)">
+    <!-- reflet de studio à droite -->
+    <rect x="712" y="100" width="14" height="560" fill="#ff8c8c" opacity="0.35" filter="url(#blur8)"/>
+    <g id="drops"></g>
+  </g>
+  <!-- base aluminium -->
+  <path d="M432,612 Q600,648 768,612 L758,632 Q600,666 442,632 Z" fill="url(#alu)"/>
+</g>
+<!-- poussière à la base -->
+<ellipse cx="430" cy="612" rx="110" ry="34" fill="url(#dust)"/>
+<ellipse cx="780" cy="616" rx="120" ry="32" fill="url(#dust)"/>
+<g id="debris"></g>
+<!-- vignette -->
+<rect width="1280" height="720" fill="url(#vig)"/>
+</svg>
+<script>
+const NS="http://www.w3.org/2000/svg";
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+// immeuble : façade + flanc + fenêtres
+function building(g,x,base,w,h,depth,tilt,shade){
+  const b=el(g,"g",{transform:`rotate(${tilt} ${x+w/2} ${base})`});
+  el(b,"rect",{x,y:base-h,width:w,height:h,fill:shade});
+  el(b,"path",{d:`M${x+w},${base-h} l${depth},${-depth*0.45} l0,${h} l${-depth},${depth*0.45}Z`,fill:"#8c8984"});
+  el(b,"path",{d:`M${x},${base-h} l${depth},${-depth*0.45} l${w},0 l${-depth},${depth*0.45}Z`,fill:"#f2f0ec"});
+  const cols=Math.max(1,Math.floor(w/5)),rows=Math.max(1,Math.floor(h/6));
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(R()>0.15)
+    el(b,"rect",{x:x+1.5+c*(w-2)/cols,y:base-h+3+r*(h-4)/rows,width:Math.max(1,(w-2)/cols-2),height:2.2,fill:"#6d6f73",opacity:0.75});
+}
+// ville lointaine sur l'horizon
+const far=$("far");
+for(let x=0;x<1280;x+=8+R()*10){
+  if(x>380&&x<820)continue;
+  const d=Math.abs(x-600);const h=10+R()*(d<400?55:30);
+  building(far,x,552,6+R()*10,h,3,0,["#c9c6c0","#bdbab4","#d4d1cb"][Math.floor(R()*3)]);
+}
+// ville proche : petits immeubles autour de la base, renversés près de la canette
+const near=$("near");
+const spots=[];
+for(let i=0;i<46;i++){
+  const side=R()<0.5?-1:1; const dx=170+Math.pow(R(),1.4)*520; const x=600+side*dx;
+  const y=575+R()*120; if(x<20||x>1240)continue; if(x>1060&&y>640)continue;
+  spots.push([x,y,dx,side]);
+}
+spots.sort((a,b)=>a[1]-b[1]);
+for(const [x,y,dx,side] of spots){
+  const s=0.55+(y-575)/120*0.7; const w=(10+R()*14)*s, h=(18+R()*46)*s;
+  const tilt=dx<300?side*(18+R()*55):(R()<0.15?side*R()*12:0);
+  building(near,x,y,w,h,4*s,tilt,["#e4e1dc","#d6d3cd","#ecebe7"][Math.floor(R()*3)]);
+}
+// fissures qui partent de la base
+const cracks=$("cracks");
+for(let i=0;i<16;i++){
+  const side=i%2?1:-1; let x=600+side*(150+R()*40), y=612+R()*22;
+  const a0=(side>0?0:Math.PI)+(R()-0.5)*1.1; let d=`M${x},${y}`;
+  const len=8+Math.floor(R()*14);
+  for(let k=0;k<len;k++){const a=a0+(R()-0.5)*0.9;x+=Math.cos(a)*22;y+=Math.abs(Math.sin(a))*9+1.5;d+=` L${x.toFixed(1)},${y.toFixed(1)}`;}
+  el(cracks,"path",{d,fill:"none",stroke:"#2b2724",'stroke-width':2.6-i*0.08,'stroke-linecap':"round",opacity:0.85});
+  el(cracks,"path",{d,fill:"none",stroke:"#f5f2ec",'stroke-width':1,transform:"translate(0,2)",opacity:0.5});
+}
+// gouttes de condensation
+const drops=$("drops");
+for(let i=0;i<170;i++){
+  const x=430+R()*340,y=140+R()*460,r=1.2+Math.pow(R(),3)*6;
+  el(drops,"ellipse",{cx:x,cy:y,rx:r,ry:r*1.25,fill:"#5a0008",opacity:0.35});
+  el(drops,"ellipse",{cx:x-r*0.3,cy:y-r*0.4,rx:r*0.35,ry:r*0.35,fill:"#fff",opacity:0.8});
+}
+// débris
+const deb=$("debris");
+for(let i=0;i<70;i++){
+  const side=R()<0.5?-1:1;const x=600+side*(200+R()*170),y=600+R()*55,s=1+R()*4;
+  el(deb,"rect",{x,y,width:s,height:s*0.7,fill:R()<0.5?"#6b6762":"#e8e5df",transform:`rotate(${R()*90} ${x} ${y})`});
+}
+</script>
+</body></html>
