@@ -14,6 +14,7 @@ import os from "node:os";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { clipsInfo } from "./clips.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 // processus de rendu en parallèle : la moitié des threads (Chromium + x264 par processus), au moins 4
 //   (session cloud 4 cœurs → 4 ; Ryzen 9 9950X3D, 32 threads → 16). Forçable : --workers N ou FACELESS_WORKERS=N
@@ -32,7 +33,7 @@ const build = path.join(mdir, "build");
 const outDir = path.join(ep, "out", "shorts");
 fs.mkdirSync(outDir, { recursive: true });
 const TL = JSON.parse(fs.readFileSync(path.join(build, "timeline.json"), "utf8"));
-fs.writeFileSync(path.join(build, "timeline.js"), `window.TIMELINE=${JSON.stringify(TL)};`);
+fs.writeFileSync(path.join(build, "timeline.js"), `window.TIMELINE=${JSON.stringify(TL)};window.CLIPS=${JSON.stringify(clipsInfo(path.join(root, "episodes", slug)))};`);
 const DEFS = JSON.parse(fs.readFileSync(path.join(mdir, "shorts.json"), "utf8"));
 const fps = TL.fps;
 
@@ -84,7 +85,7 @@ async function openPage(browser, html, def) {
   return { page, errors, ...res };
 }
 
-const grab = (page) => page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, 0);
+const grab = (page) => page.evaluate(async (f) => { await M.prep(() => SH.renderFrame(f)); SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, 0);
 
 async function renderShort(browser, def) {
   const html = pageHtml(def);
@@ -102,7 +103,7 @@ async function renderShort(browser, def) {
     for (const tok of stillsArg.split(",")) {
       const [id, tt] = tok.includes(":") ? tok.split(":") : [def.id, tok];
       if (id !== def.id) continue;
-      const url = await first.page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/png"); }, Math.round(+tt * fps));
+      const url = await first.page.evaluate(async (f) => { await M.prep(() => SH.renderFrame(f)); SH.renderFrame(f); return SH.v.toDataURL("image/png"); }, Math.round(+tt * fps));
       const out = path.join(dir, `short_${def.id}_${(+tt).toFixed(2)}.png`);
       fs.writeFileSync(out, Buffer.from(url.slice(url.indexOf(",") + 1), "base64"));
       console.log(out);
@@ -122,7 +123,7 @@ async function renderShort(browser, def) {
     const ffm = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
       "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", out], { stdio: ["pipe", "inherit", "inherit"] });
     for (let f = a; f < b; f++) {
-      const url = await page.evaluate((f) => { SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, f);
+      const url = await page.evaluate(async (f) => { await M.prep(() => SH.renderFrame(f)); SH.renderFrame(f); return SH.v.toDataURL("image/jpeg", 0.95); }, f);
       if (errors.length) throw new Error(errors.join("\n"));
       if (!ffm.stdin.write(Buffer.from(url.slice(url.indexOf(",") + 1), "base64"))) await new Promise((r) => ffm.stdin.once("drain", r));
     }

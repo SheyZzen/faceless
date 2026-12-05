@@ -226,6 +226,8 @@ function systemInfo() {
     { name: "Playwright + Chromium", ok: pw, hint: SETUP_HINT },
     { name: "Clé ElevenLabs (.env)", ok: key, hint: WIN ? "relancer Installer.cmd et saisir la clé" : "ajouter ELEVENLABS_API_KEY=… dans .env" },
     { name: "Claude Code", ok: which("claude"), hint: SETUP_HINT },
+    { name: "Blender (plans 3D réalistes, facultatif)", ok: spawnSync(PY, [path.join(root, "motion", "blender_rendu.py"), "--ou"], { encoding: "utf8", windowsHide: true }).status === 0,
+      hint: WIN ? "relancer Installer.cmd (ou winget install BlenderFoundation.Blender)" : "installer Blender (blender.org) ou définir BLENDER=…" },
   ];
   if (WIN) checks.push({ name: "Python en UTF-8 (accents)", ok: process.env.PYTHONUTF8 === "1", hint: SETUP_HINT + ", puis relancer le Studio" });
   if (WIN) checks.push({ name: "Dossier hors OneDrive", ok: !/onedrive/i.test(root), hint: "déplacer le dépôt dans C:\\Users\\<vous>\\faceless" });

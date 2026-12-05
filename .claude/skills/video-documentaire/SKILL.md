@@ -148,6 +148,20 @@ puis écrire une scène par fichier en imitant les fichiers Zara. Squelette :
   `motion/exemples/immeuble_xray.js`. Mise au point sans épisode : `node motion/apercu3d.mjs <fichier.js> [--stills 1,5]`
   (images fixes à regarder), puis vidéo d'aperçu. Pas de faux bâtiment réel reconnaissable ni de logo en 3D ;
   objets génériques et stylisés. Coût : ~0,5 à 1 s par image (calcul sur le processeur).
+- **3D réaliste** (Blender + Cycles, `motion/blender/m3b.py`) quand le plan doit ressembler à de vraies images
+  (pierre, verre, ciel, reflets) : script Python `episodes/<slug>/motion/3d/<nom>.py` (modèle complet :
+  `motion/blender/exemples/immeuble_realiste.py`). Briques : `B.setup(duree)`, `B.ciel(hdri)`, `B.soleil()`,
+  `B.immeuble(etages)` (haussmannien : fenêtres, balcons, toit mansardé) → `.rayons_x(t0, t1)`, `.niveau(k)`,
+  `B.rue(im)` → `.isoler(t0, t1)`, `B.salle_de_bains`, `B.tuyau(...).pousser/.debit`, `B.ondes(...).jouer`,
+  `B.personnage(...).bras/.teinter`, `B.apparaitre`, `B.camera([(t, pos, cible, focale)])`, `B.texture(asset)`
+  (matières Poly Haven CC0, téléchargées une fois dans `assets/polyhaven/`), `B.mat`, `B.lumineux`, tout `bpy`.
+  Temps en secondes depuis le début du plan. Contrôle : `python motion/blender_rendu.py <nom>.py --stills 1,5,9
+  --res 33 --echantillons 16` (regarder les images), puis rendu complet `python motion/blender_rendu.py <nom>.py`
+  → `motion/clips/<nom>/` (reprend où il s'est arrêté). Dans la scène JS : `draw: (ctx, t, s) => { M.clip(ctx,
+  "<nom>", s.lt); /* textes 2D */ }` (`{debut, vitesse, a, zoom}`). Le contrôle avant rendu vérifie que chaque
+  plan est rendu en entier. Rendu sur la carte graphique de l'utilisateur (RX 6800 XT : Cycles HIP), ~3 à 10 s
+  par image en 1080p : **seulement en local** (en session cloud, processeur seul : images fixes de contrôle
+  uniquement, puis rendu chez l'utilisateur). Pas de bâtiment réel reconnaissable, pas de logo.
 
 Direction artistique (à garder pour la cohérence de la chaîne) : noir `#101010`, blanc cassé `#F2F0EA`,
 anthracite `#292929`, **rouge `#A52A2A` avec parcimonie**, beige `#C8B99D` ; titres Inter Display 800-900 en

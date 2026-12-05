@@ -1,6 +1,7 @@
 // Aperçu d'un plan (3D ou 2D) sans épisode : utile pour mettre au point une animation avant de l'intégrer.
 //   node motion/apercu3d.mjs motion/exemples/immeuble_xray.js                 → motion/build/apercu/<nom>.mp4
 //   node motion/apercu3d.mjs motion/exemples/immeuble_xray.js --stills 1,5,9  → images fixes PNG
+//   plans Blender : M.clip(ctx, "<nom>", lt) lit motion/build/apercu/<nom>/ (python motion/blender_rendu.py <scène.py> --apercu)
 //   options : --dur 12 (sinon window.APERCU.duree), --fps 30, --workers N
 import fs from "node:fs";
 import path from "node:path";
@@ -8,6 +9,7 @@ import os from "node:os";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { clipsInfo } from "./clips.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +30,8 @@ const page_html = path.join(outDir, `${name}.html`);
 const statics = path.join(here, "build", "static.js");
 fs.writeFileSync(page_html, `<!doctype html><html><head><meta charset="utf-8"><style>${ff("IDisp", "InterDisplay")}\n${ff("IText", "Inter")}
 html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
-<script>window.TIMELINE={fps:${fps},scenes:[],duration:${durArg ? +durArg : 600}};</script>
+<script>window.TIMELINE={fps:${fps},scenes:[],duration:${durArg ? +durArg : 600}};
+window.CLIPS=${JSON.stringify(clipsInfo(null, path.join(here, "build", "apercu")))};</script>
 ${fs.existsSync(statics) ? `<script src="${furl(statics)}"></script>` : "<script>window.GEO={};window.ICONS={};</script>"}
 <script src="${furl(path.join(here, "engine.js"))}"></script>
 <script src="${furl(path.join(here, "vendor", "three.js"))}"></script>
@@ -54,7 +57,7 @@ const total = Math.round(dur * fps);
 if (opt("stills", null)) {
   for (const s of opt("stills").split(",")) {
     const t0 = Date.now();
-    await first.page.evaluate((f) => M.renderFrame(f), Math.round(+s * fps));
+    await first.page.evaluate(async (f) => { await M.prep(() => M.renderFrame(f)); M.renderFrame(f); }, Math.round(+s * fps));
     if (first.errors.length) throw new Error(first.errors.join("\n"));
     const out = path.join(outDir, `${name}_t${(+s).toFixed(2)}.png`);
     await first.page.locator("#c").screenshot({ path: out });
@@ -73,7 +76,7 @@ const segs = (await Promise.all(pages.map(async ({ page, errors }, w) => {
   const enc = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
     "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "1", seg], { stdio: ["pipe", "inherit", "inherit"] });
   for (let f = a; f < b; f++) {
-    const url = await page.evaluate((f) => { M.renderFrame(f); return M.canvas.toDataURL("image/jpeg", 0.95); }, f);
+    const url = await page.evaluate(async (f) => { await M.prep(() => M.renderFrame(f)); M.renderFrame(f); return M.canvas.toDataURL("image/jpeg", 0.95); }, f);
     if (errors.length) throw new Error(`image ${f} : ${errors.join("\n")}`);
     if (!enc.stdin.write(Buffer.from(url.slice(url.indexOf(",") + 1), "base64"))) await new Promise((r) => enc.stdin.once("drain", r));
     if (++done % 60 === 0) console.log(`  ${done}/${total} images (${(done / ((Date.now() - t0) / 1000)).toFixed(1)} img/s)`);

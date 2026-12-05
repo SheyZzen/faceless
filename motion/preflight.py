@@ -57,6 +57,9 @@ def inputs_hash(ep: Path) -> str:
     files = sorted(p.name for p in m.glob("*.js"))
     paths = [m / f for f in files] + [MOTION / "engine.js", MOTION / "map.js", MOTION / "kit.js", MOTION / "m3d.js",
                                       m / "build" / "timeline.json", m / "audio.json", ep / "config.json"]
+    clips = m / "clips"
+    if clips.is_dir():                                   # plans 3D réalistes (même liste que motion/clips.mjs)
+        paths += [d / "info.json" for d in sorted(clips.iterdir(), key=lambda d: d.name) if (d / "info.json").exists()]
     h = hashlib.sha256()
     for p in paths:
         h.update(p.name.encode() + b"\0")
@@ -155,6 +158,20 @@ def main() -> None:
         warn(f"pas de musique de {a:.1f} s à {b:.1f} s ({b - a:.1f} s) — voulu ?")
     if ev["music"] and not gaps:
         ok("musique continue (aucun trou > 2 s)")
+
+    # 5b. plans 3D réalistes (Blender) utilisés par M.clip : rendus et complets
+    used = sorted({n for f in mdir.glob("*.js") for n in re.findall(r"M\.clip\(\s*\w+\s*,\s*[\"'`]([^\"'`]+)", f.read_text(encoding="utf-8"))})
+    for n in used:
+        inf = mdir / "clips" / n / "info.json"
+        if not inf.exists():
+            fail(f"plan 3D « {n} » pas encore rendu : python motion/blender_rendu.py episodes/{slug}/motion/3d/{n}.py")
+        i = json.loads(inf.read_text(encoding="utf-8"))
+        if i.get("attendues") and i["images"] < i["attendues"]:
+            fail(f"plan 3D « {n} » incomplet ({i['images']}/{i['attendues']} images) : relancer blender_rendu.py (reprise)")
+        if i.get("res", 100) < 100:
+            warn(f"plan 3D « {n} » rendu à {i['res']} % (aperçu) : refaire en --res 100 pour la vidéo finale")
+    if used:
+        ok(f"plans 3D réalistes prêts : {', '.join(used)}")
 
     # 6. Shorts
     sj = mdir / "shorts.json"

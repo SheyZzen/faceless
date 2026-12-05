@@ -9,6 +9,7 @@ import os from "node:os";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { clipsInfo, clipInfoFiles } from "./clips.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 // processus de rendu en parallèle : la moitié des threads (Chromium + x264 par processus), au moins 4
 //   (session cloud 4 cœurs → 4 ; Ryzen 9 9950X3D, 32 threads → 16). Forçable : --workers N ou FACELESS_WORKERS=N
@@ -25,7 +26,7 @@ const flag = (k) => args.includes(`--${k}`);
 const ep = path.join(root, "episodes", slug);
 const build = path.join(ep, "motion", "build");
 const TL = JSON.parse(fs.readFileSync(path.join(build, "timeline.json"), "utf8"));
-fs.writeFileSync(path.join(build, "timeline.js"), `window.TIMELINE=${JSON.stringify(TL)};`);
+fs.writeFileSync(path.join(build, "timeline.js"), `window.TIMELINE=${JSON.stringify(TL)};window.CLIPS=${JSON.stringify(clipsInfo(ep))};`);
 
 const FONTS = [[300, "Light"], [400, "Regular"], [500, "Medium"], [600, "SemiBold"], [700, "Bold"], [800, "ExtraBold"], [900, "Black"]];
 const ff = (fam, file) => FONTS.map(([w, n]) =>
@@ -101,7 +102,7 @@ if (opt("stills")) {
   const dir = path.join(build, "stills"); fs.mkdirSync(dir, { recursive: true });
   for (const s of opt("stills").split(",")) {
     const f = Math.round(+s * fps);
-    await p0.evaluate((f) => M.renderFrame(f), f);
+    await p0.evaluate(async (f) => { await M.prep(() => M.renderFrame(f)); M.renderFrame(f); }, f);
     if (e0.length) throw new Error(e0.join("\n"));
     const out = path.join(dir, `t${(+s).toFixed(2).padStart(7, "0")}.png`);
     await p0.locator("#c").screenshot({ path: out });
@@ -116,7 +117,7 @@ if (!opt("from") && !opt("to") && !flag("force")) {
   const m = path.join(ep, "motion");
   const files = [...fs.readdirSync(m).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(m, f)),
     ...["engine.js", "map.js", "kit.js", "m3d.js"].map((f) => path.join(here, f)),
-    path.join(build, "timeline.json"), path.join(m, "audio.json"), path.join(ep, "config.json")];
+    path.join(build, "timeline.json"), path.join(m, "audio.json"), path.join(ep, "config.json"), ...clipInfoFiles(ep)];
   const h = createHash("sha256");
   for (const f of files) { h.update(path.basename(f) + "\0"); if (fs.existsSync(f)) h.update(fs.readFileSync(f)); }
   const st = path.join(build, "preflight", "valide.json");
@@ -145,7 +146,7 @@ async function work(w, page, errors) {
     "-c:v", "libx264", "-preset", "medium", "-crf", crf, "-pix_fmt", "yuv420p", "-r", String(fps), "-threads", "1", seg],
   { stdio: ["pipe", "inherit", "inherit"] });
   for (let f = a; f < b; f++) {
-    const url = await page.evaluate((f) => { M.renderFrame(f); return M.canvas.toDataURL("image/jpeg", 0.95); }, f);
+    const url = await page.evaluate(async (f) => { await M.prep(() => M.renderFrame(f)); M.renderFrame(f); return M.canvas.toDataURL("image/jpeg", 0.95); }, f);
     if (errors.length) throw new Error(`image ${f} : ${errors.join("\n")}`);
     const buf = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
