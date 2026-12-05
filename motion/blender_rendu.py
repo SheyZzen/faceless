@@ -92,18 +92,20 @@ def main():
     if not frames:
         sys.exit("aucune image rendue")
     meta = json.loads((out / "_scene.json").read_text(encoding="utf-8")) if (out / "_scene.json").exists() else {}
-    info = {"nom": scene.stem, "fps": meta.get("fps", 30), "images": len(frames), "premiere": int(frames[0].stem),
-            "chiffres": len(frames[0].stem), "duree": round(len(frames) / meta.get("fps", 30), 3),
-            "attendues": meta.get("images"), "res": a.res}
+    pas = a.pas or 1
+    fps = meta.get("fps", 30)
+    info = {"nom": scene.stem, "fps": fps / pas, "pas": pas, "images": len(frames), "premiere": int(frames[0].stem),
+            "chiffres": len(frames[0].stem), "duree": round(len(frames) * pas / fps, 3),
+            "attendues": -(-meta["images"] // pas) if meta.get("images") else None, "res": a.res}
     (out / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
-    manque = (meta.get("images") or len(frames)) - len(frames)
+    manque = (info["attendues"] or len(frames)) - len(frames)
     print(f"{len(frames)} images → {out}" + (f" (il en manque {manque} : relancer pour reprendre)" if manque > 0 else ""))
     if a.apercu or "episodes" not in scene.resolve().parts:
         mp4 = out.parent / f"{scene.stem}.mp4"
         lst = out / "_liste.txt"
-        dt = (a.pas or 1) / info["fps"]
+        dt = 1 / info["fps"]
         lst.write_text("".join(f"file '{p.name}'\nduration {dt:.5f}\n" for p in frames), encoding="utf-8")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(lst), "-r", str(info["fps"]), "-c:v", "libx264",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(lst), "-r", str(fps), "-c:v", "libx264",
                         "-crf", "18", "-pix_fmt", "yuv420p", str(mp4)], check=True)
         print("aperçu :", mp4)
 

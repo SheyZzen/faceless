@@ -13,7 +13,7 @@ export function clipsInfo(ep, dir = null) {
   const out = {};
   for (const f of clipInfoFiles(ep, dir)) {
     const i = JSON.parse(fs.readFileSync(f, "utf8"));
-    out[path.basename(path.dirname(f))] = { fps: i.fps, images: i.images, premiere: i.premiere, chiffres: i.chiffres,
+    out[path.basename(path.dirname(f))] = { fps: i.fps, images: i.images, premiere: i.premiere, pas: i.pas || 1, chiffres: i.chiffres,
       base: pathToFileURL(path.dirname(f)).href + "/" };
   }
   return out;

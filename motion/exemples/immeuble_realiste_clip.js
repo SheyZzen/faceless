@@ -1,7 +1,7 @@
 // Exemple d'intégration d'un plan 3D RÉALISTE pré-rendu par Blender (motion/blender/exemples/immeuble_realiste.py) :
 // le moteur lit les images du plan (M.clip) et ajoute par-dessus les textes et effets 2D habituels.
 // 1. python motion/blender_rendu.py motion/blender/exemples/immeuble_realiste.py --apercu --res 50
-// 2. node motion/apercu3d.mjs motion/exemples/immeuble_realiste.js
+// 2. node motion/apercu3d.mjs motion/exemples/immeuble_realiste_clip.js
 // Dans un épisode : le script Blender va dans episodes/<slug>/motion/3d/<nom>.py, ses images dans motion/clips/<nom>/.
 /* global M */
 window.APERCU = { duree: 13.5 };

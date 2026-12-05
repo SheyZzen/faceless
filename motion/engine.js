@@ -448,7 +448,7 @@ M.clipFrame = (nom, lt, o = {}) => {
   const k = Math.max(0, Math.min(c.images - 1, Math.floor(((o.debut || 0) + lt * (o.vitesse ?? 1)) * c.fps + 1e-6)));
   return k;
 };
-M.clipUrl = (nom, k) => { const c = M.CLIPS[nom]; return c.base + String(c.premiere + k).padStart(c.chiffres, "0") + ".jpg"; };
+M.clipUrl = (nom, k) => { const c = M.CLIPS[nom]; return c.base + String(c.premiere + k * (c.pas || 1)).padStart(c.chiffres, "0") + ".jpg"; };
 M.clip = (ctx, nom, lt, o = {}) => {
   const x = o.x ?? 0, y = o.y ?? 0, w = o.w ?? M.W, h = o.h ?? M.H, c = M.CLIPS[nom];
   const k = M.clipFrame(nom, lt, o);
