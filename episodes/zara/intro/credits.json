@@ -1,0 +1,74 @@
+{
+ "machine-a-coudre": {
+  "titre": "Study for \"The Story of a Seamstress\": Sewing Machine",
+  "auteur": "Umberto Boccioni",
+  "date": "1908",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/485558",
+  "image": "https://images.metmuseum.org/CRDImages/ma/original/LC-1990_38_8-Front-20240618-001.jpg"
+ },
+ "robe": {
+  "titre": "Uçetek Entari",
+  "auteur": "",
+  "date": "19th century",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/86567",
+  "image": "https://images.metmuseum.org/CRDImages/is/original/DP-35746-001.jpg"
+ },
+ "gravure-rouge": {
+  "titre": "Fashion plate",
+  "auteur": "Nicolaus Heideloff",
+  "date": "1800",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/137699",
+  "image": "https://images.metmuseum.org/CRDImages/ci/original/1971.212.20.jpg"
+ },
+ "gravure-duo": {
+  "titre": "Fashion plate",
+  "auteur": "Nicolaus Heideloff",
+  "date": "1796",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/137686",
+  "image": "https://images.metmuseum.org/CRDImages/ci/original/1971.212.8.jpg"
+ },
+ "piece-or": {
+  "titre": "Gold Coin of the Parisii",
+  "auteur": "",
+  "date": "last quarter 2nd century BCE",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/464811",
+  "image": "https://images.metmuseum.org/CRDImages/md/original/DP-16303-001.jpg"
+ },
+ "turner-tempete": {
+  "titre": "Fishing Boats with Hucksters Bargaining for Fish",
+  "auteur": "Joseph Mallord William Turner",
+  "date": "1837–38",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/4796",
+  "image": "https://www.artic.edu/iiif/2/8641479e-c93e-f1a8-9925-19be061706da/full/1686,/0/default.jpg"
+ },
+ "dupre-mer": {
+  "titre": "Barks Fleeing Before the Storm",
+  "auteur": "Jules Dupré",
+  "date": "1870–75",
+  "source": "Art Institute of Chicago",
+  "licence": "CC0",
+  "page": "https://www.artic.edu/artworks/889",
+  "image": "https://www.artic.edu/iiif/2/80df29cd-493f-23c0-3e51-4ddc38b3f34f/full/1686,/0/default.jpg"
+ },
+ "ciseaux": {
+  "titre": "Scissors",
+  "auteur": "",
+  "date": "dated 1277 AH/1860–61 CE",
+  "source": "Metropolitan Museum of Art",
+  "licence": "CC0 (Open Access)",
+  "page": "https://www.metmuseum.org/art/collection/search/856555",
+  "image": "https://images.metmuseum.org/CRDImages/is/original/LC-TR_278_2021overall.jpg"
+ }
+}

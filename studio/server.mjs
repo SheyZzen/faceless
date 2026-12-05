@@ -83,7 +83,7 @@ function episodeState(slug) {
   const shortsDef = json(path.join(mdir, "shorts.json"), []);
   const etat = json(path.join(pre, "etat.json"));
   const valide = json(path.join(pre, "valide.json"));
-  const planches = ls(pre, /^planche_.*\.png$/);
+  const planches = ls(pre, /^planche_.*\.(png|jpg)$/);
   const video = path.join(build, "video.mp4");
   const videoOk = exists(video) && valide && mtime(video) >= mtime(path.join(pre, "valide.json"));
   const finalName = `${slug}_1080p_youtube.mp4`;
@@ -135,6 +135,9 @@ function episodeState(slug) {
     parts: parts.map((p) => ({ id: p.id, label: p.label, words: p.words, rec: recIds.has(p.id), voice: voices.includes(p.id), scene: sceneIds.has(p.id) })),
     planches, outFiles, shorts, shortsDef: Array.isArray(shortsDef) ? shortsDef.map((s) => ({ id: s.id, native: !!s.native, title: (s.title || []).join(" ").replace(/\*/g, "") })) : [],
     hasVideo: exists(video), hasExtracts: ls(build, /^extrait_.*\.mp4$/), recordings: recs,
+    intro: { conf: exists(path.join(ep, "intro", "intro.json")), video: exists(path.join(build, "intro.mp4")) ? mtime(path.join(build, "intro.mp4")) : 0,
+      planche: exists(path.join(build, "intro", "planche.jpg")) ? mtime(path.join(build, "intro", "planche.jpg")) : 0,
+      images: ls(path.join(ep, "intro", "images"), /\.jpg$/).length },
     validated: !!valide, preflightOk: !!etat?.ok, factsBad, factsCheck,
   };
 }
@@ -149,6 +152,9 @@ const ACTIONS = {
   timeline:    { label: "Construire la timeline", cmd: (s) => [PY, ["motion/build_timeline.py", s]] },
   gen_audio:   { label: "Générer musiques et bruitages (ElevenLabs)", cmd: (s) => [PY, ["motion/gen_audio.py", s]] },
   cuecheck:    { label: "Vérifier les repères", cmd: (s) => ["node", ["motion/cuecheck.mjs", s]] },
+  intro:       { label: "Rendu de l'intro", cmd: (s) => ["node", ["motion/intro.mjs", s]] },
+  intro_planche: { label: "Planche de l'intro", cmd: (s) => ["node", ["motion/intro.mjs", s, "--planche"]] },
+  intro_images: { label: "Images de l'intro", cmd: (s) => [PY, ["tools/intro_images.py", "restaurer", s]] },
   check:       { label: "Contrôle rapide du dessin", cmd: (s) => ["node", ["motion/render.mjs", s, "--check"]] },
   preflight:   { label: "Contrôle complet avant rendu", cmd: (s) => [PY, ["motion/preflight.py", s]] },
   valider:     { label: "Valider le contrôle", cmd: (s) => [PY, ["motion/preflight.py", s, "--valider"]] },

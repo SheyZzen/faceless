@@ -5,7 +5,8 @@
 
 Étapes :
   1. vérifie build/video.mp4 : nombre d'images = durée × 25 (sinon : rendu incomplet → on s'arrête)
-  2. mix.py --mux (refuse si les durées image/son diffèrent)
+  2. mix.py --mux (refuse si les durées image/son diffèrent) ; si intro/intro.json existe : intro (re)rendue
+     si besoin (intro.mjs --si-besoin) et placée en tête, sous-titres et chapitres décalés d'autant
   3. compression H.264 : qualité CRF choisie selon la durée, PRÉDITE sur 3 extraits de 20 s ;
      si la prédiction dépasse la limite, débit calculé pour tomber sous 380 Mio ; taille vérifiée à la fin
   4. sous-titres.srt, chapitres.txt (minutages réels), piste audio WAV + M4A
@@ -16,6 +17,7 @@ Tout est écrit dans episodes/<slug>/out/.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +52,34 @@ def encode(src: Path, dst: Path, vargs: list[str], extra: list[str] | None = Non
         "-tune", "animation", *vargs, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dst)])
 
 
+def srt_shift(text: str, off: float) -> str:
+    def f(m: re.Match) -> str:
+        h, mi, se, ms = map(int, m.groups())
+        t = round((h * 3600 + mi * 60 + se) * 1000 + ms + off * 1000)
+        return f"{t // 3600000:02d}:{t // 60000 % 60:02d}:{t // 1000 % 60:02d},{t % 1000:03d}"
+    return re.sub(r"(\d\d):(\d\d):(\d\d),(\d\d\d)", f, text)
+
+
+def add_intro(slug: str, ep: Path, build: Path, final: Path, fps: int) -> tuple[Path, float]:
+    """Rend l'intro si nécessaire et la place devant la vidéo (même cadence, raccord image et son)."""
+    if not (ep / "intro" / "intro.json").exists():
+        return final, 0.0
+    r = subprocess.run(["node", "motion/intro.mjs", slug, "--si-besoin"], cwd=ROOT, text=True)
+    if r.returncode:
+        sys.exit("✗ rendu de l'intro impossible (voir ci-dessus)")
+    intro = build / "intro.mp4"
+    d = float(probe(intro, "format=duration"))
+    both = build / f"{slug}_avec_intro.mp4"
+    print(f"… intro ({d:.1f} s) placée en tête")
+    sh(["ffmpeg", "-y", "-v", "error", "-i", str(intro), "-i", str(final), "-filter_complex",
+        f"[0:v]fps={fps},setsar=1[v0];[1:v]fps={fps},setsar=1[v1];"
+        "[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
+        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", str(both)])
+    return both, d
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit("usage : python motion/deliver.py <slug> [--sans-shorts]")
@@ -73,7 +103,8 @@ def main() -> None:
 
     # 2. mixage + assemblage
     print(sh([sys.executable, "motion/mix.py", slug, "--mux"]).strip())
-    final = build / f"{slug}_final.mp4"
+    final, intro_d = add_intro(slug, ep, build, build / f"{slug}_final.mp4", fps)
+    total += intro_d
 
     # 3. compression avec taille garantie
     crf = 18 if total <= 600 else 20 if total <= 900 else 21
@@ -106,13 +137,17 @@ def main() -> None:
     print(f"✓ {dst.relative_to(ROOT)} : {mib(size)} (limite 400 Mio), {d:.1f} s")
 
     # 4. sous-titres, chapitres, audio
-    shutil.copy(build / "sous-titres.srt", out / "sous-titres.srt")
-    lines = []
+    srt = (build / "sous-titres.srt").read_text(encoding="utf-8")
+    (out / "sous-titres.srt").write_text(srt_shift(srt, intro_d) if intro_d else srt, encoding="utf-8")
+    lines = ["00:00 Introduction"] if intro_d else []
     for i, s in enumerate(tl["scenes"]):
-        t = 0 if i == 0 else int(s["start"])
+        t = 0 if i == 0 and not intro_d else int(s["start"] + intro_d)
         lines.append(f"{t // 60:02d}:{t % 60:02d} {s['label']}")
     (out / "chapitres.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "mix.wav"), "-c:a", "aac", "-b:a", "320k", str(out / f"{slug}_audio.m4a")])
+    if intro_d:                                          # piste audio = intro + épisode
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vn", "-c:a", "copy", str(out / f"{slug}_audio.m4a")])
+    else:
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(build / "mix.wav"), "-c:a", "aac", "-b:a", "320k", str(out / f"{slug}_audio.m4a")])
     print("✓ sous-titres.srt, chapitres.txt, piste audio M4A\n" + "\n".join("   " + l for l in lines))
 
     # 5. Shorts

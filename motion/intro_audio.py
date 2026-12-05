@@ -1,0 +1,134 @@
+"""Son de l'intro : musique propre à l'épisode + bruitages calés sur les coupes, mixés à -14 LUFS.
+
+    python motion/intro_audio.py <slug>          (appelé par motion/intro.mjs ; génère ce qui manque)
+    python motion/intro_audio.py --sons          génère seulement les bruitages communs (assets/sons/intro/)
+
+Entrées : episodes/<slug>/intro/intro.json (« musique » : prompt ElevenLabs) et
+          episodes/<slug>/motion/build/intro/evenements.json (exporté par intro.mjs : [{t, son, gain}], durée).
+Sortie  : episodes/<slug>/motion/build/intro/intro.wav (48 kHz stéréo).
+Bruitages communs versionnés dans assets/sons/intro/ (générés une fois).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from common import elevenlabs_key  # noqa: E402
+
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
+API = "https://api.elevenlabs.io/v1"
+SR = 48000
+SONS = ROOT / "assets" / "sons" / "intro"
+# nom → (durée s, prompt) : un bruitage par type de transition
+SFX = {
+    "whoosh":  (1.0, "fast cinematic whoosh swoosh transition, airy, short, trailer style"),
+    "impact":  (1.6, "deep cinematic boom impact hit with short dark tail, movie trailer"),
+    "encre":   (1.2, "wet ink splash spreading, liquid swish with soft whoosh, cinematic transition"),
+    "glitch":  (0.8, "short digital glitch stutter, electric static burst, distorted"),
+    "flash":   (0.8, "bright camera flash pop with short whoosh hit"),
+    "riser":   (3.0, "cinematic tension riser building up fast, ends abruptly"),
+    "titre":   (3.5, "massive dark cinematic trailer hit with low sub drop and long reverb tail"),
+    "tic":     (0.5, "single dry old clock tick"),
+}
+MUSIC_BASE = ("Instrumental only, no vocals. Dark cinematic trailer intro for a business history documentary, "
+              "tense and mysterious, pulsing low strings and deep percussion, builds quickly, ")
+
+
+def headers() -> dict:
+    return {"xi-api-key": elevenlabs_key()}
+
+
+def gen_sfx(name: str) -> None:
+    f = SONS / f"{name}.mp3"
+    if f.exists():
+        return
+    dur, prompt = SFX[name]
+    r = requests.post(f"{API}/sound-generation", headers=headers(), timeout=300,
+                      json={"text": prompt, "duration_seconds": dur, "prompt_influence": 0.6})
+    if r.status_code != 200:
+        sys.exit(f"✗ bruitage {name} : {r.status_code} {r.text[:200]}")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(r.content)
+    print(f"✓ bruitage {name}")
+
+
+def gen_music(prompt: str, length: float, out: Path) -> None:
+    if out.exists():
+        return
+    r = requests.post(f"{API}/music", headers=headers(), timeout=900,
+                      json={"prompt": MUSIC_BASE + prompt, "music_length_ms": int(length * 1000)})
+    if r.status_code != 200:
+        sys.exit(f"✗ musique de l'intro : {r.status_code} {r.text[:200]}")
+    out.write_bytes(r.content)
+    print(f"✓ musique de l'intro ({length:.0f} s)")
+
+
+def load(path: Path) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def main() -> None:
+    if sys.argv[1:] == ["--sons"]:
+        for n in SFX:
+            gen_sfx(n)
+        return
+    slug = sys.argv[1]
+    ep = ROOT / "episodes" / slug
+    conf = json.loads((ep / "intro" / "intro.json").read_text(encoding="utf-8"))
+    b = ep / "motion" / "build" / "intro"
+    ev = json.loads((b / "evenements.json").read_text(encoding="utf-8"))
+    dur = ev["duree"]
+    for n in {e["son"] for e in ev["sons"]}:
+        if n not in SFX:
+            sys.exit(f"✗ bruitage inconnu « {n} » (possibles : {', '.join(SFX)})")
+        gen_sfx(n)
+
+    mix = np.zeros((int(dur * SR), 2), dtype=np.float32)
+    prompt = conf.get("musique", "")
+    if prompt:
+        h = hashlib.sha1(f"{prompt}|{dur:.2f}".encode()).hexdigest()[:10]
+        mfile = b / f"musique_{h}.mp3"
+        gen_music(prompt, dur + 1.5, mfile)
+        m = load(mfile)[: len(mix)]
+        m *= 10 ** (conf.get("musique_db", -4) / 20)
+        mix[: len(m)] += m
+    for e in ev["sons"]:
+        s = load(SONS / f"{e['son']}.mp3") * 10 ** (e.get("db", 0) / 20)
+        i = int(e["t"] * SR)
+        if i >= len(mix):
+            continue
+        n = min(len(s), len(mix) - i)
+        mix[i:i + n] += s[:n]
+    # fondu de sortie (0,4 s) : l'épisode enchaîne juste après
+    f = int(0.4 * SR)
+    mix[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
+    raw = b / "intro_brut.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(raw)],
+                   input=mix.tobytes(), check=True)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    meas = json.loads(r.stderr[r.stderr.rindex("{"):])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}"
+                    f":measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:linear=true",
+                    "-ar", str(SR), "-ac", "2", str(b / "intro.wav")], check=True)
+    raw.unlink()
+    print(f"✓ son de l'intro : {len(ev['sons'])} bruitages{', musique' if prompt else ''}, -14 LUFS")
+
+
+if __name__ == "__main__":
+    main()

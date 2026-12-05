@@ -16,6 +16,7 @@ Ce qui est vérifié :
   6. shorts.json : 2 à 3 Shorts, au moins 1 vertical natif, repères trouvés, durée 15-60 s
   7. textes affichés à l'écran extraits dans build/preflight/textes.txt (relecture orthographe)
   8. planches d'images (1 image / 2,5 s + milieu de chaque transition) dans build/preflight/
+  8b. intro (si intro/intro.json) : images présentes et créditées, planche_intro.jpg, textes ajoutés à textes.txt
   9. estimation de la durée du rendu et de la taille du fichier final
 """
 
@@ -227,6 +228,24 @@ def main() -> None:
     n1 = sheet(ts, "video")
     n2 = sheet(cuts, "transitions")
     ok(f"{n1} planches de la vidéo (1 image / {step} s) + {n2} planches des transitions → {pre.relative_to(ROOT)}/")
+
+    # 8b. intro de l'épisode
+    ij = ep / "intro" / "intro.json"
+    if ij.exists():
+        conf = json.loads(ij.read_text(encoding="utf-8"))
+        plans = conf.get("plans", []) + ([conf["titre"]] if conf.get("titre") else [])
+        cred_f = ep / "intro" / "credits.json"
+        cred = json.loads(cred_f.read_text(encoding="utf-8")) if cred_f.exists() else {}
+        sans = sorted({p["image"] for p in plans if p.get("image") and p["image"] not in cred})
+        if sans:
+            fail(f"intro : images sans crédit (à prendre avec tools/intro_images.py garder) : {', '.join(sans)}")
+        r = run(["node", "motion/intro.mjs", slug, "--planche"], timeout=600)
+        if r.returncode:
+            fail("intro : " + (r.stdout + r.stderr)[-2000:])
+        (pre / "planche_intro.jpg").write_bytes((build / "intro" / "planche.jpg").read_bytes())
+        with (pre / "textes.txt").open("a", encoding="utf-8") as f:
+            f.writelines(f"intro : {p.get('surtitre', '') + ' / ' if p.get('surtitre') else ''}{p['texte']}\n" for p in plans if p.get("texte"))
+        ok(f"intro : {r.stdout.strip().splitlines()[0]} → planche_intro.jpg ; textes ajoutés à textes.txt")
 
     # 9. estimations
     frames = round(total * tl["fps"])

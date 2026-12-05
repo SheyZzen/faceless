@@ -174,6 +174,7 @@ depuis la validation. Les Shorts (étape 12) et `shorts.json` doivent être prê
 ### Étape 10 — Mixage et livrables (automatique)
 ```bash
 python motion/deliver.py <slug>   # nb d'images, mix, compression ≤ 400 Mio garantie, srt, chapitres, audio, Shorts
+# (si episodes/<slug>/intro/intro.json existe : intro de ~15 s rendue si besoin et placée en tête — voir /intro)
 ```
 Détail de ce que fait `deliver.py` (à ne lancer à la main qu'en cas de besoin) :
 ```bash
