@@ -123,7 +123,7 @@ def per_frame(t0: float, t1: float, fn):
 
 
 # ───────────────────────── scène et rendu ─────────────────────────
-def setup(duree: float, fps: int = 30, moteur: str = "CYCLES", echantillons: int = 96):
+def setup(duree: float, fps: int = 30, moteur: str = "CYCLES", echantillons: int = 64):
     global SC, FPS
     FPS = fps
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -146,6 +146,7 @@ def setup(duree: float, fps: int = 30, moteur: str = "CYCLES", echantillons: int
         c.adaptive_threshold = 0.02
         _gpu()
     r.use_motion_blur = True
+    r.use_persistent_data = True                       # garde la scène en mémoire d'une image à l'autre (plus rapide)
     r.motion_blur_shutter = 0.35
     _compositor()
     return SC

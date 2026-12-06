@@ -5,7 +5,7 @@ Aperçu : python motion/blender_rendu.py motion/blender/exemples/immeuble_realis
 import m3b as B
 
 DUREE = 13.5
-B.setup(duree=DUREE, fps=30, echantillons=96)
+B.setup(duree=DUREE, fps=30, echantillons=64)
 B.ciel("kloofendal_48d_partly_cloudy_puresky", force=1.0, rotation=40)
 B.soleil(azimut=150, hauteur=38, force=3.2)
 
