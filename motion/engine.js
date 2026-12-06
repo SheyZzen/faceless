@@ -462,9 +462,9 @@ M.clip = (ctx, nom, lt, o = {}) => {
     ctx.fillStyle = "#0b0d12"; ctx.fillRect(x, y, w, h);
     ctx.strokeStyle = "#3a4256"; ctx.lineWidth = 3; ctx.setLineDash([18, 12]); ctx.strokeRect(x + 30, y + 30, w - 60, h - 60);
     ctx.setLineDash([]); ctx.fillStyle = "#8d97ad"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "700 46px IDisp, sans-serif"; ctx.fillText(`PLAN 3D « ${nom} »`, x + w / 2, y + h / 2 - 30);
+    ctx.font = "700 46px IDisp, sans-serif"; ctx.fillText(`PLAN « ${nom} »`, x + w / 2, y + h / 2 - 30);
     ctx.font = "400 26px IText, sans-serif";
-    ctx.fillText(c ? `image ${k + 1} / ${c.images}` : "pas encore rendu : python motion/blender_rendu.py …/motion/3d/" + nom + ".py", x + w / 2, y + h / 2 + 30);
+    ctx.fillText(c ? `image ${k + 1} / ${c.images}` : "absent : motion/blender_rendu.py (3D) ou tools/import_clip.py (vidéo IA)", x + w / 2, y + h / 2 + 30);
   }
   ctx.restore();
 };

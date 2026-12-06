@@ -1,0 +1,425 @@
+{
+ "musique": "plan par sections (voir musique_plan)",
+ "musique_duree": 15,
+ "musique_db": -2,
+ "grain": 0.2,
+ "vignette": 0.72,
+ "punch": 0.14,
+ "bandes": false,
+ "musique_plan": {
+  "positive_global_styles": [
+   "instrumental",
+   "hybrid epic trailer",
+   "140 bpm",
+   "relentless pounding industrial percussion",
+   "huge taiko",
+   "metallic anvil hits",
+   "distorted pulsing synth bass",
+   "aggressive staccato strings",
+   "electric zaps",
+   "maximum intensity",
+   "dark",
+   "cinematic"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "singing",
+   "soft",
+   "calm intro",
+   "fade in",
+   "ambient",
+   "silence",
+   "lo-fi"
+  ],
+  "sections": [
+   {
+    "section_name": "Cold open hit",
+    "positive_local_styles": [
+     "massive braam impact on the very first beat",
+     "drums start instantly at full power",
+     "no intro"
+    ],
+    "negative_local_styles": [
+     "fade in",
+     "quiet"
+    ],
+    "duration_ms": 3000,
+    "lines": []
+   },
+   {
+    "section_name": "Assault",
+    "positive_local_styles": [
+     "driving 140 bpm industrial drums on every beat",
+     "frantic staccato strings",
+     "electric glitch stutters",
+     "laser-like synth zaps",
+     "constant tension"
+    ],
+    "negative_local_styles": [
+     "breakdown",
+     "quiet"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   },
+   {
+    "section_name": "Escalation",
+    "positive_local_styles": [
+     "second massive impact at the start",
+     "even faster drum rolls",
+     "rising brass stabs",
+     "machine-like accelerating pulse"
+    ],
+    "negative_local_styles": [
+     "quiet",
+     "breakdown"
+    ],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Final hit",
+    "positive_local_styles": [
+     "one enormous final boom impact at the start",
+     "long ringing dark electronic drone tail with low pulse",
+     "sustained until the end"
+    ],
+    "negative_local_styles": [
+     "silence",
+     "abrupt stop"
+    ],
+    "duration_ms": 4500,
+    "lines": []
+   }
+  ]
+ },
+ "plans": [
+  {
+   "rafale": [
+    "telescope-6",
+    "cristal-1",
+    "miroir-4",
+    "eclipse-1",
+    "usine-5",
+    "microscope-1"
+   ],
+   "cadres": {
+    "cristal-1": [
+     0.5,
+     0.6,
+     1.4,
+     1.6
+    ],
+    "miroir-4": [
+     0.5,
+     0.5,
+     1.6,
+     1.9
+    ],
+    "eclipse-1": [
+     0.5,
+     0.48,
+     1.4,
+     1.6
+    ],
+    "microscope-1": [
+     0.5,
+     0.4,
+     1.3,
+     1.6
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "flash",
+   "son": "impact",
+   "db": -2,
+   "zoom_max": 0.8,
+   "graine": 3
+  },
+  {
+   "texte": "1984.",
+   "duree": 0.86,
+   "transition": "glitch",
+   "texte_style": "grand",
+   "taille": 240,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "moulin-2",
+    "piece",
+    "miroir-1",
+    "telescope-2",
+    "cristal-5",
+    "orage-4",
+    "sphere-5",
+    "microscope-2",
+    "moulin-4",
+    "eclipse-6",
+    "usine-1",
+    "miroir-9"
+   ],
+   "cadres": {
+    "piece": [
+     0.5,
+     0.5,
+     2.6,
+     3.0
+    ],
+    "miroir-1": [
+     0.5,
+     0.45,
+     1.3,
+     1.5
+    ],
+    "cristal-5": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ],
+    "microscope-2": [
+     0.33,
+     0.45,
+     1.5,
+     1.8
+    ],
+    "miroir-9": [
+     0.5,
+     0.5,
+     1.4,
+     1.7
+    ],
+    "moulin-2": [
+     0.33,
+     0.58,
+     1.2,
+     1.4
+    ]
+   },
+   "duree_plan": 0.215,
+   "flash": 2,
+   "glitch": 5,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 5
+  },
+  {
+   "texte": "13,5 nm.",
+   "duree": 0.86,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 220,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -6
+  },
+  {
+   "rafale": [
+    "eclipse-5",
+    "cristal-9"
+   ],
+   "cadres": {
+    "eclipse-5": [
+     0.5,
+     0.5,
+     1.1,
+     1.3
+    ],
+    "cristal-9": [
+     0.5,
+     0.5,
+     1.8,
+     2.1
+    ]
+   },
+   "duree_plan": 0.215,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.8,
+   "graine": 7
+  },
+  {
+   "texte": "180 tonnes.",
+   "duree": 0.43,
+   "transition": "flash",
+   "texte_style": "grand",
+   "taille": 200,
+   "temps_fort": true,
+   "son": "impact",
+   "db": -4
+  },
+  {
+   "rafale": [
+    "moulin-6",
+    "telescope-5",
+    "miroir-6",
+    "usine-2",
+    "sphere-10",
+    "orage-1",
+    "microscope-7",
+    "moulin-1",
+    "miroir-10",
+    "eclipse-7",
+    "eclipse-11",
+    "feux",
+    "piece",
+    "cristal-1"
+   ],
+   "cadres": {
+    "miroir-6": [
+     0.5,
+     0.4,
+     1.6,
+     1.9
+    ],
+    "sphere-10": [
+     0.5,
+     0.55,
+     2.0,
+     2.4
+    ],
+    "moulin-1": [
+     0.5,
+     0.55,
+     2.0,
+     2.4
+    ],
+    "miroir-10": [
+     0.5,
+     0.5,
+     1.6,
+     1.9
+    ],
+    "eclipse-7": [
+     0.5,
+     0.45,
+     1.3,
+     1.5
+    ],
+    "piece": [
+     0.5,
+     0.5,
+     2.6,
+     3.0
+    ],
+    "cristal-1": [
+     0.5,
+     0.6,
+     1.4,
+     1.6
+    ]
+   },
+   "duree_plan": 0.215,
+   "acceleration": true,
+   "duree_fin": 0.15,
+   "flash": 3,
+   "glitch": 5,
+   "transition": "glitch",
+   "son": null,
+   "zoom_max": 0.9,
+   "temps_fort": true,
+   "graine": 11
+  },
+  {
+   "image": "orage-5",
+   "duree": 0.43,
+   "transition": "flash",
+   "couleur": "nb",
+   "cadre": [
+    0.5,
+    0.5,
+    1.2,
+    1.5
+   ],
+   "mouvement": "secousse",
+   "temps_fort": true,
+   "son": "impact",
+   "db": -2
+  },
+  {
+   "rafale": [
+    "telescope-6",
+    "eclipse-1",
+    "miroir-4",
+    "usine-5",
+    "cristal-5",
+    "piece",
+    "moulin-2",
+    "eclipse-6",
+    "microscope-1",
+    "telescope-2",
+    "orage-4",
+    "sphere-5",
+    "miroir-1"
+   ],
+   "cadres": {
+    "eclipse-1": [
+     0.5,
+     0.48,
+     1.4,
+     1.6
+    ],
+    "miroir-4": [
+     0.5,
+     0.5,
+     1.6,
+     1.9
+    ],
+    "cristal-5": [
+     0.5,
+     0.5,
+     1.3,
+     1.5
+    ],
+    "piece": [
+     0.5,
+     0.5,
+     2.6,
+     3.0
+    ],
+    "microscope-1": [
+     0.5,
+     0.4,
+     1.3,
+     1.6
+    ],
+    "miroir-1": [
+     0.5,
+     0.45,
+     1.3,
+     1.5
+    ],
+    "moulin-2": [
+     0.33,
+     0.58,
+     1.2,
+     1.4
+    ]
+   },
+   "duree_plan": 0.11,
+   "flash": 2,
+   "glitch": 3,
+   "transition": "flash",
+   "son": null,
+   "zoom_max": 1.0,
+   "graine": 13
+  }
+ ],
+ "titre": {
+  "image": "eclipse-8",
+  "texte": "ASML : Cette entreprise inconnue contrôle le monde de la technologie",
+  "surtitre": "Histoires de marques",
+  "duree": 3.9,
+  "transition": "encre",
+  "couleur": "sombre",
+  "taille": 76,
+  "temps_fort": true
+ },
+ "musique_decalage": 0.24
+}

@@ -32,7 +32,9 @@ const build = path.join(ep, "motion", "build");
 const bi = path.join(build, "intro");
 fs.mkdirSync(bi, { recursive: true });
 const out = path.join(build, "intro.mp4");
-const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ep, "config.json"), "utf8")).fps || 25; } catch { return 25; } })();   // même cadence que l'épisode (raccord sans saut)
+// même cadence que le rendu de l'épisode (timeline.json, 25 i/s) : sans conversion à la livraison, les coupes
+// calées sur la musique restent à l'image près (le « fps » de config.json n'est pas celui du rendu)
+const FPS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ep, "motion", "build", "timeline.json"), "utf8")).fps || 25; } catch { return 25; } })();
 
 // images utilisées → chemins ; erreur claire si l'une manque
 const names = [...new Set([...(conf.plans || []), conf.titre || {}].flatMap((p) => p.rafale || [p.image]).filter(Boolean))];
@@ -45,8 +47,12 @@ if (missing.length) {
 
 // empreinte : configuration + images + moteur + bruitages → rendu inutile si rien n'a changé
 const h = createHash("sha256");
-for (const f of [confPath, path.join(here, "intro.js"), path.join(here, "intro_audio.py"),
+const tempsPath = path.join(dir, "temps.json");   // temps forts de la musique (intro_audio.py --temps) → coupes calées
+const temps = conf.musique_duree && fs.existsSync(tempsPath) ? JSON.parse(fs.readFileSync(tempsPath, "utf8")) : null;
+if (conf.musique_duree && !temps) console.log(`⚠ coupes non calées : lancez d'abord python motion/intro_audio.py ${slug} --temps`);
+for (const f of [confPath, ...(temps ? [tempsPath] : []), path.join(here, "intro.js"), path.join(here, "intro_audio.py"),
   ...names.map((n) => path.join(dir, "images", `${n}.jpg`))]) { h.update(path.basename(f) + "\0"); h.update(fs.readFileSync(f)); }
+h.update(`fps=${FPS}`);
 const hash = h.digest("hex");
 const stamp = path.join(bi, "rendu.json");
 if (flag("si-besoin") && fs.existsSync(out) && fs.existsSync(stamp) && JSON.parse(fs.readFileSync(stamp, "utf8")).hash === hash) {
@@ -56,7 +62,7 @@ if (flag("si-besoin") && fs.existsSync(out) && fs.existsSync(stamp) && JSON.pars
 const FONTS = [[300, "Light"], [400, "Regular"], [500, "Medium"], [600, "SemiBold"], [700, "Bold"], [800, "ExtraBold"], [900, "Black"]];
 const ff = (fam, file) => FONTS.map(([w, n]) =>
   `@font-face{font-family:${fam};font-weight:${w};src:url("${furl(path.join(FONT_DIR, `${file}-${n}.otf`))}")}`).join("\n");
-const C = { ...conf, images: Object.fromEntries(names.map((n) => [n, furl(path.join(dir, "images", `${n}.jpg`))])) };
+const C = { ...conf, temps, fps: FPS, images: Object.fromEntries(names.map((n) => [n, furl(path.join(dir, "images", `${n}.jpg`))])) };
 const pageHtml = path.join(bi, "index.html");
 fs.writeFileSync(pageHtml, `<!doctype html><html><head><meta charset="utf-8"><style>
 ${ff("IDisp", "InterDisplay")}
@@ -85,7 +91,8 @@ async function openPage(browser) {
 
 const browser = await chromium.launch({ args: ["--disable-web-security", "--allow-file-access-from-files"] });
 const { page: p0, errors: e0 } = await openPage(browser);
-const meta = await p0.evaluate(() => ({ duree: INTRO.duree, sons: INTRO.sons, plans: INTRO.plans }));
+const meta = await p0.evaluate(() => ({ duree: INTRO.duree, sons: INTRO.sons, plans: INTRO.plans, calage: INTRO.calage }));
+if (meta.calage) console.log(`calage musique : ${meta.calage.cales}/${meta.calage.coupes} coupes sur un temps fort (${meta.calage.attaques} sur une attaque), écart moyen ${meta.calage.ecart} s`);
 const total = Math.round(meta.duree * FPS);
 console.log(`intro : ${meta.plans.length} plans, ${meta.duree.toFixed(1)} s, ${meta.sons.length} bruitages`);
 if (meta.duree < 8 || meta.duree > 25) console.log(`⚠ durée inhabituelle (${meta.duree.toFixed(1)} s ; visé : ~15 s)`);

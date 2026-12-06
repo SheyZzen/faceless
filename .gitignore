@@ -11,4 +11,6 @@ episodes/*/intro/candidats/
 
 # plans 3D réalistes (images rendues par Blender) et ressources Poly Haven téléchargées
 episodes/*/motion/clips/
+episodes/*/motion/clips_sources/
 assets/polyhaven/
+episodes/*/intro/musique/

@@ -1,4 +1,23 @@
 {
   "music": {},
-  "sfx": {}
+  "sfx": {
+    "door_open": [2.5, "Heavy metal security door unlatching with a deep clunk, then swinging open slowly with a soft airy whoosh of light, cinematic, clean, no music"],
+    "door_close": [1.5, "Heavy metal door closing with a deep muffled thud and latch click, reverberant concrete corridor, no music"],
+    "corridor_walk": [3.0, "Steady confident footsteps walking down a long empty concrete corridor, subtle echo, faint electric hum of ceiling lights, cinematic, no music"],
+    "corridor_tone": [4.0, "Low mysterious cinematic drone swelling softly, airy sub bass, sense of moving forward in a dark tunnel, no melody, no music"],
+    "rewind": [5.0, "VHS tape rewinding fast: high-pitched whirring of a cassette mechanism with reversed warped sounds and a tape stop at the end, retro, no music"],
+    "tape_stop": [1.2, "Tape stop effect, pitch dropping sharply to silence, retro analog, no music"],
+    "laser_shot": [0.8, "Short powerful sci-fi laser pulse zap, clean and punchy, no music"],
+    "plasma_burst": [1.2, "Bright plasma burst: a crisp electrical pop followed by a sizzling flash, sci-fi, no music"],
+    "drip": [2.5, "Water dripping from a leaking roof into a metal bucket, slow distinct drops with small reverb, quiet rain outside, no music"],
+    "machine_hum": [4.0, "Deep hum of a huge precision industrial machine in a cleanroom, ventilation airflow, subtle electrical buzz, no music"],
+    "cleanroom_air": [4.0, "Constant soft airflow of a semiconductor cleanroom, filtered air hiss, distant machine hum, no music"],
+    "server_hum": [4.0, "Data center server room ambience, many cooling fans whirring, electrical hum, no music"],
+    "cargo_plane": [4.0, "Large cargo jet engines idling and spooling up on an airport apron at night, distant, no music"],
+    "camera_shutter": [0.8, "Vintage film camera shutter click with film advance lever, crisp, no music"],
+    "chime_chain": [1.0, "Short clean metallic chain link clink, satisfying, no music"],
+    "coins": [1.5, "Stack of coins and banknotes counting quickly, money sound, clean, no music"],
+    "alarm_low": [2.0, "Low ominous two-tone warning alarm far away, tense, no music"],
+    "lock_click": [0.8, "Heavy lock mechanism clicking shut, metallic, no music"]
+  }
 }

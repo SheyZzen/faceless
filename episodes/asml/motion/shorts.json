@@ -1,8 +1,8 @@
 [
-  { "id": "a", "kicker": "MARQUE · ANNÉE", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": false,
-    "ranges": [{ "from": ["01", "premiers mots"], "to": ["01", "derniers mots"], "post": 0.7 }] },
-  { "id": "b", "kicker": "MARQUE · THÈME", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": false,
-    "ranges": [{ "from": ["03", "premiers mots"], "to": ["03", "derniers mots"], "post": 0.7 }] },
-  { "id": "c", "kicker": "MARQUE · ANNÉE", "title": ["Accroche ligne 1", "ligne 2 *en rouge*"], "native": true,
-    "ranges": [{ "from": ["05", "premiers mots"], "to": ["05", "derniers mots"], "post": 0.8 }] }
+  { "id": "goutte", "kicker": "ASML · DANS LA MACHINE", "title": ["Une goutte d'étain", "*50 000 fois* par seconde"], "native": true,
+    "ranges": [{ "from": ["07", "Alors, comment on fabrique"], "to": ["07", "plus puissant du monde"], "post": 0.7 }] },
+  { "id": "clients", "kicker": "ASML · LE PARI", "title": ["Ses clients ont payé", "pour la *sauver*"], "native": true,
+    "ranges": [{ "from": ["08", "En 2012"], "to": ["08", "leur avenir avec"], "post": 0.7 }] },
+  { "id": "washington", "kicker": "ASML · GUERRE DES PUCES", "title": ["La machine que", "*Washington* a bloquée"], "native": true,
+    "ranges": [{ "from": ["11", "en 2018"], "to": ["11", "devenues une arme"], "post": 0.7 }] }
 ]

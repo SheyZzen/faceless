@@ -1,6 +1,23 @@
 {
   "title": "ASML : Cette entreprise inconnue contrôle le monde de la technologie",
   "music": false,
-  "subtitle_fixes": {},
-  "keep_repeats": []
+  "subtitle_fixes": {
+    "ASM Lithographie.": "ASM Lithography.",
+    "1986, SML": "1986, ASML",
+    "Philippe": "Philips",
+    "à seul au monde,": "à seule au monde,",
+    "continue, seul,": "continue, seule,",
+    "ZES": "Zeiss",
+    "Il y a ASML, nous contente": "Et ASML ne se contente",
+    "chinois de plus": "chinois de puces",
+    "Distenzen,": "Ditzingen,",
+    "Waldron.": "Veldhoven.",
+    "Depuis 2006,": "Début 2006,",
+    "technologie ? Ne décide pas ce que": "technologie ? Elle ne décide pas de ce que",
+    "gouvernements ? Mais": "gouvernements. Mais",
+    "secrets. En 2018- Un": "secrets. En 2018, un",
+    "patron de Eindhoven. »": "patron de Veldhoven »."
+  },
+  "keep_repeats": [],
+  "scene_pad_s": 2.2
 }

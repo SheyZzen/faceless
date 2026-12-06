@@ -160,18 +160,26 @@ def main() -> None:
         ok("musique continue (aucun trou > 2 s)")
 
     # 5b. plans 3D réalistes (Blender) utilisés par M.clip : rendus et complets
+    ia_used = []
     used = sorted({n for f in mdir.glob("*.js") for n in re.findall(r"M\.clip\(\s*\w+\s*,\s*[\"'`]([^\"'`]+)", f.read_text(encoding="utf-8"))})
     for n in used:
         inf = mdir / "clips" / n / "info.json"
         if not inf.exists():
-            fail(f"plan 3D « {n} » pas encore rendu : python motion/blender_rendu.py episodes/{slug}/motion/3d/{n}.py")
+            fail(f"plan « {n} » absent : python motion/blender_rendu.py episodes/{slug}/motion/3d/{n}.py "
+                 f"(3D) ou python tools/import_clip.py {slug} {n} <vidéo IA> (Higgsfield)")
+            continue
         i = json.loads(inf.read_text(encoding="utf-8"))
+        if i.get("ia"):
+            ia_used.append(n)
         if i.get("attendues") and i["images"] < i["attendues"]:
             fail(f"plan 3D « {n} » incomplet ({i['images']}/{i['attendues']} images) : relancer blender_rendu.py (reprise)")
         if i.get("res", 100) < 100:
             warn(f"plan 3D « {n} » rendu à {i['res']} % (aperçu) : refaire en --res 100 pour la vidéo finale")
     if used:
-        ok(f"plans 3D réalistes prêts : {', '.join(used)}")
+        ok(f"plans pré-rendus prêts : {', '.join(used)}")
+    if ia_used:
+        warn(f"plans générés par IA : {', '.join(ia_used)} — à la mise en ligne, cocher « contenu modifié ou "
+             f"synthétique » si le plan paraît réaliste, et le mentionner dans la description")
 
     # 6. Shorts
     sj = mdir / "shorts.json"

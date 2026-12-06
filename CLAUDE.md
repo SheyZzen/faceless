@@ -29,7 +29,8 @@ visuels 100 % motion design générés en code, musique et bruitages ElevenLabs.
   de télécharger les fichiers livrés (session temporaire) ; en local ils restent dans `episodes/<slug>/`.
 
 ## Carte du dépôt
-- `tools/` : `setup.sh` (préparer la session), `new_episode.py`, `import_voice.py` (voix), `common.py`
+- `tools/` : `setup.sh` (préparer la session), `new_episode.py`, `import_voice.py` (voix), `common.py`,
+  `import_clip.py` (vidéo/image IA Higgsfield → plan `M.clip` ; règles dans video-documentaire)
 - `motion/` : moteur (`engine.js`, `map.js`, `kit.js`, `m3d.js` = scènes 3D Three.js, exemple dans `motion/exemples/`,
   aperçu `apercu3d.mjs` ; 3D réaliste Blender : `blender/m3b.py` + `blender_rendu.py` → `M.clip`), `render.mjs`, `preflight.py`, `deliver.py`,
   `mix.py`, `gen_audio.py`, `shorts.mjs`, `cuecheck.mjs`, `build_timeline.py`

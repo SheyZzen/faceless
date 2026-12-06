@@ -162,6 +162,23 @@ puis écrire une scène par fichier en imitant les fichiers Zara. Squelette :
   plan est rendu en entier. Rendu sur la carte graphique de l'utilisateur (RX 6800 XT : Cycles HIP), ~3 à 10 s
   par image en 1080p : **seulement en local** (en session cloud, processeur seul : images fixes de contrôle
   uniquement, puis rendu chez l'utilisateur). Pas de bâtiment réel reconnaissable, pas de logo.
+- **Plans vidéo IA** (Higgsfield) pour rendre la vidéo plus vivante : 3 à 6 plans de 3 à 6 s par épisode, aux
+  moments d'ambiance (ouverture d'une partie, transition, respiration avant une révélation), jamais à la place
+  d'une infographie qui explique. Sujets **génériques et évocateurs** : matières, gestes (mains, machines),
+  lieux anonymes (usine, entrepôt, salle blanche, port), objets, foules floues, mouvements de caméra lents.
+  **Interdits** (règle de la chaîne) : personne réelle ou visage identifiable, fausse archive ou reconstitution
+  présentée comme vraie (« image d'époque »), produit, bâtiment ou lieu réel reconnaissable, logo, texte généré
+  dans l'image. Prompt : préciser « cinematic, 16:9, no text, no logo », lumière sombre et contrastée proche de
+  la direction artistique (noir, beige, touche de rouge). Génération : avec le connecteur Higgsfield complet
+  s'il est installé (le connecteur en lecture seule ne génère pas : renvoyer l'utilisateur vers
+  https://higgsfield.ai/mcp?tab=claude), sinon l'utilisateur génère sur higgsfield.ai et donne le fichier ou
+  le lien. Import : `python tools/import_clip.py <slug> <nom> <fichier|URL> --prompt "…" --modele "…"
+  [--debut s --duree s]` → `motion/clips/<nom>/` (1080p recadré, original gardé dans `motion/clips_sources/`) ;
+  noter nom, modèle et prompt dans `notes/plans_ia.md` (suivi git). Dans la scène : `M.clip(ctx, "<nom>",
+  s.lt, {debut, vitesse, a, zoom})` puis `M.look(ctx, …)` / grain par-dessus pour l'harmoniser, et les textes 2D
+  habituels ; une image fixe IA s'anime par un zoom lent (`zoom: 1 + 0.04 * s.lt`). Le contrôle avant rendu
+  liste les plans IA : à la mise en ligne, cocher « contenu modifié ou synthétique » sur YouTube si un plan
+  paraît réaliste, et l'indiquer dans la description.
 
 Direction artistique (à garder pour la cohérence de la chaîne) : noir `#101010`, blanc cassé `#F2F0EA`,
 anthracite `#292929`, **rouge `#A52A2A` avec parcimonie**, beige `#C8B99D` ; titres Inter Display 800-900 en

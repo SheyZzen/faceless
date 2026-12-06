@@ -97,7 +97,9 @@ dans l'Explorateur Windows).
 1. Présenter un tableau par partie : ambiance (intensité, bruitages), visuels principaux (cartes, chiffres,
    objets), moments forts (bruitage, silence avant une révélation), refrain visuel ; proposer 1 à 3 **plans 3D**
    (`motion/m3d.js` stylisé, ou réaliste avec Blender `motion/blender/m3b.py`, rendu sur la carte graphique en
-   local) là où un volume explique mieux (coupe, trajet, intérieur). **Pas de musique de fond
+   local) là où un volume explique mieux (coupe, trajet, intérieur), et 3 à 6 **plans vidéo IA** Higgsfield
+   de 3 à 6 s (ambiance, transitions ; sujets génériques, sans personne réelle ni logo : voir
+   video-documentaire) avec leur prompt, pour rendre la vidéo plus vivante. **Pas de musique de fond
    dans l'épisode** (l'utilisateur l'ajoute au montage) : seule l'intro a une musique.
    Question : « Ce plan vous convient ? » (Oui, lancer la production / Changer l'ambiance de certaines
    parties / Autre).
